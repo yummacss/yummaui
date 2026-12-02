@@ -5,7 +5,7 @@ import { IconCircleDashed } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { merge } from "yummacss/merge";
-import { RADIUS, useShape, type Shape } from "./style";
+import { RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 // one step of the fill per category, so the accent recolors them; a sixth repeats the last
 const TONES = [
@@ -41,12 +41,13 @@ export interface StorageBarProps {
   rest?: string;
   /**
    * Corner radius on the card, the track and the icon tiles. Inherits the
-   * nearest `Shape`.
+   * nearest `YummaUI`.
    */
   shape?: Shape;
   /**
    * The numbers counting up and the shares growing in when it first shows. Turn
    * it off for a bar that is simply there; reduced motion does the same.
+   * Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -92,9 +93,10 @@ export default function StorageBar({
   label = "Storage",
   rest = "Free",
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
 }: StorageBarProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const progress = useArrival(animated);
   const used = categories.reduce((sum, entry) => sum + entry.value, 0);

@@ -22,7 +22,7 @@ import {
   type Matcher,
 } from "react-day-picker";
 import { merge } from "yummacss/merge";
-import { FOCUS, Fit, RADIUS, Scroll, type Shape, useIndicator, useShape } from "./style";
+import { Fit, FOCUS, RADIUS, Scroll, type Shape, useAnimated, useIndicator, useShape } from "./style";
 
 type Mode = "single" | "range";
 type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
@@ -299,14 +299,15 @@ export interface CalendarProps<M extends Mode = "single"> {
    */
   footer?: boolean;
   /**
-   * Corner radius of the panel and its day keys. Inherits the nearest `Shape`.
+   * Corner radius of the panel and its day keys. Inherits the nearest
+   * `YummaUI`.
    */
   shape?: Shape;
   /** Blocks picking and dims every day. */
   disabled?: boolean;
   /**
    * The picked day's key sliding to the next pick. Turn it off for one that
-   * jumps; reduced motion does the same.
+   * jumps; reduced motion does the same. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -340,10 +341,11 @@ export default function Calendar<M extends Mode = "single">({
   container,
   footer = true,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   focus = true,
   className,
 }: CalendarProps<M>) {
+  const animated = useAnimated(animatedProp);
   const mode: Mode = modeProp ?? "single";
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";

@@ -21,7 +21,7 @@
         "rounded",
         "pill"
       ],
-      "description": "Corner radius of the markers and quotes. Inherits the nearest `Shape`."
+      "description": "Corner radius of the markers and quotes. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

@@ -3,7 +3,7 @@
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { type ReactNode, useId } from "react";
 import { merge } from "yummacss/merge";
-import { RADIUS, Sliding, useIndicator, useShape, type Shape } from "./style";
+import { RADIUS, type Shape, Sliding, useAnimated, useIndicator, useShape } from "./style";
 
 type Orientation = "horizontal" | "vertical";
 
@@ -18,7 +18,7 @@ export interface ToggleGroupProps {
   children: ReactNode;
   /**
    * Corner radius of the container. The toggles inside carry their own `shape`.
-   * Inherits the nearest `Shape`.
+   * Inherits the nearest `YummaUI`.
    */
   shape?: Shape;
   /** Stacks the toggles and switches the arrow keys that move focus. */
@@ -39,7 +39,7 @@ export interface ToggleGroupProps {
   /**
    * The raised key sliding to the pressed toggle. Turn it off for an instant
    * jump; reduced motion does the same. Not with `multiple`, where each pressed
-   * toggle draws its own key.
+   * toggle draws its own key. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
 }
@@ -59,8 +59,9 @@ export default function ToggleGroupBase({
   value,
   defaultValue,
   onValueChange,
-  animated = true,
+  animated: animatedProp,
 }: ToggleGroupProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const labelId = useId();
   const sliding = !multiple;

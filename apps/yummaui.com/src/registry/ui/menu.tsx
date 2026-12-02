@@ -5,7 +5,7 @@ import { IconCheck, IconChevronRight } from "@tabler/icons-react";
 import type { ReactElement, ReactNode } from "react";
 import { cloneElement, isValidElement, useEffect, useState } from "react";
 import { merge } from "yummacss/merge";
-import { asTrigger, FOCUS, RADIUS, type Shape, type Size, useShape, Scroll } from "./style";
+import { asTrigger, FOCUS, RADIUS, Scroll, type Shape, type Size, useAnimated, useShape } from "./style";
 
 // a popup, a row or a card cannot be a pill; under pill it takes rounded corners
 type IconPosition = "leading" | "trailing";
@@ -122,7 +122,7 @@ export interface MenuProps {
   size?: Size;
   /**
    * Corner radius on the trigger, popup and items together. Inherits the
-   * nearest `Shape`.
+   * nearest `YummaUI`.
    */
   shape?: Shape;
   /**
@@ -146,7 +146,8 @@ export interface MenuProps {
   onOpenChange?: (open: boolean) => void;
   /**
    * The popup's fade and the trigger's hover transition. Turn it off for an
-   * instant menu, or when the user has asked for reduced motion.
+   * instant menu, or when the user has asked for reduced motion. Inherits the
+   * nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -179,11 +180,12 @@ export default function MenuBase({
   disabled = false,
   open: controlledOpen,
   onOpenChange,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
 }: MenuProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

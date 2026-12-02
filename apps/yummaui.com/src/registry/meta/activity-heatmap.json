@@ -64,7 +64,7 @@
         "none",
         "rounded"
       ],
-      "description": "Corner radius on the card and the days. Inherits the nearest `Shape`; under a pill it is rounded, so the days stay squares.",
+      "description": "Corner radius on the card and the days. Inherits the nearest `YummaUI`; under a pill it is rounded, so the days stay squares.",
       "default": "rounded"
     },
     {

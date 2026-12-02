@@ -32,7 +32,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the chips or cards. Inherits the nearest `Shape`."
+      "description": "Corner radius of the chips or cards. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

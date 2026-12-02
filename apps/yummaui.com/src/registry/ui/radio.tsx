@@ -4,7 +4,7 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { type ReactNode, useId, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, SIZE, type Shape, type Size, useShape } from "./style";
+import { FOCUS, RADIUS, type Shape, SIZE, type Size, useAnimated, useShape } from "./style";
 
 export interface RadioOption {
   value: string;
@@ -67,14 +67,15 @@ export interface RadioProps {
   size?: Size;
   /**
    * Corner radius of a card and its icon tile. The circle stays round, since
-   * round is what says one of these. Inherits the nearest `Shape`.
+   * round is what says one of these. Inherits the nearest `YummaUI`.
    */
   shape?: Shape;
   /** Blocks interaction and dims every option. */
   disabled?: boolean;
   /**
    * The dot's transition when selection changes. Turn it off for a static
-   * group, or when the user has asked for reduced motion.
+   * group, or when the user has asked for reduced motion. Inherits the nearest
+   * `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -106,10 +107,11 @@ export default function RadioBase({
   size = "md",
   shape: shapeProp,
   disabled = false,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
 }: RadioProps) {
+  const animated = useAnimated(animatedProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 
   const labelId = useId();

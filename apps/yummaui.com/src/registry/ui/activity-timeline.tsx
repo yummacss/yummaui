@@ -22,7 +22,9 @@ export interface ActivityTimelineProps {
   events: ActivityEvent[];
   /** Names the list for screen readers. */
   label?: string;
-  /** Corner radius of the markers and quotes. Inherits the nearest `Shape`. */
+  /**
+   * Corner radius of the markers and quotes. Inherits the nearest `YummaUI`.
+   */
   shape?: Shape;
   /**
    * Extra classes. `merge` folds them in last, so one here replaces the

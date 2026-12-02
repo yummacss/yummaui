@@ -45,7 +45,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the list and its rows. Inherits the nearest `Shape`."
+      "description": "Corner radius of the list and its rows. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

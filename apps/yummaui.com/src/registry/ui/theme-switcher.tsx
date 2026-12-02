@@ -6,7 +6,7 @@ import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 import { type ComponentType, useEffect, useRef, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, useIndicator, useShape, type Shape } from "./style";
+import { FOCUS, RADIUS, type Shape, useAnimated, useIndicator, useShape } from "./style";
 
 type Theme = "light" | "dark" | "system";
 type Size = "sm" | "md";
@@ -78,7 +78,7 @@ export interface ThemeSwitcherProps {
   size?: Size;
   /**
    * Corner radius of the track and of the key that slides on it. Inherits the
-   * nearest `Shape`.
+   * nearest `YummaUI`.
    */
   shape?: Shape;
   /** Blocks every option and dims the control. */
@@ -86,6 +86,7 @@ export interface ThemeSwitcherProps {
   /**
    * The raised key sliding to the picked option. Turn it off for an instant
    * jump; reduced motion does the same. On `cycle`, the new icon turning in.
+   * Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -116,10 +117,11 @@ export default function ThemeSwitcher({
   size = "md",
   shape: shapeProp,
   disabled = false,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
 }: ThemeSwitcherProps) {
+  const animated = useAnimated(animatedProp);
   const indicator = useIndicator<HTMLDivElement>(variant === "segmented");
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";

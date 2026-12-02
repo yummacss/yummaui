@@ -170,13 +170,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the edge that faces the page, and on the buttons. Inherits the nearest `Shape`."
+      "description": "Corner radius on the edge that faces the page, and on the buttons. Inherits the nearest `YummaUI`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The slide in and out and the backdrop's fade. A swipe follows the finger either way."
+      "description": "The slide in and out and the backdrop's fade. A swipe follows the finger either way. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

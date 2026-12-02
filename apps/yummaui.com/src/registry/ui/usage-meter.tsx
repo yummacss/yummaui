@@ -2,7 +2,7 @@
 
 import { merge } from "yummacss/merge";
 import Meter from "./meter";
-import { RADIUS, type Shape, useShape } from "./style";
+import { RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 export interface UsageMeterProps {
   /** How much of the allowance is used, in percent. */
@@ -13,11 +13,11 @@ export interface UsageMeterProps {
   resets?: string;
   /** The percent from which it warns. */
   warnAt?: number;
-  /** Corner radius of the card and the bar. Inherits the nearest `Shape`. */
+  /** Corner radius of the card and the bar. Inherits the nearest `YummaUI`. */
   shape?: Shape;
   /**
    * The bar's fill and the value's roll as it changes. Turn it off for a meter
-   * that jumps; reduced motion does the same.
+   * that jumps; reduced motion does the same. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -37,9 +37,10 @@ export default function UsageMeter({
   resets,
   warnAt = 80,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
 }: UsageMeterProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const full = value >= 100;
 

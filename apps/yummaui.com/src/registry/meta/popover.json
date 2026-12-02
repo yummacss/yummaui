@@ -114,13 +114,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the trigger and the popup. Inherits the nearest `Shape`."
+      "description": "Corner radius on the trigger and the popup. Inherits the nearest `YummaUI`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The popup's scale-in. Turn it off for an instant popup, or when the user has asked for reduced motion."
+      "description": "The popup's scale-in. Turn it off for an instant popup, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

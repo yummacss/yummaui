@@ -3,7 +3,7 @@
 import { Progress } from "@base-ui/react/progress";
 import type { ReactNode } from "react";
 import { merge } from "yummacss/merge";
-import { RADIUS, useShape, type Shape } from "./style";
+import { RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 export interface ProgressProps {
   /**
@@ -24,12 +24,12 @@ export interface ProgressProps {
   shimmer?: boolean;
   /**
    * Corner radius on both the track and the indicator. Inherits the nearest
-   * `Shape`.
+   * `YummaUI`.
    */
   shape?: Shape;
   /**
    * The indicator's width transition as `value` changes. Indeterminate progress
-   * always animates regardless of this.
+   * always animates regardless of this. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -45,9 +45,10 @@ export default function ProgressBase({
   label,
   shimmer = false,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
 }: ProgressProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const isIndeterminate = value === null;
   const sweeps = shimmer && animated && !isIndeterminate && value < 100;

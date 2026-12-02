@@ -11,7 +11,7 @@ export interface CardProps {
   description?: string;
   /** What the card holds under the heading, buttons included. */
   children?: ReactNode;
-  /** Corner radius of the card. Inherits the nearest `Shape`. */
+  /** Corner radius of the card. Inherits the nearest `YummaUI`. */
   shape?: Shape;
   /**
    * Extra classes. `merge` folds them in last, so one here replaces the

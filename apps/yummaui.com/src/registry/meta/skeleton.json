@@ -37,7 +37,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The pulse. Turn it off for a static placeholder, or when the user has asked for reduced motion."
+      "description": "The pulse. Turn it off for a static placeholder, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

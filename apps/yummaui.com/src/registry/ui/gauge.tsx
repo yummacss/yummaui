@@ -3,7 +3,7 @@
 import { Meter } from "@base-ui/react/meter";
 import { useEffect, useState } from "react";
 import { merge } from "yummacss/merge";
-import { Roll } from "./style";
+import { Roll, useAnimated } from "./style";
 
 const SIZES = {
   sm: { box: "w:28", value: "fs:xl", unit: "fs:xs", label: "fs:xs", stroke: 9 },
@@ -67,7 +67,8 @@ export interface GaugeProps {
   /**
    * The arc sweeping in and the value counting up when it first shows, then the
    * arc settling and the value rolling when it changes. Turn it off for a gauge
-   * that is simply there; reduced motion does the same.
+   * that is simply there; reduced motion does the same. Inherits the nearest
+   * `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -118,9 +119,10 @@ export default function Gauge({
   levels,
   intent = "neutral",
   size = "md",
-  animated = true,
+  animated: animatedProp,
   className,
 }: GaugeProps) {
+  const animated = useAnimated(animatedProp);
   const progress = useArrival(animated);
   const scale = SIZES[size];
   const share = Math.min(Math.max((value - min) / (max - min), 0), 1);

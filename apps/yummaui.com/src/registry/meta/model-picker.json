@@ -49,7 +49,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the trigger and the list. Inherits the nearest `Shape`."
+      "description": "Corner radius of the trigger and the list. Inherits the nearest `YummaUI`."
     },
     {
       "name": "disabled",
@@ -61,7 +61,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "Fades and scales the list in and out. Turn it off for a static list, or when the user has asked for reduced motion."
+      "description": "Fades and scales the list in and out. Turn it off for a static list, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

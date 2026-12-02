@@ -52,13 +52,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the card. Inherits the nearest `Shape`."
+      "description": "Corner radius of the card. Inherits the nearest `YummaUI`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "Rolls the value and the change when they change, only the digits that differ moving. Reduced motion changes them at once."
+      "description": "Rolls the value and the change when they change, only the digits that differ moving. Reduced motion changes them at once. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

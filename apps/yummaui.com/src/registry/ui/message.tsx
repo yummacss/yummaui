@@ -29,7 +29,7 @@ export interface MessageProps {
   onFeedback?: (good: boolean) => void;
   /**
    * Corner radius of the bubble and the action buttons. Inherits the nearest
-   * `Shape`.
+   * `YummaUI`.
    */
   shape?: Shape;
   /**

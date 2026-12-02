@@ -81,7 +81,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The arc sweeping in and the value counting up when it first shows, then the arc settling and the value rolling when it changes. Turn it off for a gauge that is simply there; reduced motion does the same."
+      "description": "The arc sweeping in and the value counting up when it first shows, then the arc settling and the value rolling when it changes. Turn it off for a gauge that is simply there; reduced motion does the same. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

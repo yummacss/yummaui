@@ -19,7 +19,7 @@ export interface ImageCropperProps {
   size?: number;
   /** How far the slider zooms in. */
   maxZoom?: number;
-  /** Corner radius of the frame. Inherits the nearest `Shape`. */
+  /** Corner radius of the frame. Inherits the nearest `YummaUI`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

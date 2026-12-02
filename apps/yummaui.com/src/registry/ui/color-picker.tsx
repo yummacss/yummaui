@@ -136,7 +136,7 @@ export interface ColorPickerProps {
   container?: HTMLElement | null;
   /**
    * Corner radius of the shades, the field & the swatch. Inherits the nearest
-   * `Shape`.
+   * `YummaUI`.
    */
   shape?: Shape;
   /**

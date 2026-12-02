@@ -34,13 +34,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the canvas, the steps and the bar. Inherits the nearest `Shape`."
+      "description": "Corner radius of the canvas, the steps and the bar. Inherits the nearest `YummaUI`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "A dragged step lifting and the running dash flowing. Reduced motion turns both off."
+      "description": "A dragged step lifting and the running dash flowing. Reduced motion turns both off. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

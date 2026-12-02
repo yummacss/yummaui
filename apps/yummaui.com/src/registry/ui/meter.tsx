@@ -3,7 +3,7 @@
 import { Meter } from "@base-ui/react/meter";
 import type { ReactNode, CSSProperties } from "react";
 import { merge } from "yummacss/merge";
-import { RADIUS, Roll, useShape } from "./style";
+import { RADIUS, Roll, useAnimated, useShape } from "./style";
 
 // a track is either a bar or a capsule
 const SHAPES = ["none", "pill"] as const;
@@ -36,8 +36,8 @@ export interface MeterSegment {
 
 export interface MeterProps {
   /**
-   * Corner radius of the track. Inherits the nearest `Shape`; under one it does
-   * not take, a pill.
+   * Corner radius of the track. Inherits the nearest `YummaUI`; under one it
+   * does not take, a pill.
    */
   shape?: (typeof SHAPES)[number];
   /** The current value. With `segments`, their sum takes its place. */
@@ -81,7 +81,7 @@ export interface MeterProps {
   rest?: string;
   /**
    * The indicator's width transition and the value's roll as `value` changes.
-   * Reduced motion turns both off.
+   * Reduced motion turns both off. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -107,9 +107,10 @@ export default function MeterBase({
   segments,
   unit,
   rest,
-  animated = true,
+  animated: animatedProp,
   className,
 }: MeterProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp, SHAPES);
   const hasHeader = Boolean(icon);
   const low = min ?? 0;

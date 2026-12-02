@@ -50,7 +50,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the group. Inherits the nearest `Shape`."
+      "description": "Corner radius of the group. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

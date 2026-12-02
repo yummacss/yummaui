@@ -72,7 +72,7 @@ export interface TextareaProps
    */
   maxLength?: number;
   /**
-   * Corner radius. Inherits the nearest `Shape`; under one it does not take,
+   * Corner radius. Inherits the nearest `YummaUI`; under one it does not take,
    * `rounded`.
    */
   shape?: (typeof SHAPES)[number];

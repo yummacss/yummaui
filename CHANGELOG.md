@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **[components]** `YummaUI` in the style module, which sets `shape`, `animated` & a CSP `nonce` for every component inside it.
 - **[components]** `variant="cycle"` on Theme Switcher, one button that moves System, Light and Dark on each press.
 - **[components]** `variant="flyout"` on Drawer, a panel that floats clear of every edge.
 - **[components]** `snapPoints` on Drawer, with `defaultSnapPoint`, `snapPoint` & `onSnapPointChange`, for a `bottom` or `top` drawer that rests at set heights.
@@ -61,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **[components]** `Shape` in the style module; `YummaUI` takes its place.
 - **[components]** The `shake` keyframe from the installation steps; `shake` in the style module replaces it.
 - **[components]** Expanding Input.
 - **[components]** Accordion's `indicator`; the trigger draws a chevron.

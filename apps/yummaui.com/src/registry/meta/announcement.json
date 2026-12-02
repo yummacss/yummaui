@@ -81,7 +81,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the announcement and its badge. Inherits the nearest `Shape`."
+      "description": "Corner radius of the announcement and its badge. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

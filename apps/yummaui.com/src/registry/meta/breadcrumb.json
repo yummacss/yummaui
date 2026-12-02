@@ -64,7 +64,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius. Only visible when `bordered` is set. Inherits the nearest `Shape`."
+      "description": "Corner radius. Only visible when `bordered` is set. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

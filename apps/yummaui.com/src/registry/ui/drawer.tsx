@@ -7,7 +7,7 @@ import type { ReactElement, ReactNode } from "react";
 import { cloneElement, isValidElement, useState } from "react";
 import { merge } from "yummacss/merge";
 import ButtonBase from "./button";
-import { asTrigger, FOCUS, RADIUS, Scroll, type Shape, type Size, useShape } from "./style";
+import { asTrigger, FOCUS, RADIUS, Scroll, type Shape, type Size, useAnimated, useShape } from "./style";
 
 type Side = "bottom" | "top" | "left" | "right";
 type IconPosition = "leading" | "trailing";
@@ -163,12 +163,12 @@ export interface DrawerProps {
   size?: Size;
   /**
    * Corner radius on the edge that faces the page, and on the buttons. Inherits
-   * the nearest `Shape`.
+   * the nearest `YummaUI`.
    */
   shape?: Shape;
   /**
    * The slide in and out and the backdrop's fade. A swipe follows the finger
-   * either way.
+   * either way. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -205,7 +205,7 @@ export default function DrawerBase({
   showClose = false,
   size = "md",
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
@@ -218,6 +218,7 @@ export default function DrawerBase({
   modal = true,
   swipeToOpen = false,
 }: DrawerProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const open = controlledOpen ?? uncontrolledOpen;
@@ -387,7 +388,7 @@ function Surface({ flyout, className, children }: { flyout: boolean; className: 
 export interface DrawerIndentProps {
   /** The app, which steps back while any Drawer inside it is open. */
   children: ReactNode;
-  /** Corner radius of the page while it is stepped back. Inherits the nearest `Shape`. */
+  /** Corner radius of the page while it is stepped back. Inherits the nearest `YummaUI`. */
   shape?: Shape;
   /**
    * Extra classes on the page. `merge` folds them in last, so one here replaces the

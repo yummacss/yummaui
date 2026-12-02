@@ -18,7 +18,7 @@
         "none",
         "rounded"
       ],
-      "description": "Corner radius of each keycap. Inherits the nearest `Shape`.",
+      "description": "Corner radius of each keycap. Inherits the nearest `YummaUI`.",
       "default": "rounded"
     },
     {

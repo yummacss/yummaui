@@ -45,7 +45,7 @@ export interface SliderProps {
   step?: number;
   /**
    * Corner radius, applied to the track, the indicator and the thumb together.
-   * Inherits the nearest `Shape`.
+   * Inherits the nearest `YummaUI`.
    */
   shape?: Shape;
   /** Blocks interaction and dims the control. */

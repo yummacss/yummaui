@@ -32,7 +32,7 @@ export interface KeypadProps {
   locale?: string;
   /** The line over the display, and the keypad's accessible name. */
   label?: string;
-  /** Corner radius of the keys. Inherits the nearest `Shape`. */
+  /** Corner radius of the keys. Inherits the nearest `YummaUI`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

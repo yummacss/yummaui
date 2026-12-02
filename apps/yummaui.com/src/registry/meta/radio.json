@@ -77,7 +77,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of a card and its icon tile. The circle stays round, since round is what says one of these. Inherits the nearest `Shape`."
+      "description": "Corner radius of a card and its icon tile. The circle stays round, since round is what says one of these. Inherits the nearest `YummaUI`."
     },
     {
       "name": "disabled",
@@ -89,7 +89,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The dot's transition when selection changes. Turn it off for a static group, or when the user has asked for reduced motion."
+      "description": "The dot's transition when selection changes. Turn it off for a static group, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

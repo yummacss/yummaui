@@ -18,7 +18,9 @@ export interface CarouselProps {
   aspectRatio?: string;
   /** Draws the dots under the slides. */
   dots?: boolean;
-  /** Corner radius of the slides and buttons. Inherits the nearest `Shape`. */
+  /**
+   * Corner radius of the slides and buttons. Inherits the nearest `YummaUI`.
+   */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

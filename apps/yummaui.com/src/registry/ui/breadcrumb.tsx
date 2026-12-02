@@ -32,7 +32,7 @@ export interface BreadcrumbProps {
   bordered?: boolean;
   /**
    * Corner radius. Only visible when `bordered` is set. Inherits the nearest
-   * `Shape`.
+   * `YummaUI`.
    */
   shape?: Shape;
   /** Text size of every item. */

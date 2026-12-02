@@ -36,32 +36,43 @@ Components pass your classes through [`merge`](https://www.yummacss.com/docs/cla
 	component's own classes.
 </Note>
 
-## Using `Shape`
+## Using `YummaUI`
 
-`Shape` sets the corners of every component inside it, so one wrapper shapes the whole app.
+`YummaUI` sets the app-wide defaults for every component inside it, so one wrapper sets up the whole app.
 
-```tsx "Shape"
-import { Shape } from "@/components/ui/style";
+```tsx "YummaUI"
+import { YummaUI } from "@/components/ui/style";
 
 export default function Layout({ children }) {
-	return <Shape value="pill">{children}</Shape>;
+	return (
+		<YummaUI shape="pill" animated={false}>
+			{children}
+		</YummaUI>
+	);
 }
 ```
 
-A component's own `shape` prop still wins. Without either, a component draws `rounded`.
+| Prop       |                                                         |
+| ---------- | ------------------------------------------------------- |
+| `shape`    | The corners of every component, `rounded` by default    |
+| `animated` | `false` turns motion off, including Button's transition |
+| `nonce`    | Your Content Security Policy's nonce for inline styles  |
+
+A component's own prop still wins.
 
 ### Helpers for your own components
 
 `style.tsx` installs with every component & holds what they share. Your own components can reach for it too.
 
-| Export      | What it is for                                                           |
-| ----------- | ------------------------------------------------------------------------ |
-| `useShape`  | The shape to draw: the component's prop, else the nearest `Shape`.       |
-| `RADIUS`    | The corner classes for each kind of part, by shape.                      |
-| `FOCUS`     | The focus outline every component draws.                                 |
-| `Fit`       | A box that eases its height to its content.                              |
-| `Scroll`    | A scrolling area with the library's scrollbar.                           |
-| `asTrigger` | Your own element as a popup's trigger, with the focus outline merged in. |
+| Export        | What it is for                                                           |
+| ------------- | ------------------------------------------------------------------------ |
+| `useShape`    | The shape to draw: the component's prop, else the nearest `YummaUI`.     |
+| `useAnimated` | Whether to animate: the component's prop, else the nearest `YummaUI`.    |
+| `RADIUS`      | The corner classes for each kind of part, by shape.                      |
+| `FOCUS`       | The focus outline every component draws.                                 |
+| `Fit`         | A box that eases its height to its content.                              |
+| `Scroll`      | A scrolling area with the library's scrollbar.                           |
+| `asTrigger`   | Your own element as a popup's trigger, with the focus outline merged in. |
 
 Every export documents itself on hover.
 

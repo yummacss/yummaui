@@ -21,7 +21,7 @@ export interface ImageCompareProps {
   defaultPosition?: number;
   /** The frame's width over its height, such as `16 / 10`. */
   aspectRatio?: string;
-  /** Corner radius of the frame. Inherits the nearest `Shape`. */
+  /** Corner radius of the frame. Inherits the nearest `YummaUI`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

@@ -5,7 +5,7 @@ import { IconCheck, IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, type Shape, SIZE, type Size, useShape, Scroll } from "./style";
+import { FOCUS, RADIUS, Scroll, type Shape, SIZE, type Size, useAnimated, useShape } from "./style";
 
 export interface Model {
   /** Unique; what `onValueChange` receives. */
@@ -39,14 +39,14 @@ export interface ModelPickerProps {
    */
   container?: HTMLElement | null;
   /**
-   * Corner radius of the trigger and the list. Inherits the nearest `Shape`.
+   * Corner radius of the trigger and the list. Inherits the nearest `YummaUI`.
    */
   shape?: Shape;
   /** Blocks picking and dims the trigger. */
   disabled?: boolean;
   /**
    * Fades and scales the list in and out. Turn it off for a static list, or
-   * when the user has asked for reduced motion.
+   * when the user has asked for reduced motion. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -99,10 +99,11 @@ export default function ModelPicker({
   container,
   shape: shapeProp,
   disabled = false,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
 }: ModelPickerProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
   const [own, setOwn] = useState(defaultValue ?? models[0]?.id);

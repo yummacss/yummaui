@@ -3,7 +3,7 @@
 import { type ReactNode, useLayoutEffect, useMemo, useRef, type CSSProperties } from "react";
 import { encode } from "uqr";
 import { merge } from "yummacss/merge";
-import { RADIUS, type Shape, type Size, useShape } from "./style";
+import { RADIUS, type Shape, type Size, useAnimated, useShape } from "./style";
 
 type Modules = "square" | "rounded" | "dots";
 type Level = "L" | "M" | "Q" | "H";
@@ -52,12 +52,13 @@ export interface QrCodeProps {
   /** The tile's width: 128, 192 or 256 pixels. */
   size?: Size;
   /**
-   * Corner radius of the tile and the three eyes. Inherits the nearest `Shape`.
+   * Corner radius of the tile and the three eyes. Inherits the nearest
+   * `YummaUI`.
    */
   shape?: Shape;
   /**
    * The modules popping in from the middle when the value changes. Reduced
-   * motion turns it off.
+   * motion turns it off. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -80,9 +81,10 @@ export default function QrCode({
   icon,
   size = "md",
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
 }: QrCodeProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const svg = useRef<SVGSVGElement>(null);
 

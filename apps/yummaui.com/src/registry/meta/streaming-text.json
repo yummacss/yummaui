@@ -33,7 +33,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The words' fade. Turn it off for text that appears at once, or when the user has asked for reduced motion."
+      "description": "The words' fade. Turn it off for text that appears at once, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

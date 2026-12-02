@@ -87,13 +87,13 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius on `bordered` items. The other variants use a fixed radius, since no shape was ever paired with them. Inherits the nearest `Shape`; under one it does not take, `rounded`."
+      "description": "Corner radius on `bordered` items. The other variants use a fixed radius, since no shape was ever paired with them. Inherits the nearest `YummaUI`; under one it does not take, `rounded`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The icon's rotation & the panel's height/opacity animation. Turn it off for an instant expand/collapse, or when the user has asked for reduced motion."
+      "description": "The icon's rotation & the panel's height/opacity animation. Turn it off for an instant expand/collapse, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

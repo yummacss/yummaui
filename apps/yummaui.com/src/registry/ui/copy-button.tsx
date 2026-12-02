@@ -4,7 +4,7 @@ import { Button } from "@base-ui/react/button";
 import { IconCheck, IconCopy, IconX } from "@tabler/icons-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, type Shape, type Size, shake, spring, useShape } from "./style";
+import { FOCUS, RADIUS, shake, type Shape, type Size, spring, useAnimated, useShape } from "./style";
 
 type State = "idle" | "copied" | "failed";
 
@@ -66,13 +66,13 @@ export interface CopyButtonProps {
   onCopy?: (value: string) => void;
   /** Height, padding and text size. */
   size?: Size;
-  /** Corner radius. Inherits the nearest `Shape`. */
+  /** Corner radius. Inherits the nearest `YummaUI`. */
   shape?: Shape;
   /** Blocks copying and dims the button. */
   disabled?: boolean;
   /**
    * The icon crossing over, the word rolling and a shake on a refusal. Reduced
-   * motion turns them off.
+   * motion turns them off. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -103,10 +103,11 @@ export default function CopyButton({
   size = "md",
   shape: shapeProp,
   disabled = false,
-  animated = true,
+  animated: animatedProp,
   focus = true,
   className,
 }: CopyButtonProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
   const [state, setState] = useState<State>("idle");

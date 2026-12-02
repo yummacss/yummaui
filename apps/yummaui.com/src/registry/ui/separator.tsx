@@ -23,7 +23,7 @@ export interface SeparatorProps {
   label?: ReactNode;
   /**
    * Corner radius on the icon button, the only part with corners. Only visible
-   * alongside `icon`. Inherits the nearest `Shape`, where `pill` draws a
+   * alongside `icon`. Inherits the nearest `YummaUI`, where `pill` draws a
    * circle.
    */
   iconShape?: Corner;

@@ -30,7 +30,9 @@ export interface TreemapProps {
   unit?: string;
   /** Formats the values and shares. */
   locale?: string;
-  /** Corner radius of the card and the tiles. Inherits the nearest `Shape`. */
+  /**
+   * Corner radius of the card and the tiles. Inherits the nearest `YummaUI`.
+   */
   shape?: Shape;
   /**
    * The focus outline on each tile. `true` draws it, `false` removes it, and a

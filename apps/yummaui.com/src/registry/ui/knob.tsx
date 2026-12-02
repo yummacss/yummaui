@@ -8,7 +8,7 @@ import {
   useRef,
   useState, type CSSProperties } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, Roll, type Size } from "./style";
+import { FOCUS, Roll, type Size, useAnimated } from "./style";
 
 // the arc sweeps 270 degrees, from the lower left round to the lower right
 const SWEEP = 270;
@@ -63,7 +63,7 @@ export interface KnobProps {
   disabled?: boolean;
   /**
    * A step from the keyboard or the wheel turning over 150ms, and the value
-   * rolling. Reduced motion turns both off.
+   * rolling. Reduced motion turns both off. Inherits the nearest `YummaUI`.
    */
   animated?: boolean;
   /**
@@ -98,10 +98,11 @@ export default function Knob({
   name,
   size = "md",
   disabled = false,
-  animated = true,
+  animated: animatedProp,
   focus = true,
   className,
 }: KnobProps) {
+  const animated = useAnimated(animatedProp);
   const id = useId();
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
   // a double-click returns to the value the knob started at, given as either prop

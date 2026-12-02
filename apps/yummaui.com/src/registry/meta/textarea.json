@@ -44,7 +44,7 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius. Inherits the nearest `Shape`; under one it does not take, `rounded`."
+      "description": "Corner radius. Inherits the nearest `YummaUI`; under one it does not take, `rounded`."
     },
     {
       "name": "disabled",

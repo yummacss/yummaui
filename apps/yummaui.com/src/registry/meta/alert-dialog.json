@@ -129,13 +129,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the popup, the badge and the buttons. `square` squares off the badge too. Inherits the nearest `Shape`."
+      "description": "Corner radius on the popup, the badge and the buttons. `square` squares off the badge too. Inherits the nearest `YummaUI`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The backdrop's fade and the popup's scale-in. Turn it off for an instant dialog, or when the user has asked for reduced motion."
+      "description": "The backdrop's fade and the popup's scale-in. Turn it off for an instant dialog, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",

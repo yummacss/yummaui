@@ -56,7 +56,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the shades, the field & the swatch. Inherits the nearest `Shape`."
+      "description": "Corner radius of the shades, the field & the swatch. Inherits the nearest `YummaUI`."
     },
     {
       "name": "disabled",

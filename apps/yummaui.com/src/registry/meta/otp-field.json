@@ -72,7 +72,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on each slot. Inherits the nearest `Shape`."
+      "description": "Corner radius on each slot. Inherits the nearest `YummaUI`."
     },
     {
       "name": "disabled",

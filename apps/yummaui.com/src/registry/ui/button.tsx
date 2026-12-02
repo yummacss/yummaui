@@ -11,7 +11,7 @@ import type {
 } from "react";
 import { useEffect, useRef, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, Roll, type Shape, type Size, useMorph, useShape } from "./style";
+import { FOCUS, RADIUS, Roll, type Shape, type Size, useAnimated, useMorph, useShape } from "./style";
 
 type Variant = "primary" | "secondary" | "subtle" | "ghost" | "danger" | "link";
 type IconSide = "leading" | "trailing";
@@ -101,7 +101,7 @@ export interface ButtonProps extends ComponentProps<typeof Button> {
    * buttons lines up.
    */
   size?: Size;
-  /** Corner radius. Inherits the nearest `Shape`. */
+  /** Corner radius. Inherits the nearest `YummaUI`. */
   shape?: Shape;
   /**
    * Swaps the icon for a spinner, dims the button and blocks interaction, while
@@ -148,7 +148,7 @@ export interface ButtonProps extends ComponentProps<typeof Button> {
   onCountdown?: () => void;
   /**
    * The hover and focus transition. Turn it off for a static button, or when
-   * the user has asked for reduced motion.
+   * the user has asked for reduced motion. Inherits the nearest `YummaUI`.
    */
   transition?: boolean;
   /**
@@ -181,7 +181,7 @@ export default function ButtonBase({
   countdown,
   countdownLabel = "Undo",
   onCountdown,
-  transition = true,
+  transition: transitionProp,
   disabled,
   className,
   focus = true,
@@ -189,6 +189,7 @@ export default function ButtonBase({
   onClick,
   ...props
 }: ButtonProps) {
+  const transition = useAnimated(transitionProp);
   const shape = useShape(shapeProp);
   const outline = focus
     ? merge(FOCUS, VARIANT_OUTLINE[variant], focus === true ? "" : focus)

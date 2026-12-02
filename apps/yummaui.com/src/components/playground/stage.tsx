@@ -25,7 +25,7 @@ import {
 } from "@/utils/prefetch-registry";
 import { schemeCss } from "@/utils/scheme";
 import { buildConfig, buildScene, type Token } from "@/utils/snippet";
-import { Shape, type Shape as ShapeName } from "@/registry/ui/style";
+import { type Shape as ShapeName, YummaUI } from "@/registry/ui/style";
 import YummaTabs from "@/registry/ui/tabs";
 import { Button } from "@base-ui/react/button";
 import { DEFAULT_SHAPE } from "@/utils/shapes.mjs";
@@ -132,9 +132,9 @@ export default function ComponentPlayground({
 					bleed={resizable || wrapped}
 					accentCss={[accentCss(accent), schemeCss(scheme)].join("\n")}
 				>
-					<Shape value={shape as ShapeName}>
+					<YummaUI shape={shape as ShapeName}>
 						<Scene key={run} scene={scene} shape={shape} />
-					</Shape>
+					</YummaUI>
 				</PreviewFrame>
 			) : null,
 		[scene, shape, accent, scheme, resizable, wrapped, run],

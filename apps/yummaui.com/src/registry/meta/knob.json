@@ -94,7 +94,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "A step from the keyboard or the wheel turning over 150ms, and the value rolling. Reduced motion turns both off."
+      "description": "A step from the keyboard or the wheel turning over 150ms, and the value rolling. Reduced motion turns both off. Inherits the nearest `YummaUI`."
     },
     {
       "name": "className",
