@@ -150,7 +150,7 @@ export default function ComponentPlayground({
 	return (
 		// its own stacking context, so the tabs' raised keys stay under the fixed navbar
 		<div
-			className={`d:f fd:c g:1 mt:6 p:1 bw:1 bc:border br:3xl bg:hover is:i @lg:fd:r ${resizable ? "@lg:h:180" : "@lg:h:150"}`}
+			className={`d:f fd:c g:2 mt:6 p:2 bw:1 bc:border br:3xl bg:hover is:i @lg:fd:r ${resizable ? "@lg:h:180" : "@lg:h:150"}`}
 		>
 			<YummaTabs
 				value={active}
@@ -176,7 +176,7 @@ export default function ComponentPlayground({
 							]
 						: []),
 				]}
-				className="d:f fd:c p:r w:100% min-w:0 h:120 pt:1 px:1 bw:1 bc:border br:xl o:h bg:surface @lg:h:auto @lg:f:1 @lg:min-h:0"
+				className="d:f fd:c p:r w:100% min-w:0 h:120 pt:1 px:1 bw:1 bc:border br:xxl o:h bg:surface @lg:h:auto @lg:f:1 @lg:min-h:0"
 			>
 				<div className="p:a t:1 r:2 h:calc(1.625rem) d:f ai:c g:3">
 					{resizable && active === "preview" && width !== null && (
@@ -266,7 +266,7 @@ export default function ComponentPlayground({
 			</YummaTabs>
 			{/* beside the stage, below it on a narrow screen */}
 			<Scroller
-				className="fs:0 bw:1 bc:border br:xl o:h bg:surface @lg:w:72 @lg:min-h:0"
+				className="fs:0 bw:1 bc:border br:xxl o:h bg:surface @lg:w:72 @lg:min-h:0"
 				viewportClassName="px:4 py:3"
 			>
 				<Look />
