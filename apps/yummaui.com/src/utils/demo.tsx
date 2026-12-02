@@ -179,7 +179,7 @@ export function resolveIcons(value: unknown): unknown {
 }
 
 /** The registry ids a scene names, so they can load before it renders. */
-/** Examples that pass the Styling drawer's settings on to the component they show. */
+/** Examples that pass the Playground panel's settings on to the component they show. */
 const FORWARDS = new Set(["button-group-split", "stat-live"]);
 
 /** The page a scene node belongs to: its own id, or the component a forwarding example shows. */
@@ -287,7 +287,7 @@ export function renderScene(
 
 export interface SceneState {
 	values: Record<string, unknown>;
-	/** The page's component, whose look props the Styling drawer sets on every instance. */
+	/** The page's component, whose look props the Playground panel sets on every instance. */
 	page?: string;
 	set: (key: string, value: unknown, fallback: unknown) => void;
 	/** Sets the preview's own scheme, so a Theme Switcher in it does what it says. */

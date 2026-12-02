@@ -98,9 +98,9 @@ export interface RegistryProp {
   handler?: string;
   controlled?: boolean;
   description?: string;
-  /** The Styling drawer turns it on, set to \`example\`, and off. */
+  /** The Playground panel turns it on, set to \`example\`, and off. */
   switch?: boolean;
-  /** What the Styling drawer offers for a prop that mixes booleans and words. */
+  /** What the Playground panel offers for a prop that mixes booleans and words. */
   choices?: (string | boolean)[];
 }
 
@@ -109,7 +109,7 @@ export interface RegistryMeta {
   props: RegistryProp[];
   /** The Example view: the component in use, often several times over. */
   scene: ChildExample[];
-  /** A named export of the component that the Styling drawer can wrap the preview in. */
+  /** A named export of the component that the Playground panel can wrap the preview in. */
   wrap?: { export: string; label: string };
   /** What the props table cannot say: behavior with no prop, and other exports. */
   usage?: { title: string; text: string }[];

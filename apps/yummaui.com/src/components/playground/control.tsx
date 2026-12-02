@@ -23,7 +23,7 @@ export function humanize(text: string) {
 		.join(" ");
 }
 
-/** A select over a prop's values, for the Styling drawer. */
+/** A select over a prop's values, for the Playground panel. */
 export function EnumSelect({
 	name,
 	values,
