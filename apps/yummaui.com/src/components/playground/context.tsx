@@ -50,7 +50,7 @@ interface Playground {
 	/** What the scene's components were changed to, by instance and prop. */
 	sceneValues: SceneValues;
 	setSceneValue: (key: string, value: unknown, fallback: unknown) => void;
-	/** Puts every instance back to its start, keeping the drawer's settings. */
+	/** Puts every instance back to its start, keeping the Playground panel's settings. */
 	resetScene: () => void;
 	accent: string;
 	setAccent: (family: string) => void;

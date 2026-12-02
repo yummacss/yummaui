@@ -23,7 +23,7 @@ export function humanize(text: string) {
 		.join(" ");
 }
 
-/** A select over a prop's values, for the Styling drawer. */
+/** A select over a prop's values, for the Playground panel. */
 export function EnumSelect({
 	name,
 	values,
@@ -48,7 +48,7 @@ export function EnumSelect({
 			onValueChange={(next) => next && onChange(next)}
 			size="sm"
 			shape="pill"
-			className="w:40"
+			className="w:100%"
 			container={container}
 		/>
 	);
@@ -98,7 +98,7 @@ export function SwatchSelect({
 			icon={icon}
 			size="sm"
 			shape="pill"
-			className="w:40"
+			className="w:100%"
 			container={container}
 		/>
 	);

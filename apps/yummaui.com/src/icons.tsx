@@ -10,7 +10,7 @@ import {
 	IconChevronLeft,
 	IconChevronRight,
 	IconChevronUp,
-	IconCode,
+	IconBraces,
 	IconCopy,
 	IconCornerDownLeft,
 	IconCube,
@@ -46,7 +46,7 @@ const line = (Glyph: Icon) => {
 export const ArrowUpRight = line(IconArrowUpRight);
 export const Check = line(IconCheck);
 export const Close = line(IconX);
-export const Code = line(IconCode);
+export const Code = line(IconBraces);
 export const ComponentSolid = line(IconCube);
 export const Copy = line(IconCopy);
 export const Desktop = line(IconDeviceDesktop);

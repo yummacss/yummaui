@@ -6,7 +6,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useMediaQuery } from "usehooks-ts";
 import { usePlayground } from "@/components/playground/context";
 import PreviewFrame, { usePreviewContainer } from "@/components/preview-frame";
-import { BaseUI } from "@/components/icons/icons";
+import { Look } from "@/components/playground/api";
+import Scroller from "@/components/ui/scroller";
 import { TabsPanel } from "@/components/tabs";
 import TokenBlock from "@/components/ui/token-block";
 import { Code, Globe, Refresh, Settings2 } from "@/icons";
@@ -39,20 +40,12 @@ const SNAP_GAP = 24;
 
 export default function ComponentPlayground({
 	resizable = false,
-	primitive = null,
 }: {
 	/** The frame drags narrower, for a whole screen region rather than one control. */
 	resizable?: boolean;
-	/** The Base UI part the component is built on, linked from the tab row. */
-	primitive?: string | null;
 }) {
 	const playground = usePlayground();
 	const [tab, setTab] = useState("preview");
-	// on a phone only the active tab keeps its label, so the actions beside it fit
-	// read after hydration, so the first client render matches the server's
-	const narrow = useMediaQuery("(max-width: 639px)", {
-		initializeWithValue: false,
-	});
 	// below the handle's breakpoint the frame takes the screen's width, which can be under a phone's
 	const handheld = useMediaQuery("(max-width: 767px)", {
 		initializeWithValue: false,
@@ -157,7 +150,7 @@ export default function ComponentPlayground({
 	return (
 		// its own stacking context, so the tabs' raised keys stay under the fixed navbar
 		<div
-			className={`d:f fd:c mt:6 bg:page is:i ${resizable ? "h:180" : "h:150"}`}
+			className={`d:f fd:c g:2 mt:6 p:2 bw:1 bc:border br:3xl bg:hover is:i @lg:fd:r ${resizable ? "@lg:h:180" : "@lg:h:150"}`}
 		>
 			<YummaTabs
 				value={active}
@@ -170,13 +163,13 @@ export default function ComponentPlayground({
 						value: "preview",
 						label: "Preview",
 						icon: <Globe className="w:4 h:4" />,
-						iconOnly: narrow && active !== "preview",
+						iconOnly: true,
 					},
 					{
 						value: "code",
 						label: "Code",
 						icon: <Code className="w:4 h:4" />,
-						iconOnly: narrow && active !== "code",
+						iconOnly: true,
 					},
 					...(config
 						? [
@@ -184,12 +177,12 @@ export default function ComponentPlayground({
 									value: "config",
 									label: "Configuration",
 									icon: <Settings2 className="w:4 h:4" />,
-									iconOnly: narrow && active !== "config",
+									iconOnly: true,
 								},
 							]
 						: []),
 				]}
-				className={`${FILL} p:r w:100% pt:1 px:1 bw:1 bc:border br:xl o:h bg:page`}
+				className="d:f fd:c p:r w:100% min-w:0 h:120 pt:1 px:1 bw:1 bc:border br:xxl o:h bg:surface @lg:h:auto @lg:f:1 @lg:min-h:0"
 			>
 				<div className="p:a t:1 r:2 h:calc(1.625rem) d:f ai:c g:3">
 					{resizable && active === "preview" && width !== null && (
@@ -202,31 +195,14 @@ export default function ComponentPlayground({
 								setRun((count) => count + 1);
 							}}
 							aria-label="Restart preview"
-							className="d:f ai:c g:2 h:100% px:2 bw:0 bg:transparent c:ink/60 fs:sm c:p h:c:ink fv:oc:ink fv:ow:2"
+							className="d:f ai:c jc:c w:7 h:100% br:lg bw:0 bg:transparent c:ink/60 c:p h:bg:hover h:c:ink fv:oc:ink fv:ow:2"
 						>
-							{/* the font sits high, so the label drops a pixel to center on its icon */}
 							<Refresh aria-hidden className="w:4 h:4" />
-							<span className="d:none @sm:d:i pt:px">Restart</span>
 						</Button>
 					)}
-					{active === "preview" && primitive && (
-						<span aria-hidden className="w:px h:4 bg:border" />
-					)}
-					{primitive && (
-						<a
-							href={`https://base-ui.com/react/components/${primitive}`}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label="Built on Base UI"
-							className="d:f ai:c g:2 px:2 c:ink/60 fs:sm td:none h:c:ink fv:oc:ink fv:ow:2"
-						>
-							<BaseUI aria-hidden className="w:4 h:4" />
-							<span className="d:none @sm:d:i pt:px">Built on Base UI</span>
-						</a>
-					)}
 				</div>
-				{/* the panels sit under the tab row, edge to edge */}
-				<div className={`${FILL} mt:1 mx:-1 btw:1 bc:border`}>
+				{/* the panels sit under the tabs, edge to edge, on the stage's own ground */}
+				<div className={`${FILL} mt:1 mx:-1`}>
 					<TabsPanel
 						value="preview"
 						className={resizable ? `${FILL} p:r bg:press` : FILL}
@@ -294,6 +270,13 @@ export default function ComponentPlayground({
 					)}
 				</div>
 			</YummaTabs>
+			{/* beside the stage, below it on a narrow screen */}
+			<Scroller
+				className="fs:0 bw:1 bc:border br:xxl o:h bg:surface @lg:w:56 @lg:min-h:0"
+				viewportClassName="px:4 py:3"
+			>
+				<Look />
+			</Scroller>
 		</div>
 	);
 }
@@ -326,7 +309,7 @@ function Scene({
 		};
 	}, [ids]);
 
-	// the page's own export the Styling drawer wraps the preview in, such as DrawerIndent
+	// the page's own export the Playground panel wraps the preview in, such as DrawerIndent
 	const wrap = playground?.meta?.wrap;
 	const wrapped =
 		Boolean(wrap) && playground?.sceneValues["all.$wrap"] === true;
