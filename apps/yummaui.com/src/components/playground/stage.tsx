@@ -10,7 +10,7 @@ import { Look } from "@/components/playground/api";
 import Scroller from "@/components/ui/scroller";
 import { TabsPanel } from "@/components/tabs";
 import TokenBlock from "@/components/ui/token-block";
-import { Code, Globe, Refresh, Settings2 } from "@/icons";
+import { Refresh } from "@/icons";
 import {
 	getRegistryTarget,
 	type RegistryMeta,
@@ -46,11 +46,6 @@ export default function ComponentPlayground({
 }) {
 	const playground = usePlayground();
 	const [tab, setTab] = useState("preview");
-	// on a phone only the active tab keeps its label, so the actions beside it fit
-	// read after hydration, so the first client render matches the server's
-	const narrow = useMediaQuery("(max-width: 639px)", {
-		initializeWithValue: false,
-	});
 	// below the handle's breakpoint the frame takes the screen's width, which can be under a phone's
 	const handheld = useMediaQuery("(max-width: 767px)", {
 		initializeWithValue: false,
@@ -162,27 +157,21 @@ export default function ComponentPlayground({
 				onValueChange={setTab}
 				size="sm"
 				shape="pill"
-				icon
+				icon={false}
 				items={[
 					{
 						value: "preview",
 						label: "Preview",
-						icon: <Globe className="w:4 h:4" />,
-						iconOnly: narrow && active !== "preview",
 					},
 					{
 						value: "code",
 						label: "Code",
-						icon: <Code className="w:4 h:4" />,
-						iconOnly: narrow && active !== "code",
 					},
 					...(config
 						? [
 								{
 									value: "config",
 									label: "Configuration",
-									icon: <Settings2 className="w:4 h:4" />,
-									iconOnly: narrow && active !== "config",
 								},
 							]
 						: []),
