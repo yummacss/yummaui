@@ -4,7 +4,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, type Shape, type Size, useShape } from "./style";
+import { FOCUS, RADIUS, Scroll, type Shape, type Size, useShape } from "./style";
 
 type Orientation = "horizontal" | "vertical";
 // a panel cannot be a pill; under pill it takes rounded corners
@@ -133,16 +133,88 @@ export default function TabsBase({
   const listShape = isVertical && shape === "pill" ? "rounded" : shape;
 
   const listClasses = merge(
-    "d:f p:r w:fc bg:well bs-o:sunk",
+    "d:f p:r bg:well bs-o:sunk",
+    isVertical ? "w:fc fd:c" : "w:max",
     RADIUS.bar[listShape],
-    isVertical && "fd:c",
-    hasPanels && !isVertical && "mb:3",
   );
 
   const indicatorClasses = merge(
     "p:a l:var(--active-tab-left) t:var(--active-tab-top) w:var(--active-tab-width) h:var(--active-tab-height) zi:0 bg:raised bs-o:key bw:1 bc:rim",
     RADIUS.control[shape],
     animated && "tp:a tdu:300 ttf:out-quart @prm:tp:none",
+  );
+
+  const list = (
+    <Tabs.List className={listClasses}>
+      {items.map((item) => {
+        const isSelected = value === item.value;
+        const glyph = icon ? item.icon : undefined;
+        const iconOnly = Boolean(glyph) && item.iconOnly;
+
+        const tabClasses = merge(
+          outline,
+          "p:r zi:10 fg:1 fs:0 d:f ai:c jc:c bg:transparent us:none",
+
+          item.count !== undefined ? "g:2" : "",
+          spec.tab,
+          RADIUS.control[shape],
+          item.disabled
+            ? "c:hint o:60 c:na"
+            : isSelected
+              ? "c:label"
+              : "c:hint h:c:label",
+        );
+
+        const labelClasses = ["p:r zi:10 fw:500", spec.text]
+          .filter(Boolean)
+          .join(" ");
+
+        return (
+          <Tabs.Tab
+            key={item.value}
+            value={item.value}
+            disabled={item.disabled}
+            className={tabClasses}
+            aria-label={iconOnly ? item.label : undefined}
+          >
+            {glyph && iconPosition === "leading" && (
+              <span className="d:f p:r zi:10">{glyph}</span>
+            )}
+            {glyph ? (
+              // an icon-only tab folds its label away, so the row eases as the indicator slides
+              <span
+                aria-hidden={iconOnly || undefined}
+                className={merge(
+                  labelClasses,
+                  "d:ib o:h ws:nw",
+                  animated ? "tp:a tdu:300 ttf:out-quart @prm:tp:none" : "",
+                  iconOnly
+                    ? "max-w:0 o:0 m:0"
+                    : merge("max-w:64 o:100", iconPosition === "leading" ? "ml:2" : "mr:2"),
+                )}
+              >
+                {item.label}
+              </span>
+            ) : (
+              <span className={labelClasses}>{item.label}</span>
+            )}
+            {glyph && iconPosition === "trailing" && (
+              <span className="d:f p:r zi:10">{glyph}</span>
+            )}
+            {item.count !== undefined && (
+              <span className="d:f p:r zi:10 ai:c jc:c h:5 px:2 br:9999 fs:xs fw:500 fvn:tn bg:fill c:on-fill">
+                {item.count}
+              </span>
+            )}
+          </Tabs.Tab>
+        );
+      })}
+
+      {}
+      <Tabs.Indicator
+        className={indicatorClasses}
+      />
+    </Tabs.List>
   );
 
   return (
@@ -152,76 +224,14 @@ export default function TabsBase({
       orientation={orientation}
       className={rootClasses}
     >
-      <Tabs.List className={listClasses}>
-        {items.map((item) => {
-          const isSelected = value === item.value;
-          const glyph = icon ? item.icon : undefined;
-          const iconOnly = Boolean(glyph) && item.iconOnly;
-
-          const tabClasses = merge(
-            outline,
-            "p:r zi:10 fg:1 d:f ai:c jc:c bg:transparent us:none",
-
-            item.count !== undefined ? "g:2" : "",
-            spec.tab,
-            RADIUS.control[shape],
-            item.disabled
-              ? "c:hint o:60 c:na"
-              : isSelected
-                ? "c:label"
-                : "c:hint h:c:label",
-          );
-
-          const labelClasses = ["p:r zi:10 fw:500", spec.text]
-            .filter(Boolean)
-            .join(" ");
-
-          return (
-            <Tabs.Tab
-              key={item.value}
-              value={item.value}
-              disabled={item.disabled}
-              className={tabClasses}
-              aria-label={iconOnly ? item.label : undefined}
-            >
-              {glyph && iconPosition === "leading" && (
-                <span className="d:f p:r zi:10">{glyph}</span>
-              )}
-              {glyph ? (
-                // an icon-only tab folds its label away, so the row eases as the indicator slides
-                <span
-                  aria-hidden={iconOnly || undefined}
-                  className={merge(
-                    labelClasses,
-                    "d:ib o:h ws:nw",
-                    animated ? "tp:a tdu:300 ttf:out-quart @prm:tp:none" : "",
-                    iconOnly
-                      ? "max-w:0 o:0 m:0"
-                      : merge("max-w:64 o:100", iconPosition === "leading" ? "ml:2" : "mr:2"),
-                  )}
-                >
-                  {item.label}
-                </span>
-              ) : (
-                <span className={labelClasses}>{item.label}</span>
-              )}
-              {glyph && iconPosition === "trailing" && (
-                <span className="d:f p:r zi:10">{glyph}</span>
-              )}
-              {item.count !== undefined && (
-                <span className="d:f p:r zi:10 ai:c jc:c h:5 px:2 br:9999 fs:xs fw:500 fvn:tn bg:fill c:on-fill">
-                  {item.count}
-                </span>
-              )}
-            </Tabs.Tab>
-          );
-        })}
-
-        {}
-        <Tabs.Indicator
-          className={indicatorClasses}
-        />
-      </Tabs.List>
+      {isVertical ? (
+        list
+      ) : (
+        // a row too wide for its box scrolls; the padding keeps the focus outline clear of the clip
+        <Scroll axis="x" className={merge("w:fc max-w:100% m:-1", hasPanels && "mb:2")} viewport="p:1">
+          {list}
+        </Scroll>
+      )}
 
       {hasPanels &&
         items.map((item) => (

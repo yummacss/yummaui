@@ -69,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **[components]** A Tabs row too wide for its box scrolls with the library's scrollbar instead of squeezing its tabs.
 - **[components]** Accordion's chevron sits at the leading end with `indicatorPosition="leading"`.
 - **[components]** Popups that scale in no longer shift their text by half a pixel when the animation ends.
 - **[components]** Toast shakes on a repeated press with the same spring as an invalid field.
