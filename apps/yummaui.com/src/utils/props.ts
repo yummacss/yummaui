@@ -46,7 +46,7 @@ export function inTableOrder<T extends { name: string }>(props: T[]): T[] {
 		.map((entry) => entry.prop);
 }
 
-// props that change how the component looks; text, handlers and plumbing stay out of the drawer
+// props that change how the component looks; text, handlers and plumbing stay out of the Playground panel
 const PLUMBING = new Set([
 	"shape",
 	"focus",
@@ -55,11 +55,11 @@ const PLUMBING = new Set([
 	"iconShape",
 ]);
 
-/** A prop the drawer turns on and off: it adds the prop, set to its example, or drops it. */
+/** A prop the Playground panel turns on and off: it adds the prop, set to its example, or drops it. */
 export const isSwitch = (prop: { switch?: boolean; example?: unknown }) =>
 	prop.switch === true && prop.example !== undefined;
 
-/** The props the Styling drawer offers: enums and plain booleans that change the look. */
+/** The props the Playground panel offers: enums and plain booleans that change the look. */
 export function lookProps<T extends RegistryProp>(props: T[]): T[] {
 	return props.filter(
 		(prop) =>

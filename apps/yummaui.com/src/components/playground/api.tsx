@@ -124,11 +124,9 @@ const SWATCHES = ACCENTS.map((family) => ({
 	colors: accentBars(family),
 }));
 
-/** Shape and Accent, the preview's styling. */
+/** The Playground panel beside the preview: its shape, accent and the component's own props. */
 export function Look() {
 	const playground = usePlayground();
-	// popups portal into the drawer, which sits above the page's layers
-	const [box, setBox] = useState<HTMLElement | null>(null);
 	if (!playground) return null;
 	// the shapes this component takes; a corner's circle is the preview's pill
 	const props = playground.meta?.props ?? [];
@@ -146,14 +144,17 @@ export function Look() {
 			: offered.includes("pill")
 				? "pill"
 				: offered[0];
-	const line = (name: string, control: React.ReactNode) => (
-		<div className="d:f fw:w ai:c jc:sb g:2 py:2 bc:border bbw:1">
+	// a select sits under its label so the panel stays narrow; a switch keeps its row
+	const line = (name: string, control: React.ReactNode, inline = false) => (
+		<div
+			className={`d:f g:2 py:2 bc:border bbw:1 ${inline ? "ai:c jc:sb" : "fd:c"}`}
+		>
 			<span className="c:ink fs:sm">{humanize(name)}</span>
 			{control}
 		</div>
 	);
 
-	// a preview drawn by an example takes no settings from the drawer
+	// a preview drawn by an example takes no settings from the panel
 	const owns = sceneIds(playground.meta?.scene ?? []).includes(playground.id);
 	const looks = owns ? lookProps(props) : [];
 	const own = findOwn(playground.meta?.scene ?? [], playground.id);
@@ -165,7 +166,8 @@ export function Look() {
 	};
 
 	return (
-		<div ref={setBox} className="d:f fd:c pb:4 mb:4">
+		<div className="d:f fd:c">
+			<h2 className="m:0 c:ink fs:sm fw:500">Playground</h2>
 			<p className="m:0 mb:1 c:ink/60 fs:xs lh:4">
 				Everything here sets the preview only.
 			</p>
@@ -173,7 +175,6 @@ export function Look() {
 				line(
 					"shape",
 					<EnumSelect
-						container={box}
 						name="shape"
 						values={offered}
 						value={shown}
@@ -183,7 +184,6 @@ export function Look() {
 			{line(
 				"accent",
 				<SwatchSelect
-					container={box}
 					name="accent"
 					options={SWATCHES}
 					value={playground.accent}
@@ -201,6 +201,7 @@ export function Look() {
 							playground.setSceneValue("all.$wrap", value, false)
 						}
 					/>,
+					true,
 				)}
 			{looks.length > 0 && (
 				<>
@@ -221,7 +222,6 @@ export function Look() {
 									prop.name,
 									choices ? (
 										<EnumSelect
-											container={box}
 											name={prop.name}
 											values={choices.map(String)}
 											value={String(current)}
@@ -247,7 +247,6 @@ export function Look() {
 										/>
 									) : (
 										<EnumSelect
-											container={box}
 											name={prop.name}
 											values={prop.values ?? []}
 											value={String(current)}
@@ -260,6 +259,7 @@ export function Look() {
 											}
 										/>
 									),
+									!choices && (prop.type === "boolean" || toggles),
 								)}
 							</Fragment>
 						);

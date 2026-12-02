@@ -10,8 +10,7 @@ import { ApiTable, Usage } from "@/components/playground/api";
 import Installation from "@/components/playground/install-command";
 import ComponentPlayground from "@/components/playground/stage";
 import TableOfContents from "@/components/ui/toc";
-import { getRegistryTarget, registryMeta } from "@/registry";
-import { type Primitives, primitiveSlug } from "@/utils/primitive";
+import { registryMeta } from "@/registry";
 
 interface Props {
 	children: ReactNode;
@@ -21,7 +20,6 @@ interface Props {
 	playgrounds: string[];
 	/** Slugs of the pages with `resizable: true`, whose preview drags narrower. */
 	resizable: string[];
-	primitives: Primitives;
 }
 
 export default function UIShell({
@@ -29,7 +27,6 @@ export default function UIShell({
 	sidebar,
 	playgrounds,
 	resizable,
-	primitives,
 }: Props) {
 	const pathname = usePathname();
 	const slug = (pathname || "")
@@ -52,14 +49,7 @@ export default function UIShell({
 				<article className="d:f fd:c f:1 min-h:0">
 					{children}
 					{playground && (
-						<ComponentPlayground
-							resizable={resizable.includes(playground)}
-							primitive={primitiveSlug(
-								primitives,
-								getRegistryTarget(playground).component,
-								getRegistryTarget(playground).install,
-							)}
-						/>
+						<ComponentPlayground resizable={resizable.includes(playground)} />
 					)}
 					{playground && <Installation />}
 					{playground && <ApiTable />}

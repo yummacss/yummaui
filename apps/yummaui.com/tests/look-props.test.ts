@@ -70,12 +70,12 @@ function render(
 	);
 }
 
-describe("the Styling drawer", () => {
+describe("the Playground panel", () => {
 	it("changes the preview with every setting it offers", async () => {
 		const inert: string[] = [];
 		for (const [page, meta] of Object.entries(registryMeta)) {
 			const scene = meta.scene;
-			// an example's preview takes no settings, and the drawer hides them
+			// an example's preview takes no settings, and the panel hides them
 			if (!scene || !sceneIds(scene).includes(page)) continue;
 			const loaded = await components(sceneIds(scene));
 			const own = findOwn(scene, page);
@@ -100,6 +100,8 @@ describe("the Styling drawer", () => {
 					inert.push(name);
 			}
 		}
-		expect(inert, "a setting in the drawer changes nothing").toEqual([]);
+		expect(inert, "a setting in the Playground panel changes nothing").toEqual(
+			[],
+		);
 	}, 60_000);
 });
