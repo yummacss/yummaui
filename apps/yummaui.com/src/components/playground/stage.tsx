@@ -10,7 +10,7 @@ import { Look } from "@/components/playground/api";
 import Scroller from "@/components/ui/scroller";
 import { TabsPanel } from "@/components/tabs";
 import TokenBlock from "@/components/ui/token-block";
-import { Refresh } from "@/icons";
+import { Code, Globe, Refresh, Settings2 } from "@/icons";
 import {
 	getRegistryTarget,
 	type RegistryMeta,
@@ -157,21 +157,27 @@ export default function ComponentPlayground({
 				onValueChange={setTab}
 				size="sm"
 				shape="pill"
-				icon={false}
+				icon
 				items={[
 					{
 						value: "preview",
 						label: "Preview",
+						icon: <Globe className="w:4 h:4" />,
+						iconOnly: true,
 					},
 					{
 						value: "code",
 						label: "Code",
+						icon: <Code className="w:4 h:4" />,
+						iconOnly: true,
 					},
 					...(config
 						? [
 								{
 									value: "config",
 									label: "Configuration",
+									icon: <Settings2 className="w:4 h:4" />,
+									iconOnly: true,
 								},
 							]
 						: []),
@@ -266,7 +272,7 @@ export default function ComponentPlayground({
 			</YummaTabs>
 			{/* beside the stage, below it on a narrow screen */}
 			<Scroller
-				className="fs:0 bw:1 bc:border br:xxl o:h bg:surface @lg:w:72 @lg:min-h:0"
+				className="fs:0 bw:1 bc:border br:xxl o:h bg:surface @lg:w:56 @lg:min-h:0"
 				viewportClassName="px:4 py:3"
 			>
 				<Look />

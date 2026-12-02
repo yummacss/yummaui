@@ -10,12 +10,11 @@ import {
 	SwatchSelect,
 } from "@/components/playground/control";
 import PropDescription from "@/components/prop-description";
-import { Button } from "@base-ui/react/button";
-import { NavArrowDown, Refresh } from "@/icons";
-import { ACCENTS, accentBars, DEFAULT_ACCENT } from "@/utils/accent";
+import { NavArrowDown } from "@/icons";
+import { ACCENTS, accentBars } from "@/utils/accent";
 import { findOwn, sceneIds } from "@/utils/demo";
 import { inTableOrder, isSwitch, lookProps, typeOf } from "@/utils/props";
-import { DEFAULT_SHAPE, SHAPES } from "@/utils/shapes.mjs";
+import { SHAPES } from "@/utils/shapes.mjs";
 
 /** A description's first sentence, opening on a press to the rest. */
 function Summary({ text }: { text?: string }) {
@@ -145,8 +144,11 @@ export function Look() {
 			: offered.includes("pill")
 				? "pill"
 				: offered[0];
-	const line = (name: string, control: React.ReactNode) => (
-		<div className="d:f fw:w ai:c jc:sb g:2 py:2 bc:border bbw:1">
+	// a select sits under its label so the panel stays narrow; a switch keeps its row
+	const line = (name: string, control: React.ReactNode, inline = false) => (
+		<div
+			className={`d:f g:2 py:2 bc:border bbw:1 ${inline ? "ai:c jc:sb" : "fd:c"}`}
+		>
 			<span className="c:ink fs:sm">{humanize(name)}</span>
 			{control}
 		</div>
@@ -163,25 +165,9 @@ export function Look() {
 			: fallback;
 	};
 
-	const reset = () => {
-		for (const key of Object.keys(playground.sceneValues))
-			if (key.startsWith("all.")) playground.setSceneValue(key, null, null);
-		playground.setShape(DEFAULT_SHAPE);
-		playground.setAccent(DEFAULT_ACCENT);
-	};
-
 	return (
 		<div className="d:f fd:c">
-			<div className="d:f ai:c jc:sb g:2">
-				<h2 className="m:0 c:ink fs:sm fw:500">Playground</h2>
-				<Button
-					onClick={reset}
-					className="d:f ai:c g:1 h:7 px:2 mr:-2 bw:0 br:9999 bg:transparent c:ink/60 fs:xs c:p h:c:ink fv:oc:ink fv:ow:2"
-				>
-					<Refresh aria-hidden className="w:3 h:3" />
-					Reset
-				</Button>
-			</div>
+			<h2 className="m:0 c:ink fs:sm fw:500">Playground</h2>
 			<p className="m:0 mb:1 c:ink/60 fs:xs lh:4">
 				Everything here sets the preview only.
 			</p>
@@ -215,6 +201,7 @@ export function Look() {
 							playground.setSceneValue("all.$wrap", value, false)
 						}
 					/>,
+					true,
 				)}
 			{looks.length > 0 && (
 				<>
@@ -272,6 +259,7 @@ export function Look() {
 											}
 										/>
 									),
+									!choices && (prop.type === "boolean" || toggles),
 								)}
 							</Fragment>
 						);
