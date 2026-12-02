@@ -3,17 +3,12 @@ import Navbar from "@/components/ui/navbar";
 import UIShell from "@/components/ui/shell";
 import Sidebar, { menu } from "@/components/ui/sidebar";
 import SkipLink from "@/components/ui/skip-link";
-import type { Primitives } from "@/utils/primitive";
 
 const playgrounds = uis
 	.filter((ui) => ui.playground)
 	.map((ui) => ui._meta.path);
 
 const resizable = uis.filter((ui) => ui.resizable).map((ui) => ui._meta.path);
-
-const primitives: Primitives = Object.fromEntries(
-	uis.flatMap((ui) => (ui.primitive ? [[ui._meta.path, ui.primitive]] : [])),
-);
 
 export default function SectionLayout({
 	children,
@@ -33,7 +28,6 @@ export default function SectionLayout({
 					sidebar={<Sidebar />}
 					playgrounds={playgrounds}
 					resizable={resizable}
-					primitives={primitives}
 				>
 					{children}
 				</UIShell>

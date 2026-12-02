@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/json-ld";
 import Pagination from "@/components/ui/pagination";
-import StylingButton from "@/components/playground/styling-button";
+import { BaseUI } from "@/components/icons/icons";
+import { getRegistryTarget } from "@/registry";
+import { primitiveSlug } from "@/utils/primitive";
 import ViewMarkdown from "@/components/ui/view-markdown";
 import { pagePath, UI_ORIGIN } from "@/utils/hosts";
 import { getNavigation } from "@/utils/pagination";
@@ -56,6 +58,15 @@ export default async function Page({
 	const navigation = getNavigation(slug);
 
 	const stage = Boolean(ui.playground);
+	const target = getRegistryTarget(slug);
+	const primitive =
+		stage && ui.primitive
+			? primitiveSlug(
+					{ [target.component]: ui.primitive },
+					target.component,
+					target.install,
+				)
+			: null;
 
 	return (
 		<div className={stage ? "d:f fd:c fs:0" : "d:f fd:c f:1 min-h:0 mb:16"}>
@@ -67,7 +78,6 @@ export default async function Page({
 						</h1>
 						{/* centered on the title's first line: (54px line - 32px buttons) / 2 */}
 						<div className="d:f fs:0 ai:c g:2 mt:3">
-							<StylingButton />
 							<Pagination
 								previous={navigation.previous}
 								next={navigation.next}
@@ -75,7 +85,20 @@ export default async function Page({
 						</div>
 					</div>
 					{ui.description && <p className="c:ink/70 fs:lg">{ui.description}</p>}
-					<ViewMarkdown />
+					<div className="d:f fw:w ai:c cg:5 rg:2 mt:4">
+						<ViewMarkdown />
+						{primitive && (
+							<a
+								href={`https://base-ui.com/react/components/${primitive}`}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="d:if ai:c g:2 c:ink/70 fs:sm td:none h:c:ink fv:oc:ink fv:ow:2"
+							>
+								<BaseUI aria-hidden className="w:4 h:4" />
+								Built on Base UI
+							</a>
+						)}
+					</div>
 				</div>
 			)}
 			<div>

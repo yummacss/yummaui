@@ -6,7 +6,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useMediaQuery } from "usehooks-ts";
 import { usePlayground } from "@/components/playground/context";
 import PreviewFrame, { usePreviewContainer } from "@/components/preview-frame";
-import { BaseUI } from "@/components/icons/icons";
+import { Look } from "@/components/playground/api";
+import Scroller from "@/components/ui/scroller";
 import { TabsPanel } from "@/components/tabs";
 import TokenBlock from "@/components/ui/token-block";
 import { Code, Globe, Refresh, Settings2 } from "@/icons";
@@ -39,12 +40,9 @@ const SNAP_GAP = 24;
 
 export default function ComponentPlayground({
 	resizable = false,
-	primitive = null,
 }: {
 	/** The frame drags narrower, for a whole screen region rather than one control. */
 	resizable?: boolean;
-	/** The Base UI part the component is built on, linked from the tab row. */
-	primitive?: string | null;
 }) {
 	const playground = usePlayground();
 	const [tab, setTab] = useState("preview");
@@ -157,7 +155,7 @@ export default function ComponentPlayground({
 	return (
 		// its own stacking context, so the tabs' raised keys stay under the fixed navbar
 		<div
-			className={`d:f fd:c mt:6 bg:page is:i ${resizable ? "h:180" : "h:150"}`}
+			className={`d:f fd:c mt:6 is:i ${resizable ? "@lg:h:180" : "@lg:h:150"}`}
 		>
 			<YummaTabs
 				value={active}
@@ -189,7 +187,7 @@ export default function ComponentPlayground({
 							]
 						: []),
 				]}
-				className={`${FILL} p:r w:100% pt:1 px:1 bw:1 bc:border br:xl o:h bg:page`}
+				className={`${FILL} p:r w:100% p:1 bw:1 bc:border br:3xl o:h bg:hover`}
 			>
 				<div className="p:a t:1 r:2 h:calc(1.625rem) d:f ai:c g:3">
 					{resizable && active === "preview" && width !== null && (
@@ -209,89 +207,82 @@ export default function ComponentPlayground({
 							<span className="d:none @sm:d:i pt:px">Restart</span>
 						</Button>
 					)}
-					{active === "preview" && primitive && (
-						<span aria-hidden className="w:px h:4 bg:border" />
-					)}
-					{primitive && (
-						<a
-							href={`https://base-ui.com/react/components/${primitive}`}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label="Built on Base UI"
-							className="d:f ai:c g:2 px:2 c:ink/60 fs:sm td:none h:c:ink fv:oc:ink fv:ow:2"
-						>
-							<BaseUI aria-hidden className="w:4 h:4" />
-							<span className="d:none @sm:d:i pt:px">Built on Base UI</span>
-						</a>
-					)}
 				</div>
-				{/* the panels sit under the tab row, edge to edge */}
-				<div className={`${FILL} mt:1 mx:-1 btw:1 bc:border`}>
-					<TabsPanel
-						value="preview"
-						className={resizable ? `${FILL} p:r bg:press` : FILL}
-					>
-						{resizable ? (
-							<Resizable
-								defaultSize={{ width: "100%", height: "100%" }}
-								minWidth={handheld ? undefined : PHONE}
-								maxWidth="100%"
-								enable={{ right: true }}
-								snap={{ x: SNAP }}
-								snapGap={SNAP_GAP}
-								onResizeStart={() => setResizing(true)}
-								onResize={(_event, _direction, element) => track(element)}
-								onResizeStop={(_event, _direction, element) => {
-									setResizing(false);
-									track(element);
-								}}
-								// a phone has no room to drag, so the handle is a tablet & desktop thing
-								handleClasses={{ right: "d:none @md:d:b" }}
-								// the grip alone resizes, inset from the frame's edge
-								handleStyles={{
-									right: {
-										top: "50%",
-										right: 4,
-										width: 16,
-										height: 72,
-										marginTop: -36,
-										zIndex: 20,
-									},
-								}}
-								handleComponent={{
-									// the mobile navigation sheet's handle, stood upright
-									right: (
-										<span className="d:f ai:c jc:c w:100% h:100% c:er">
-											<span
-												className={`w:1 h:14 tp:c tdu:150 ${
-													resizing ? "bg:ink/40" : "bg:border"
-												}`}
-											/>
-										</span>
-									),
-								}}
-								className={`d:f fd:c bc:border ${narrowed ? "brw:1" : ""}`}
-							>
-								<div
-									className={`d:f fd:c f:1 min-h:0 ${resizing ? "pe:none" : ""}`}
+				{/* the stage and the Playground panel sit side by side, the panel below on a narrow screen */}
+				<div className="d:f fd:c g:1 mt:1 f:1 min-h:0 @lg:fd:r">
+					<div className="d:f fd:c h:120 min-w:0 bw:1 bc:border br:xl o:h bg:page @lg:h:auto @lg:f:1 @lg:min-h:0">
+						<TabsPanel
+							value="preview"
+							className={resizable ? `${FILL} p:r bg:press` : FILL}
+						>
+							{resizable ? (
+								<Resizable
+									defaultSize={{ width: "100%", height: "100%" }}
+									minWidth={handheld ? undefined : PHONE}
+									maxWidth="100%"
+									enable={{ right: true }}
+									snap={{ x: SNAP }}
+									snapGap={SNAP_GAP}
+									onResizeStart={() => setResizing(true)}
+									onResize={(_event, _direction, element) => track(element)}
+									onResizeStop={(_event, _direction, element) => {
+										setResizing(false);
+										track(element);
+									}}
+									// a phone has no room to drag, so the handle is a tablet & desktop thing
+									handleClasses={{ right: "d:none @md:d:b" }}
+									// the grip alone resizes, inset from the frame's edge
+									handleStyles={{
+										right: {
+											top: "50%",
+											right: 4,
+											width: 16,
+											height: 72,
+											marginTop: -36,
+											zIndex: 20,
+										},
+									}}
+									handleComponent={{
+										// the mobile navigation sheet's handle, stood upright
+										right: (
+											<span className="d:f ai:c jc:c w:100% h:100% c:er">
+												<span
+													className={`w:1 h:14 tp:c tdu:150 ${
+														resizing ? "bg:ink/40" : "bg:border"
+													}`}
+												/>
+											</span>
+										),
+									}}
+									className={`d:f fd:c bc:border ${narrowed ? "brw:1" : ""}`}
 								>
-									{frame}
-								</div>
-							</Resizable>
-						) : (
-							frame
-						)}
-					</TabsPanel>
-
-					<TabsPanel value="code" className={FILL}>
-						<TokenBlock tokens={usage} className={FILL} />
-					</TabsPanel>
-
-					{config && (
-						<TabsPanel value="config" className={FILL}>
-							<TokenBlock tokens={buildConfig(config)} className={FILL} />
+									<div
+										className={`d:f fd:c f:1 min-h:0 ${resizing ? "pe:none" : ""}`}
+									>
+										{frame}
+									</div>
+								</Resizable>
+							) : (
+								frame
+							)}
 						</TabsPanel>
-					)}
+
+						<TabsPanel value="code" className={FILL}>
+							<TokenBlock tokens={usage} className={FILL} />
+						</TabsPanel>
+
+						{config && (
+							<TabsPanel value="config" className={FILL}>
+								<TokenBlock tokens={buildConfig(config)} className={FILL} />
+							</TabsPanel>
+						)}
+					</div>
+					<Scroller
+						className="fs:0 bw:1 bc:border br:xl o:h bg:surface @lg:w:72 @lg:min-h:0"
+						viewportClassName="px:4 py:3"
+					>
+						<Look />
+					</Scroller>
 				</div>
 			</YummaTabs>
 		</div>
@@ -326,7 +317,7 @@ function Scene({
 		};
 	}, [ids]);
 
-	// the page's own export the Styling drawer wraps the preview in, such as DrawerIndent
+	// the page's own export the Playground panel wraps the preview in, such as DrawerIndent
 	const wrap = playground?.meta?.wrap;
 	const wrapped =
 		Boolean(wrap) && playground?.sceneValues["all.$wrap"] === true;

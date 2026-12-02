@@ -10,11 +10,12 @@ import {
 	SwatchSelect,
 } from "@/components/playground/control";
 import PropDescription from "@/components/prop-description";
-import { NavArrowDown } from "@/icons";
-import { ACCENTS, accentBars } from "@/utils/accent";
+import { Button } from "@base-ui/react/button";
+import { NavArrowDown, Refresh } from "@/icons";
+import { ACCENTS, accentBars, DEFAULT_ACCENT } from "@/utils/accent";
 import { findOwn, sceneIds } from "@/utils/demo";
 import { inTableOrder, isSwitch, lookProps, typeOf } from "@/utils/props";
-import { SHAPES } from "@/utils/shapes.mjs";
+import { DEFAULT_SHAPE, SHAPES } from "@/utils/shapes.mjs";
 
 /** A description's first sentence, opening on a press to the rest. */
 function Summary({ text }: { text?: string }) {
@@ -124,11 +125,9 @@ const SWATCHES = ACCENTS.map((family) => ({
 	colors: accentBars(family),
 }));
 
-/** Shape and Accent, the preview's styling. */
+/** The Playground panel beside the preview: its shape, accent and the component's own props. */
 export function Look() {
 	const playground = usePlayground();
-	// popups portal into the drawer, which sits above the page's layers
-	const [box, setBox] = useState<HTMLElement | null>(null);
 	if (!playground) return null;
 	// the shapes this component takes; a corner's circle is the preview's pill
 	const props = playground.meta?.props ?? [];
@@ -153,7 +152,7 @@ export function Look() {
 		</div>
 	);
 
-	// a preview drawn by an example takes no settings from the drawer
+	// a preview drawn by an example takes no settings from the panel
 	const owns = sceneIds(playground.meta?.scene ?? []).includes(playground.id);
 	const looks = owns ? lookProps(props) : [];
 	const own = findOwn(playground.meta?.scene ?? [], playground.id);
@@ -164,8 +163,25 @@ export function Look() {
 			: fallback;
 	};
 
+	const reset = () => {
+		for (const key of Object.keys(playground.sceneValues))
+			if (key.startsWith("all.")) playground.setSceneValue(key, null, null);
+		playground.setShape(DEFAULT_SHAPE);
+		playground.setAccent(DEFAULT_ACCENT);
+	};
+
 	return (
-		<div ref={setBox} className="d:f fd:c pb:4 mb:4">
+		<div className="d:f fd:c">
+			<div className="d:f ai:c jc:sb g:2">
+				<h2 className="m:0 c:ink fs:sm fw:500">Playground</h2>
+				<Button
+					onClick={reset}
+					className="d:f ai:c g:1 h:7 px:2 mr:-2 bw:0 br:9999 bg:transparent c:ink/60 fs:xs c:p h:c:ink fv:oc:ink fv:ow:2"
+				>
+					<Refresh aria-hidden className="w:3 h:3" />
+					Reset
+				</Button>
+			</div>
 			<p className="m:0 mb:1 c:ink/60 fs:xs lh:4">
 				Everything here sets the preview only.
 			</p>
@@ -173,7 +189,6 @@ export function Look() {
 				line(
 					"shape",
 					<EnumSelect
-						container={box}
 						name="shape"
 						values={offered}
 						value={shown}
@@ -183,7 +198,6 @@ export function Look() {
 			{line(
 				"accent",
 				<SwatchSelect
-					container={box}
 					name="accent"
 					options={SWATCHES}
 					value={playground.accent}
@@ -221,7 +235,6 @@ export function Look() {
 									prop.name,
 									choices ? (
 										<EnumSelect
-											container={box}
 											name={prop.name}
 											values={choices.map(String)}
 											value={String(current)}
@@ -247,7 +260,6 @@ export function Look() {
 										/>
 									) : (
 										<EnumSelect
-											container={box}
 											name={prop.name}
 											values={prop.values ?? []}
 											value={String(current)}
