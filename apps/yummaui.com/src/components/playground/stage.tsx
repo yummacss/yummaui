@@ -155,7 +155,7 @@ export default function ComponentPlayground({
 	return (
 		// its own stacking context, so the tabs' raised keys stay under the fixed navbar
 		<div
-			className={`d:f fd:c mt:6 is:i ${resizable ? "@lg:h:180" : "@lg:h:150"}`}
+			className={`d:f fd:c g:1 mt:6 p:1 bw:1 bc:border br:3xl bg:hover is:i @lg:fd:r ${resizable ? "@lg:h:180" : "@lg:h:150"}`}
 		>
 			<YummaTabs
 				value={active}
@@ -187,7 +187,7 @@ export default function ComponentPlayground({
 							]
 						: []),
 				]}
-				className={`${FILL} p:r w:100% p:1 bw:1 bc:border br:3xl o:h bg:hover`}
+				className="d:f fd:c p:r w:100% min-w:0 h:120 pt:1 px:1 bw:1 bc:border br:xl o:h bg:surface @lg:h:auto @lg:f:1 @lg:min-h:0"
 			>
 				<div className="p:a t:1 r:2 h:calc(1.625rem) d:f ai:c g:3">
 					{resizable && active === "preview" && width !== null && (
@@ -200,91 +200,88 @@ export default function ComponentPlayground({
 								setRun((count) => count + 1);
 							}}
 							aria-label="Restart preview"
-							className="d:f ai:c g:2 h:100% px:2 bw:0 bg:transparent c:ink/60 fs:sm c:p h:c:ink fv:oc:ink fv:ow:2"
+							className="d:f ai:c jc:c w:7 h:100% br:lg bw:0 bg:transparent c:ink/60 c:p h:bg:hover h:c:ink fv:oc:ink fv:ow:2"
 						>
-							{/* the font sits high, so the label drops a pixel to center on its icon */}
 							<Refresh aria-hidden className="w:4 h:4" />
-							<span className="d:none @sm:d:i pt:px">Restart</span>
 						</Button>
 					)}
 				</div>
-				{/* the stage and the Playground panel sit side by side, the panel below on a narrow screen */}
-				<div className="d:f fd:c g:1 mt:1 f:1 min-h:0 @lg:fd:r">
-					<div className="d:f fd:c h:120 min-w:0 bw:1 bc:border br:xl o:h bg:page @lg:h:auto @lg:f:1 @lg:min-h:0">
-						<TabsPanel
-							value="preview"
-							className={resizable ? `${FILL} p:r bg:press` : FILL}
-						>
-							{resizable ? (
-								<Resizable
-									defaultSize={{ width: "100%", height: "100%" }}
-									minWidth={handheld ? undefined : PHONE}
-									maxWidth="100%"
-									enable={{ right: true }}
-									snap={{ x: SNAP }}
-									snapGap={SNAP_GAP}
-									onResizeStart={() => setResizing(true)}
-									onResize={(_event, _direction, element) => track(element)}
-									onResizeStop={(_event, _direction, element) => {
-										setResizing(false);
-										track(element);
-									}}
-									// a phone has no room to drag, so the handle is a tablet & desktop thing
-									handleClasses={{ right: "d:none @md:d:b" }}
-									// the grip alone resizes, inset from the frame's edge
-									handleStyles={{
-										right: {
-											top: "50%",
-											right: 4,
-											width: 16,
-											height: 72,
-											marginTop: -36,
-											zIndex: 20,
-										},
-									}}
-									handleComponent={{
-										// the mobile navigation sheet's handle, stood upright
-										right: (
-											<span className="d:f ai:c jc:c w:100% h:100% c:er">
-												<span
-													className={`w:1 h:14 tp:c tdu:150 ${
-														resizing ? "bg:ink/40" : "bg:border"
-													}`}
-												/>
-											</span>
-										),
-									}}
-									className={`d:f fd:c bc:border ${narrowed ? "brw:1" : ""}`}
-								>
-									<div
-										className={`d:f fd:c f:1 min-h:0 ${resizing ? "pe:none" : ""}`}
-									>
-										{frame}
-									</div>
-								</Resizable>
-							) : (
-								frame
-							)}
-						</TabsPanel>
-
-						<TabsPanel value="code" className={FILL}>
-							<TokenBlock tokens={usage} className={FILL} />
-						</TabsPanel>
-
-						{config && (
-							<TabsPanel value="config" className={FILL}>
-								<TokenBlock tokens={buildConfig(config)} className={FILL} />
-							</TabsPanel>
-						)}
-					</div>
-					<Scroller
-						className="fs:0 bw:1 bc:border br:xl o:h bg:surface @lg:w:72 @lg:min-h:0"
-						viewportClassName="px:4 py:3"
+				{/* the panels sit under the tabs, edge to edge, on the stage's own ground */}
+				<div className={`${FILL} mt:1 mx:-1`}>
+					<TabsPanel
+						value="preview"
+						className={resizable ? `${FILL} p:r bg:press` : FILL}
 					>
-						<Look />
-					</Scroller>
+						{resizable ? (
+							<Resizable
+								defaultSize={{ width: "100%", height: "100%" }}
+								minWidth={handheld ? undefined : PHONE}
+								maxWidth="100%"
+								enable={{ right: true }}
+								snap={{ x: SNAP }}
+								snapGap={SNAP_GAP}
+								onResizeStart={() => setResizing(true)}
+								onResize={(_event, _direction, element) => track(element)}
+								onResizeStop={(_event, _direction, element) => {
+									setResizing(false);
+									track(element);
+								}}
+								// a phone has no room to drag, so the handle is a tablet & desktop thing
+								handleClasses={{ right: "d:none @md:d:b" }}
+								// the grip alone resizes, inset from the frame's edge
+								handleStyles={{
+									right: {
+										top: "50%",
+										right: 4,
+										width: 16,
+										height: 72,
+										marginTop: -36,
+										zIndex: 20,
+									},
+								}}
+								handleComponent={{
+									// the mobile navigation sheet's handle, stood upright
+									right: (
+										<span className="d:f ai:c jc:c w:100% h:100% c:er">
+											<span
+												className={`w:1 h:14 tp:c tdu:150 ${
+													resizing ? "bg:ink/40" : "bg:border"
+												}`}
+											/>
+										</span>
+									),
+								}}
+								className={`d:f fd:c bc:border ${narrowed ? "brw:1" : ""}`}
+							>
+								<div
+									className={`d:f fd:c f:1 min-h:0 ${resizing ? "pe:none" : ""}`}
+								>
+									{frame}
+								</div>
+							</Resizable>
+						) : (
+							frame
+						)}
+					</TabsPanel>
+
+					<TabsPanel value="code" className={FILL}>
+						<TokenBlock tokens={usage} className={FILL} />
+					</TabsPanel>
+
+					{config && (
+						<TabsPanel value="config" className={FILL}>
+							<TokenBlock tokens={buildConfig(config)} className={FILL} />
+						</TabsPanel>
+					)}
 				</div>
 			</YummaTabs>
+			{/* beside the stage, below it on a narrow screen */}
+			<Scroller
+				className="fs:0 bw:1 bc:border br:xl o:h bg:surface @lg:w:72 @lg:min-h:0"
+				viewportClassName="px:4 py:3"
+			>
+				<Look />
+			</Scroller>
 		</div>
 	);
 }
