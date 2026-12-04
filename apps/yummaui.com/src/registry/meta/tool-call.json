@@ -53,7 +53,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the card. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the card. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

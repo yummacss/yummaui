@@ -300,14 +300,14 @@ export interface CalendarProps<M extends Mode = "single"> {
   footer?: boolean;
   /**
    * Corner radius of the panel and its day keys. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   shape?: Shape;
   /** Blocks picking and dims every day. */
   disabled?: boolean;
   /**
    * The picked day's key sliding to the next pick. Turn it off for one that
-   * jumps; reduced motion does the same. Inherits the nearest `YummaUI`.
+   * jumps; reduced motion does the same. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

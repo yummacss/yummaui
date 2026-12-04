@@ -102,7 +102,7 @@ export interface BadgeProps {
    * stays neutral regardless.
    */
   intent?: Intent;
-  /** Corner radius. Inherits the nearest `YummaUI`. */
+  /** Corner radius. Inherits the nearest `Provider`. */
   shape?: Shape;
   /** Padding, text size and icon size together. */
   size?: Size;

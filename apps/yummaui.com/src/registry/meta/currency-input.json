@@ -81,7 +81,7 @@
         "rounded",
         "pill"
       ],
-      "description": "Corner radius of the field and its popup. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the field and its popup. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",

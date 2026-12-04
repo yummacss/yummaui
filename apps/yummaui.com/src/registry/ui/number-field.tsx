@@ -74,14 +74,14 @@ export interface NumberFieldProps
    */
   size?: Size;
   /**
-   * Corner radius on the group's outer edges. Inherits the nearest `YummaUI`.
+   * Corner radius on the group's outer edges. Inherits the nearest `Provider`.
    */
   shape?: Shape;
 
   /**
    * Rolls the value when a step changes it, only the digits that differ moving.
    * Typing changes it in place, and reduced motion does the same. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   animated?: boolean;
   /**

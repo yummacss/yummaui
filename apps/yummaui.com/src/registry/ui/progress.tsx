@@ -24,12 +24,12 @@ export interface ProgressProps {
   shimmer?: boolean;
   /**
    * Corner radius on both the track and the indicator. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   shape?: Shape;
   /**
    * The indicator's width transition as `value` changes. Indeterminate progress
-   * always animates regardless of this. Inherits the nearest `YummaUI`.
+   * always animates regardless of this. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

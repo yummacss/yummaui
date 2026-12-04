@@ -20,7 +20,7 @@ export interface SuggestionsProps {
   onSelect?: (suggestion: Suggestion) => void;
   /** A row of chips that wraps, or a grid of cards for an empty chat. */
   variant?: "chips" | "cards";
-  /** Corner radius of the chips or cards. Inherits the nearest `YummaUI`. */
+  /** Corner radius of the chips or cards. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

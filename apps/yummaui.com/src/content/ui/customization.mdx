@@ -36,18 +36,18 @@ Components pass your classes through [`merge`](https://www.yummacss.com/docs/cla
 	component's own classes.
 </Note>
 
-## Using `YummaUI`
+## Using `Provider`
 
-`YummaUI` sets the app-wide defaults for every component inside it, so one wrapper sets up the whole app.
+`Provider` sets the app-wide defaults for every component inside it, so one wrapper sets up the whole app.
 
-```tsx "YummaUI"
-import { YummaUI } from "@/components/ui/style";
+```tsx "Provider"
+import { Provider } from "@/components/ui/style";
 
 export default function Layout({ children }) {
 	return (
-		<YummaUI shape="pill" animated={false}>
+		<Provider shape="pill" animated={false}>
 			{children}
-		</YummaUI>
+		</Provider>
 	);
 }
 ```
@@ -66,8 +66,8 @@ A component's own prop still wins.
 
 | Export        | What it is for                                                           |
 | ------------- | ------------------------------------------------------------------------ |
-| `useShape`    | The shape to draw: the component's prop, else the nearest `YummaUI`.     |
-| `useAnimated` | Whether to animate: the component's prop, else the nearest `YummaUI`.    |
+| `useShape`    | The shape to draw: the component's prop, else the nearest `Provider`.    |
+| `useAnimated` | Whether to animate: the component's prop, else the nearest `Provider`.   |
 | `RADIUS`      | The corner classes for each kind of part, by shape.                      |
 | `FOCUS`       | The focus outline every component draws.                                 |
 | `Fit`         | A box that eases its height to its content.                              |

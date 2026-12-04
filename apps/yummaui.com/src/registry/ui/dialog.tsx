@@ -87,13 +87,13 @@ export interface DialogProps {
    */
   size?: Size;
   /**
-   * Corner radius on the popup and its buttons. Inherits the nearest `YummaUI`.
+   * Corner radius on the popup and its buttons. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The backdrop's fade and the popup's scale-in. Turn it off for an instant
    * dialog, or when the user has asked for reduced motion. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   animated?: boolean;
   /**

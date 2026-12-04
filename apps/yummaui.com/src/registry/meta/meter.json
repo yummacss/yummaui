@@ -86,13 +86,13 @@
         "pill"
       ],
       "default": "pill",
-      "description": "Corner radius of the track. Inherits the nearest `YummaUI`; under one it does not take, a pill."
+      "description": "Corner radius of the track. Inherits the nearest `Provider`; under one it does not take, a pill."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The indicator's width transition and the value's roll as `value` changes. Reduced motion turns both off. Inherits the nearest `YummaUI`."
+      "description": "The indicator's width transition and the value's roll as `value` changes. Reduced motion turns both off. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

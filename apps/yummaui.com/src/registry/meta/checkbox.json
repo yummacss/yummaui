@@ -77,7 +77,7 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius. Inherits the nearest `YummaUI`; under `pill`, `rounded`."
+      "description": "Corner radius. Inherits the nearest `Provider`; under `pill`, `rounded`."
     },
     {
       "name": "disabled",
@@ -95,7 +95,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The mark's transition when the box is ticked. Turn it off for a static form, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
+      "description": "The mark's transition when the box is ticked. Turn it off for a static form, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

@@ -65,7 +65,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the group's outer edges. Inherits the nearest `YummaUI`."
+      "description": "Corner radius on the group's outer edges. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -83,7 +83,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "Rolls the value when a step changes it, only the digits that differ moving. Typing changes it in place, and reduced motion does the same. Inherits the nearest `YummaUI`."
+      "description": "Rolls the value when a step changes it, only the digits that differ moving. Typing changes it in place, and reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

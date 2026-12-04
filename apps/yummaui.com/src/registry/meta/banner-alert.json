@@ -43,7 +43,7 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius of the strip and its dismiss button. Inherits the nearest `YummaUI`; under one it does not take, `rounded`."
+      "description": "Corner radius of the strip and its dismiss button. Inherits the nearest `Provider`; under one it does not take, `rounded`."
     },
     {
       "name": "className",

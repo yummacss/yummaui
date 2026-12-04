@@ -86,7 +86,7 @@ export interface FileUploadProps {
    * removal.
    */
   onFilesChange?: (files: File[]) => void;
-  /** Corner radius. Inherits the nearest `YummaUI`. */
+  /** Corner radius. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * `dashed` is the drop-zone convention and carries the extra width it needs

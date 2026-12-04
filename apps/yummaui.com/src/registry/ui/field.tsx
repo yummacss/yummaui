@@ -88,7 +88,7 @@ export interface FieldProps
   success?: string;
   /** Height and width of the control. */
   size?: Size;
-  /** Corner radius. Inherits the nearest `YummaUI`. */
+  /** Corner radius. Inherits the nearest `Provider`. */
   shape?: Shape;
 
   /**

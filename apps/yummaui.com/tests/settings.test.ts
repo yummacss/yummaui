@@ -2,7 +2,7 @@ import { createElement as h, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
 import Button from "@/registry/ui/button";
-import { YummaUI } from "@/registry/ui/style";
+import { Provider } from "@/registry/ui/style";
 import Tabs from "@/registry/ui/tabs";
 
 const items = [
@@ -13,9 +13,9 @@ const items = [
 const tabs = (animated?: boolean) => h(Tabs, { items, animated });
 const render = (node: ReactNode) => renderToStaticMarkup(node);
 const inside = (props: object, node: ReactNode) =>
-	render(h(YummaUI, { ...props, children: node }));
+	render(h(Provider, { ...props, children: node }));
 
-describe("YummaUI", () => {
+describe("Provider", () => {
 	it("sets the shape of every component inside", () => {
 		expect(inside({ shape: "pill" }, h(Button, {}, "Save"))).toContain(
 			"br:9999",

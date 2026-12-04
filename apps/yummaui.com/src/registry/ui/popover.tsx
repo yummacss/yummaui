@@ -96,12 +96,12 @@ export interface PopoverProps {
   /** An X beside the title. Clicking outside dismisses it either way. */
   showClose?: boolean;
   /**
-   * Corner radius on the trigger and the popup. Inherits the nearest `YummaUI`.
+   * Corner radius on the trigger and the popup. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The popup's scale-in. Turn it off for an instant popup, or when the user
-   * has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

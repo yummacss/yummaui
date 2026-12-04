@@ -80,7 +80,7 @@ export interface ContextMenuProps {
   items: ContextMenuItem[];
   /**
    * Corner radius on the trigger, popup and items together. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -104,7 +104,7 @@ export interface ContextMenuProps {
   onOpenChange?: (open: boolean) => void;
   /**
    * The popup's fade in/out. Turn it off for an instant appearance, or when the
-   * user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

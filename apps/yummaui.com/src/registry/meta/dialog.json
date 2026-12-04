@@ -140,13 +140,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the popup and its buttons. Inherits the nearest `YummaUI`."
+      "description": "Corner radius on the popup and its buttons. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The backdrop's fade and the popup's scale-in. Turn it off for an instant dialog, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
+      "description": "The backdrop's fade and the popup's scale-in. Turn it off for an instant dialog, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

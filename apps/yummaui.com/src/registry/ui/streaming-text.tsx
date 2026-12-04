@@ -18,7 +18,7 @@ export interface StreamingTextProps {
   pendingLabel?: string;
   /**
    * The words' fade. Turn it off for text that appears at once, or when the
-   * user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

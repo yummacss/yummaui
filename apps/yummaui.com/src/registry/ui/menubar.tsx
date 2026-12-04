@@ -80,7 +80,7 @@ export interface MenubarProps {
   menus: MenubarMenu[];
   /**
    * Corner radius on the bar, its buttons, the popups and their items together.
-   * Inherits the nearest `YummaUI`.
+   * Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -95,7 +95,7 @@ export interface MenubarProps {
   iconPosition?: IconPosition;
   /**
    * The popups' fade in/out. Turn it off for instant menus, or when the user
-   * has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

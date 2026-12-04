@@ -38,7 +38,7 @@ export interface SkeletonProps {
   dimensions?: string;
   /**
    * The pulse. Turn it off for a static placeholder, or when the user has asked
-   * for reduced motion. Inherits the nearest `YummaUI`.
+   * for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

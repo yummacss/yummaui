@@ -122,7 +122,7 @@ export interface MenuProps {
   size?: Size;
   /**
    * Corner radius on the trigger, popup and items together. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -147,7 +147,7 @@ export interface MenuProps {
   /**
    * The popup's fade and the trigger's hover transition. Turn it off for an
    * instant menu, or when the user has asked for reduced motion. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   animated?: boolean;
   /**

@@ -19,7 +19,7 @@ export interface CarouselProps {
   /** Draws the dots under the slides. */
   dots?: boolean;
   /**
-   * Corner radius of the slides and buttons. Inherits the nearest `YummaUI`.
+   * Corner radius of the slides and buttons. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**

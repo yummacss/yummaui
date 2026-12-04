@@ -51,7 +51,7 @@ export interface RatingProps {
   /**
    * The pop each mark makes as it fills, and the press-scale under the pointer.
    * Turn it off for static stars, or when the user has asked for reduced
-   * motion. Inherits the nearest `YummaUI`.
+   * motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

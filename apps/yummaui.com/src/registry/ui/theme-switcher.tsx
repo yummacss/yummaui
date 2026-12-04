@@ -78,7 +78,7 @@ export interface ThemeSwitcherProps {
   size?: Size;
   /**
    * Corner radius of the track and of the key that slides on it. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks every option and dims the control. */
@@ -86,7 +86,7 @@ export interface ThemeSwitcherProps {
   /**
    * The raised key sliding to the picked option. Turn it off for an instant
    * jump; reduced motion does the same. On `cycle`, the new icon turning in.
-   * Inherits the nearest `YummaUI`.
+   * Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

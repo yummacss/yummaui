@@ -21,7 +21,7 @@ export interface SignaturePadProps {
   /** Turns drawing off and dims the pad. */
   disabled?: boolean;
   /**
-   * Corner radius of the pad and its buttons. Inherits the nearest `YummaUI`.
+   * Corner radius of the pad and its buttons. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**

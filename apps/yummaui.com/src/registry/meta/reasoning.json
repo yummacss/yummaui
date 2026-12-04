@@ -33,7 +33,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the line's focus. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the line's focus. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

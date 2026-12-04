@@ -163,12 +163,12 @@ export interface DrawerProps {
   size?: Size;
   /**
    * Corner radius on the edge that faces the page, and on the buttons. Inherits
-   * the nearest `YummaUI`.
+   * the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The slide in and out and the backdrop's fade. A swipe follows the finger
-   * either way. Inherits the nearest `YummaUI`.
+   * either way. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -388,7 +388,7 @@ function Surface({ flyout, className, children }: { flyout: boolean; className: 
 export interface DrawerIndentProps {
   /** The app, which steps back while any Drawer inside it is open. */
   children: ReactNode;
-  /** Corner radius of the page while it is stepped back. Inherits the nearest `YummaUI`. */
+  /** Corner radius of the page while it is stepped back. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * Extra classes on the page. `merge` folds them in last, so one here replaces the

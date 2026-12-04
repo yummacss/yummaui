@@ -71,7 +71,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the track and of the key that slides on it. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the track and of the key that slides on it. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -83,7 +83,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The raised key sliding to the picked option. Turn it off for an instant jump; reduced motion does the same. On `cycle`, the new icon turning in. Inherits the nearest `YummaUI`."
+      "description": "The raised key sliding to the picked option. Turn it off for an instant jump; reduced motion does the same. On `cycle`, the new icon turning in. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

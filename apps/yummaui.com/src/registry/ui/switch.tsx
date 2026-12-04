@@ -41,7 +41,7 @@ export interface SwitchProps {
   size?: Size;
   /**
    * Corner radius, applied to the track and the thumb together. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks interaction and dims the whole control, label included. */
@@ -49,7 +49,7 @@ export interface SwitchProps {
   /**
    * The thumb's slide when the state changes. Turn it off for an instant jump,
    * or when the user has asked for reduced motion. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   animated?: boolean;
   /**

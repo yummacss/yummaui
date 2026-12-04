@@ -16,10 +16,10 @@ import {
 } from "react";
 import { merge } from "yummacss/merge";
 
-/** The corner style every component shares, set app-wide with `YummaUI` or per component with its `shape` prop. */
+/** The corner style every component shares, set app-wide with `Provider` or per component with its `shape` prop. */
 export type Shape = "none" | "rounded" | "pill";
 
-/** The shape a component takes when neither a `YummaUI` above it nor its own prop sets one. */
+/** The shape a component takes when neither a `Provider` above it nor its own prop sets one. */
 export const DEFAULT_SHAPE: Shape = "rounded";
 
 const SettingsContext = createContext<{ shape: Shape; animated: boolean }>({
@@ -27,7 +27,7 @@ const SettingsContext = createContext<{ shape: Shape; animated: boolean }>({
   animated: true,
 });
 
-export interface YummaUIProps {
+export interface ProviderProps {
   /** The shape of every component inside. @default "rounded" */
   shape?: Shape;
   /**
@@ -44,14 +44,14 @@ export interface YummaUIProps {
 }
 
 /** App-wide settings for every component inside it; a component's own prop still wins. */
-export function YummaUI({ shape, animated, nonce, children }: YummaUIProps) {
+export function Provider({ shape, animated, nonce, children }: ProviderProps) {
   const outer = useContext(SettingsContext);
   const settings = { shape: shape ?? outer.shape, animated: animated ?? outer.animated };
   const inner = <SettingsContext value={settings}>{children}</SettingsContext>;
   return nonce === undefined ? inner : <CSPProvider nonce={nonce}>{inner}</CSPProvider>;
 }
 
-/** Whether to animate: the component's own `animated` prop, else the nearest `YummaUI`. */
+/** Whether to animate: the component's own `animated` prop, else the nearest `Provider`. */
 export function useAnimated(own?: boolean): boolean {
   const inherited = useContext(SettingsContext).animated;
   return own ?? inherited;
@@ -60,7 +60,7 @@ export function useAnimated(own?: boolean): boolean {
 const ALL: readonly Shape[] = ["none", "rounded", "pill"];
 
 /**
- * The shape to draw: the component's own prop, else the nearest `YummaUI`, else
+ * The shape to draw: the component's own prop, else the nearest `Provider`, else
  * the default. A component that `takes` only some shapes gets `rounded` for one
  * it does not, or `pill` where it has no `rounded`.
  */

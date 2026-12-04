@@ -63,7 +63,7 @@ export interface KnobProps {
   disabled?: boolean;
   /**
    * A step from the keyboard or the wheel turning over 150ms, and the value
-   * rolling. Reduced motion turns both off. Inherits the nearest `YummaUI`.
+   * rolling. Reduced motion turns both off. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

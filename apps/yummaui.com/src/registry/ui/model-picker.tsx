@@ -39,14 +39,14 @@ export interface ModelPickerProps {
    */
   container?: HTMLElement | null;
   /**
-   * Corner radius of the trigger and the list. Inherits the nearest `YummaUI`.
+   * Corner radius of the trigger and the list. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks picking and dims the trigger. */
   disabled?: boolean;
   /**
    * Fades and scales the list in and out. Turn it off for a static list, or
-   * when the user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

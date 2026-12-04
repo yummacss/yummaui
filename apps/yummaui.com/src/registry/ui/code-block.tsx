@@ -46,7 +46,7 @@ export interface CodeBlockProps {
   fill?: boolean;
   /**
    * The scrollbars fading in while you scroll or hover. Turn it off to keep
-   * them shown; reduced motion does the same. Inherits the nearest `YummaUI`.
+   * them shown; reduced motion does the same. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /** What the copy button says. */
@@ -54,7 +54,7 @@ export interface CodeBlockProps {
   /** What the copy button says for a moment once it has copied. */
   copiedLabel?: string;
   /**
-   * Corner radius of the block and its buttons. Inherits the nearest `YummaUI`.
+   * Corner radius of the block and its buttons. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**

@@ -64,7 +64,7 @@
         "rounded",
         "pill"
       ],
-      "description": "Corner radius of the keys. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the keys. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

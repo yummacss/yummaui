@@ -64,13 +64,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the toast and its buttons. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the toast and its buttons. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "Toasts slide in, stack and swipe away. Turn it off for an instant change, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
+      "description": "Toasts slide in, stack and swipe away. Turn it off for an instant change, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

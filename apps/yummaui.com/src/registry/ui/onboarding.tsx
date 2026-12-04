@@ -62,13 +62,13 @@ export interface OnboardingProps {
   closeOnEscape?: boolean;
   /**
    * Corner radius on the trigger, the popup and its controls. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The slide transition between steps and the popup's scale-in. Turn it off
    * for an instant tour, or when the user has asked for reduced motion.
-   * Inherits the nearest `YummaUI`.
+   * Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

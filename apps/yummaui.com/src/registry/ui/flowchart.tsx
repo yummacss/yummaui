@@ -58,12 +58,12 @@ export interface FlowchartProps {
   controls?: boolean;
   /**
    * Corner radius of the canvas, the steps and the bar. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   shape?: Shape;
   /**
    * A dragged step lifting and the running dash flowing. Reduced motion turns
-   * both off. Inherits the nearest `YummaUI`.
+   * both off. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

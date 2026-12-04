@@ -58,7 +58,7 @@ export interface ToggleProps
   pressed?: boolean;
   /** Called with the new state. Required for a controlled toggle. */
   onPressedChange?: (pressed: boolean) => void;
-  /** Corner radius. Inherits the nearest `YummaUI`. */
+  /** Corner radius. Inherits the nearest `Provider`. */
   shape?: Shape;
   /** The button's footprint. */
   size?: Size;
@@ -70,7 +70,7 @@ export interface ToggleProps
   disabled?: boolean;
   /**
    * The press-scale animation. Turn it off for an instant press, or when the
-   * user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

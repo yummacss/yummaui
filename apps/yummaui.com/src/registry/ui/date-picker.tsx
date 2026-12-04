@@ -67,7 +67,7 @@ export interface DatePickerProps<M extends Mode = "single"> {
   size?: Size;
   /**
    * Corner radius of the field, the popup and its day keys. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks opening and dims the whole control, label included. */
@@ -75,7 +75,7 @@ export interface DatePickerProps<M extends Mode = "single"> {
   /**
    * The popup's scale-in, the month sliding in and a day's press. Turn it off
    * for all three; reduced motion does the same. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   animated?: boolean;
   /**

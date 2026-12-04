@@ -18,7 +18,7 @@ export interface ToggleGroupProps {
   children: ReactNode;
   /**
    * Corner radius of the container. The toggles inside carry their own `shape`.
-   * Inherits the nearest `YummaUI`.
+   * Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /** Stacks the toggles and switches the arrow keys that move focus. */
@@ -39,7 +39,7 @@ export interface ToggleGroupProps {
   /**
    * The raised key sliding to the pressed toggle. Turn it off for an instant
    * jump; reduced motion does the same. Not with `multiple`, where each pressed
-   * toggle draws its own key. Inherits the nearest `YummaUI`.
+   * toggle draws its own key. Inherits the nearest `Provider`.
    */
   animated?: boolean;
 }

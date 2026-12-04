@@ -41,7 +41,7 @@ export interface SortableListProps {
   numbered?: boolean;
   /** Names the list for screen readers. */
   ariaLabel?: string;
-  /** Corner radius of the list and its rows. Inherits the nearest `YummaUI`. */
+  /** Corner radius of the list and its rows. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

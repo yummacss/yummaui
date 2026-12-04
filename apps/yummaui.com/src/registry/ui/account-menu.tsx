@@ -52,7 +52,7 @@ export interface AccountMenuProps {
    */
   container?: HTMLElement | null;
   /**
-   * Corner radius of the popup and its rows. Inherits the nearest `YummaUI`.
+   * Corner radius of the popup and its rows. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**

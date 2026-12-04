@@ -78,13 +78,13 @@ export interface AlertDialogProps {
   size?: Size;
   /**
    * Corner radius on the popup, the badge and the buttons. `square` squares off
-   * the badge too. Inherits the nearest `YummaUI`.
+   * the badge too. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The backdrop's fade and the popup's scale-in. Turn it off for an instant
    * dialog, or when the user has asked for reduced motion. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   animated?: boolean;
   /**

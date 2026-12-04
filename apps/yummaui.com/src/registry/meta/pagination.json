@@ -58,13 +58,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the buttons. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the buttons. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "Slides the current page's key to the next. Turn it off for one that jumps, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
+      "description": "Slides the current page's key to the next. Turn it off for one that jumps, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

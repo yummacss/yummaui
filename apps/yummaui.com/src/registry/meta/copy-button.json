@@ -63,7 +63,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius. Inherits the nearest `YummaUI`."
+      "description": "Corner radius. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -75,7 +75,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The icon crossing over, the word rolling and a shake on a refusal. Reduced motion turns them off. Inherits the nearest `YummaUI`."
+      "description": "The icon crossing over, the word rolling and a shake on a refusal. Reduced motion turns them off. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

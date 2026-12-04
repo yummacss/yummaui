@@ -66,13 +66,13 @@ export interface CopyButtonProps {
   onCopy?: (value: string) => void;
   /** Height, padding and text size. */
   size?: Size;
-  /** Corner radius. Inherits the nearest `YummaUI`. */
+  /** Corner radius. Inherits the nearest `Provider`. */
   shape?: Shape;
   /** Blocks copying and dims the button. */
   disabled?: boolean;
   /**
    * The icon crossing over, the word rolling and a shake on a refusal. Reduced
-   * motion turns them off. Inherits the nearest `YummaUI`.
+   * motion turns them off. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

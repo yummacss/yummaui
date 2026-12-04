@@ -41,13 +41,13 @@ export interface StorageBarProps {
   rest?: string;
   /**
    * Corner radius on the card, the track and the icon tiles. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The numbers counting up and the shares growing in when it first shows. Turn
    * it off for a bar that is simply there; reduced motion does the same.
-   * Inherits the nearest `YummaUI`.
+   * Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

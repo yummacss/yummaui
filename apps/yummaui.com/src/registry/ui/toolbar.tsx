@@ -82,12 +82,12 @@ export interface ToolbarProps {
   items: ToolbarItem[];
   /**
    * Corner radius on the bar and every control inside it. The bar takes one
-   * step more than its controls. Inherits the nearest `YummaUI`.
+   * step more than its controls. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The press-scale on buttons and toggles. Turn it off for static controls, or
-   * when the user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

@@ -46,13 +46,13 @@ export interface InlineIconHeadingProps {
   size?: Size;
   /**
    * The corners of each chip & of the icon tile inside it. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   shape?: Shape;
   /**
    * The icons pop in one after another as the heading first renders. Turn it
    * off for a heading that is simply there, or when the user has asked for
-   * reduced motion. Inherits the nearest `YummaUI`.
+   * reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

@@ -36,7 +36,7 @@ export interface AccordionProps {
   variant?: Variant;
   /**
    * Corner radius on `bordered` items. The other variants use a fixed radius,
-   * since no shape was ever paired with them. Inherits the nearest `YummaUI`;
+   * since no shape was ever paired with them. Inherits the nearest `Provider`;
    * under one it does not take, `rounded`.
    */
   shape?: (typeof SHAPES)[number];
@@ -64,7 +64,7 @@ export interface AccordionProps {
   /**
    * The icon's rotation & the panel's height/opacity animation. Turn it off for
    * an instant expand/collapse, or when the user has asked for reduced motion.
-   * Inherits the nearest `YummaUI`.
+   * Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

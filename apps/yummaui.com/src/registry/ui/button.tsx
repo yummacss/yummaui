@@ -101,7 +101,7 @@ export interface ButtonProps extends ComponentProps<typeof Button> {
    * buttons lines up.
    */
   size?: Size;
-  /** Corner radius. Inherits the nearest `YummaUI`. */
+  /** Corner radius. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * Swaps the icon for a spinner, dims the button and blocks interaction, while
@@ -148,7 +148,7 @@ export interface ButtonProps extends ComponentProps<typeof Button> {
   onCountdown?: () => void;
   /**
    * The hover and focus transition. Turn it off for a static button, or when
-   * the user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   transition?: boolean;
   /**

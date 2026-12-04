@@ -76,7 +76,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the panel and its day keys. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the panel and its day keys. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -88,7 +88,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The picked day's key sliding to the next pick. Turn it off for one that jumps; reduced motion does the same. Inherits the nearest `YummaUI`."
+      "description": "The picked day's key sliding to the next pick. Turn it off for one that jumps; reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

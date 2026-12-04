@@ -102,7 +102,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius. Inherits the nearest `YummaUI`."
+      "description": "Corner radius. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -120,7 +120,7 @@
       "name": "transition",
       "type": "boolean",
       "default": true,
-      "description": "The hover and focus transition. Turn it off for a static button, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
+      "description": "The hover and focus transition. Turn it off for a static button, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

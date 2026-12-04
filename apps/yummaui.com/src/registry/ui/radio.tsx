@@ -67,7 +67,7 @@ export interface RadioProps {
   size?: Size;
   /**
    * Corner radius of a card and its icon tile. The circle stays round, since
-   * round is what says one of these. Inherits the nearest `YummaUI`.
+   * round is what says one of these. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks interaction and dims every option. */
@@ -75,7 +75,7 @@ export interface RadioProps {
   /**
    * The dot's transition when selection changes. Turn it off for a static
    * group, or when the user has asked for reduced motion. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   animated?: boolean;
   /**

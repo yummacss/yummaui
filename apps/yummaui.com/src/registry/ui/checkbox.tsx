@@ -56,12 +56,12 @@ export interface CheckboxProps
    * aligned with the label at every size.
    */
   size?: Size;
-  /** Corner radius. Inherits the nearest `YummaUI`; under `pill`, `rounded`. */
+  /** Corner radius. Inherits the nearest `Provider`; under `pill`, `rounded`. */
   shape?: (typeof SHAPES)[number];
   /**
    * The mark's transition when the box is ticked. Turn it off for a static
    * form, or when the user has asked for reduced motion. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   animated?: boolean;
   /**

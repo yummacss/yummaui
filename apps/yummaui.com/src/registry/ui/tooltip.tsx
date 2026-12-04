@@ -91,11 +91,11 @@ export interface TooltipProps {
    * contact.
    */
   delay?: number;
-  /** Corner radius on the tooltip. Inherits the nearest `YummaUI`. */
+  /** Corner radius on the tooltip. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The tooltip's fade and rise. Turn it off for an instant tooltip, or when
-   * the user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

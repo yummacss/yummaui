@@ -64,7 +64,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the pause key. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the pause key. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

@@ -36,7 +36,7 @@ export interface MeterSegment {
 
 export interface MeterProps {
   /**
-   * Corner radius of the track. Inherits the nearest `YummaUI`; under one it
+   * Corner radius of the track. Inherits the nearest `Provider`; under one it
    * does not take, a pill.
    */
   shape?: (typeof SHAPES)[number];
@@ -81,7 +81,7 @@ export interface MeterProps {
   rest?: string;
   /**
    * The indicator's width transition and the value's roll as `value` changes.
-   * Reduced motion turns both off. Inherits the nearest `YummaUI`.
+   * Reduced motion turns both off. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

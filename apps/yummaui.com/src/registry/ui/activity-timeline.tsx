@@ -23,7 +23,7 @@ export interface ActivityTimelineProps {
   /** Names the list for screen readers. */
   label?: string;
   /**
-   * Corner radius of the markers and quotes. Inherits the nearest `YummaUI`.
+   * Corner radius of the markers and quotes. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**

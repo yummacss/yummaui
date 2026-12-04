@@ -130,7 +130,7 @@ export interface SelectProps {
   size?: Size;
   /**
    * Corner radius, applied to the trigger and the popup together. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -146,7 +146,7 @@ export interface SelectProps {
   disabled?: boolean;
   /**
    * Fades and scales the popup in and out. Turn it off for a static popup, or
-   * when the user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

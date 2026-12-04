@@ -53,12 +53,12 @@ export interface QrCodeProps {
   size?: Size;
   /**
    * Corner radius of the tile and the three eyes. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   shape?: Shape;
   /**
    * The modules popping in from the middle when the value changes. Reduced
-   * motion turns it off. Inherits the nearest `YummaUI`.
+   * motion turns it off. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

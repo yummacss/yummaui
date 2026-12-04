@@ -54,7 +54,7 @@ export interface TabsProps {
    * Corner radius on the track and the tabs. `pill` steps down to `rounded`
    * when `orientation` is vertical: a capsule resolves its radius against the
    * narrow axis, so the track becomes a blob and the selected tab's indicator
-   * is clipped to the curve. Inherits the nearest `YummaUI`.
+   * is clipped to the curve. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -66,7 +66,7 @@ export interface TabsProps {
   iconPosition?: IconPosition;
   /**
    * The indicator's slide between tabs. Turn it off for an instant jump, or
-   * when the user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

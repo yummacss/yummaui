@@ -72,7 +72,7 @@ export interface ComboboxProps {
   size?: Size;
   /**
    * Corner radius, applied to the input and the popup together. Inherits the
-   * nearest `YummaUI`; under one it does not take, `rounded`.
+   * nearest `Provider`; under one it does not take, `rounded`.
    */
   shape?: (typeof SHAPES)[number];
   /**
@@ -100,7 +100,7 @@ export interface ComboboxProps {
   loading?: boolean;
   /**
    * Fades the popup in and out. Turn it off for a static popup, or when the
-   * user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /** Shown when nothing matches. */

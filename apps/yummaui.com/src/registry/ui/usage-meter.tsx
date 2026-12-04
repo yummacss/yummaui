@@ -13,11 +13,11 @@ export interface UsageMeterProps {
   resets?: string;
   /** The percent from which it warns. */
   warnAt?: number;
-  /** Corner radius of the card and the bar. Inherits the nearest `YummaUI`. */
+  /** Corner radius of the card and the bar. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The bar's fill and the value's roll as it changes. Turn it off for a meter
-   * that jumps; reduced motion does the same. Inherits the nearest `YummaUI`.
+   * that jumps; reduced motion does the same. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

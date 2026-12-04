@@ -56,7 +56,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the container. The toggles inside carry their own `shape`. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the container. The toggles inside carry their own `shape`. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -68,7 +68,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The raised key sliding to the pressed toggle. Turn it off for an instant jump; reduced motion does the same. Not with `multiple`, where each pressed toggle draws its own key. Inherits the nearest `YummaUI`."
+      "description": "The raised key sliding to the pressed toggle. Turn it off for an instant jump; reduced motion does the same. Not with `multiple`, where each pressed toggle draws its own key. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

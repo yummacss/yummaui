@@ -71,13 +71,13 @@ export interface ToastProps {
    */
   triggerIntent?: TriggerIntent;
   /**
-   * Corner radius of the toast and its buttons. Inherits the nearest `YummaUI`.
+   * Corner radius of the toast and its buttons. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * Toasts slide in, stack and swipe away. Turn it off for an instant change,
    * or when the user has asked for reduced motion. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   animated?: boolean;
   /** Extra classes for the trigger. */

@@ -48,11 +48,11 @@ export interface PreviewCardProps {
   open?: boolean;
   /** Called with the new state. Required for a controlled preview card. */
   onOpenChange?: (open: boolean) => void;
-  /** Corner radius on the card. Inherits the nearest `YummaUI`. */
+  /** Corner radius on the card. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The card's fade in/out. Turn it off for an instant appearance, or when the
-   * user has asked for reduced motion. Inherits the nearest `YummaUI`.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**

@@ -25,7 +25,7 @@ export interface LightboxProps {
   container?: HTMLElement | null;
   /**
    * Corner radius of the thumbnails and the picture. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   shape?: Shape;
   /**

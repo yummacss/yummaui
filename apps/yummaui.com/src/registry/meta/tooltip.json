@@ -84,13 +84,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the tooltip. Inherits the nearest `YummaUI`."
+      "description": "Corner radius on the tooltip. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The tooltip's fade and rise. Turn it off for an instant tooltip, or when the user has asked for reduced motion. Inherits the nearest `YummaUI`."
+      "description": "The tooltip's fade and rise. Turn it off for an instant tooltip, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

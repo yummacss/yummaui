@@ -107,7 +107,7 @@ export interface CurrencyInputProps {
   /** Height & width of the field. */
   size?: Size;
   /**
-   * Corner radius of the field and its popup. Inherits the nearest `YummaUI`.
+   * Corner radius of the field and its popup. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**

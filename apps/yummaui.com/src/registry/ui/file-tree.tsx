@@ -86,13 +86,13 @@ export interface FileTreeProps {
   /** Called with the path of the row just picked. */
   onSelectedChange?: (selected: string) => void;
   /**
-   * Corner radius on the tree and on each row. Inherits the nearest `YummaUI`.
+   * Corner radius on the tree and on each row. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The chevron's turn and the folder's open and close. Turn it off for an
    * instant tree, or when the user has asked for reduced motion. Inherits the
-   * nearest `YummaUI`.
+   * nearest `Provider`.
    */
   animated?: boolean;
   /**

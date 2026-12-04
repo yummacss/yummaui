@@ -28,7 +28,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the columns and cards. Inherits the nearest `YummaUI`."
+      "description": "Corner radius of the columns and cards. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

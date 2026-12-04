@@ -25,12 +25,12 @@ export interface PaginationProps {
   nextLabel?: string;
   /** What the landmark is called for screen readers. */
   ariaLabel?: string;
-  /** Corner radius of the buttons. Inherits the nearest `YummaUI`. */
+  /** Corner radius of the buttons. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * Slides the current page's key to the next. Turn it off for one that jumps,
    * or when the user has asked for reduced motion. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   animated?: boolean;
   /**

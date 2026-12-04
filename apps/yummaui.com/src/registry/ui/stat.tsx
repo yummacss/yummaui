@@ -32,12 +32,12 @@ export interface StatProps {
   intent?: Intent;
   /** A trend line under the number, oldest value first. */
   trend?: number[];
-  /** Corner radius of the card. Inherits the nearest `YummaUI`. */
+  /** Corner radius of the card. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * Rolls the value and the change when they change, only the digits that
    * differ moving. Reduced motion changes them at once. Inherits the nearest
-   * `YummaUI`.
+   * `Provider`.
    */
   animated?: boolean;
   /**

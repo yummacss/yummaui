@@ -30,13 +30,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on both the track and the indicator. Inherits the nearest `YummaUI`."
+      "description": "Corner radius on both the track and the indicator. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The indicator's width transition as `value` changes. Indeterminate progress always animates regardless of this. Inherits the nearest `YummaUI`."
+      "description": "The indicator's width transition as `value` changes. Indeterminate progress always animates regardless of this. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

@@ -46,13 +46,13 @@ export interface NavigationMenuProps {
   label?: string;
   /**
    * Corner radius on the bar, its items, the panel and its icon tiles. Inherits
-   * the nearest `YummaUI`.
+   * the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The panel's scale-in, its resize between items and the slide between
    * panels. Turn it off for an instant menu, or when the user has asked for
-   * reduced motion. Inherits the nearest `YummaUI`.
+   * reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
