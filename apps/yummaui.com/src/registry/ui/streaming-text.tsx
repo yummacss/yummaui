@@ -2,6 +2,7 @@
 
 import { useRef, type CSSProperties } from "react";
 import { merge } from "yummacss/merge";
+import { useAnimated } from "./style";
 
 export interface StreamingTextProps {
   /** The text so far. Each new word fades in as the text grows. */
@@ -17,7 +18,7 @@ export interface StreamingTextProps {
   pendingLabel?: string;
   /**
    * The words' fade. Turn it off for text that appears at once, or when the
-   * user has asked for reduced motion.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -36,9 +37,10 @@ export default function StreamingText({
   streaming = false,
   pending = "shimmer",
   pendingLabel = "Generating",
-  animated = true,
+  animated: animatedProp,
   className,
 }: StreamingTextProps) {
+  const animated = useAnimated(animatedProp);
   // words keep their place as the text grows; ones that arrive together reveal one after another
   const words = text.split(/(\s+)/);
   const delays = useRef<number[]>([]);

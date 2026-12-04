@@ -5,7 +5,7 @@ import { IconStarFilled } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS } from "./style";
+import { FOCUS, useAnimated } from "./style";
 
 export interface RatingIcon {
   icon: ReactNode;
@@ -51,7 +51,7 @@ export interface RatingProps {
   /**
    * The pop each mark makes as it fills, and the press-scale under the pointer.
    * Turn it off for static stars, or when the user has asked for reduced
-   * motion.
+   * motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -96,7 +96,7 @@ export default function RatingBase({
   onValueChange,
   disabled = false,
   readOnly = false,
-  animated = true,
+  animated: animatedProp,
   emptyHint = "Click to rate",
   score,
   hint,
@@ -104,6 +104,7 @@ export default function RatingBase({
   className,
   focus = true,
 }: RatingProps) {
+  const animated = useAnimated(animatedProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 
   const [internalValue, setInternalValue] = useState(

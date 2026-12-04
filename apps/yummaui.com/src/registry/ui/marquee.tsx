@@ -33,7 +33,7 @@ export interface MarqueeProps {
    * What the row holds, read once by screen readers instead of the moving copy.
    */
   ariaLabel?: string;
-  /** Corner radius of the pause key. Inherits the nearest `Shape`. */
+  /** Corner radius of the pause key. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

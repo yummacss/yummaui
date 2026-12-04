@@ -44,8 +44,8 @@ export interface ActivityHeatmapProps {
   /** Size of each day. */
   size?: keyof typeof SIZES;
   /**
-   * Corner radius on the card and the days. Inherits the nearest `Shape`; under
-   * a pill it is rounded, so the days stay squares.
+   * Corner radius on the card and the days. Inherits the nearest `Provider`;
+   * under a pill it is rounded, so the days stay squares.
    */
   shape?: (typeof SHAPES)[number];
   /**

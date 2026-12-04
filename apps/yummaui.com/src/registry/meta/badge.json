@@ -87,7 +87,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius. Inherits the nearest `Shape`."
+      "description": "Corner radius. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

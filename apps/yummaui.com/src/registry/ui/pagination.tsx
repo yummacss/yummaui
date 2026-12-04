@@ -4,7 +4,7 @@ import { Button } from "@base-ui/react/button";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, Roll, type Shape, useIndicator, useShape } from "./style";
+import { FOCUS, RADIUS, Roll, type Shape, useAnimated, useIndicator, useShape } from "./style";
 
 export interface PaginationProps {
   /** How many pages there are. */
@@ -25,11 +25,12 @@ export interface PaginationProps {
   nextLabel?: string;
   /** What the landmark is called for screen readers. */
   ariaLabel?: string;
-  /** Corner radius of the buttons. Inherits the nearest `Shape`. */
+  /** Corner radius of the buttons. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * Slides the current page's key to the next. Turn it off for one that jumps,
-   * or when the user has asked for reduced motion.
+   * or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
    */
   animated?: boolean;
   /**
@@ -77,10 +78,11 @@ export default function Pagination({
   nextLabel = "Next",
   ariaLabel = "Pagination",
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   focus = true,
   className,
 }: PaginationProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
   const indicator = useIndicator<HTMLUListElement>();

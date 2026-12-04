@@ -106,7 +106,9 @@ export interface CurrencyInputProps {
   disabled?: boolean;
   /** Height & width of the field. */
   size?: Size;
-  /** Corner radius of the field and its popup. Inherits the nearest `Shape`. */
+  /**
+   * Corner radius of the field and its popup. Inherits the nearest `Provider`.
+   */
   shape?: Shape;
   /**
    * The picker list rendering inside this element instead of the page, for a

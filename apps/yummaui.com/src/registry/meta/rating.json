@@ -74,7 +74,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The pop each mark makes as it fills, and the press-scale under the pointer. Turn it off for static stars, or when the user has asked for reduced motion."
+      "description": "The pop each mark makes as it fills, and the press-scale under the pointer. Turn it off for static stars, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

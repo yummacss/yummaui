@@ -5,7 +5,7 @@ import { IconChevronRight, IconFile, IconFileTypeCsv, IconFileTypeDoc, IconFileT
 import type { KeyboardEvent } from "react";
 import { useMemo, useRef, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, useShape, type Shape } from "./style";
+import { FOCUS, RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 const PICKED =
   "bg:well c:label bc:transparent";
@@ -86,12 +86,13 @@ export interface FileTreeProps {
   /** Called with the path of the row just picked. */
   onSelectedChange?: (selected: string) => void;
   /**
-   * Corner radius on the tree and on each row. Inherits the nearest `Shape`.
+   * Corner radius on the tree and on each row. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The chevron's turn and the folder's open and close. Turn it off for an
-   * instant tree, or when the user has asked for reduced motion.
+   * instant tree, or when the user has asked for reduced motion. Inherits the
+   * nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -121,10 +122,11 @@ export default function FileTree({
   selected: controlledSelected,
   onSelectedChange,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
 }: FileTreeProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
   const tree = useMemo(() => toTree(paths), [paths]);

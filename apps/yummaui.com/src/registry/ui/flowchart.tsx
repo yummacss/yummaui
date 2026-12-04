@@ -21,7 +21,7 @@ import {
 } from "@xyflow/react";
 import { type ReactNode, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, type Shape, useShape } from "./style";
+import { FOCUS, RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 export interface FlowchartStep {
   /** A name unique within the chart, which edges point at. */
@@ -58,12 +58,12 @@ export interface FlowchartProps {
   controls?: boolean;
   /**
    * Corner radius of the canvas, the steps and the bar. Inherits the nearest
-   * `Shape`.
+   * `Provider`.
    */
   shape?: Shape;
   /**
    * A dragged step lifting and the running dash flowing. Reduced motion turns
-   * both off.
+   * both off. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -184,7 +184,8 @@ function Bar() {
   );
 }
 
-function Chart({ steps, links, draggable = true, controls = true, shape: shapeProp, animated = true, focus = true, className }: FlowchartProps) {
+function Chart({ steps, links, draggable = true, controls = true, shape: shapeProp, animated: animatedProp, focus = true, className }: FlowchartProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
   const [still, setStill] = useState(false);

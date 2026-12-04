@@ -37,7 +37,7 @@ export interface AnnouncementProps {
   size?: Size;
   /**
    * Corner radius of the announcement and its badge. Inherits the nearest
-   * `Shape`.
+   * `Provider`.
    */
   shape?: Shape;
   /**

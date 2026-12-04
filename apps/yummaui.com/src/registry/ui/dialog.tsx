@@ -7,7 +7,7 @@ import type { ReactElement, ReactNode } from "react";
 import { useRef, useState } from "react";
 import { merge } from "yummacss/merge";
 import ButtonBase from "./button";
-import { asTrigger, FOCUS, RADIUS, type Shape, type Size, useShape } from "./style";
+import { asTrigger, FOCUS, RADIUS, type Shape, type Size, useAnimated, useShape } from "./style";
 
 type IconPosition = "leading" | "trailing";
 type TriggerIntent = "neutral" | "danger";
@@ -87,12 +87,13 @@ export interface DialogProps {
    */
   size?: Size;
   /**
-   * Corner radius on the popup and its buttons. Inherits the nearest `Shape`.
+   * Corner radius on the popup and its buttons. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The backdrop's fade and the popup's scale-in. Turn it off for an instant
-   * dialog, or when the user has asked for reduced motion.
+   * dialog, or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
    */
   animated?: boolean;
   /**
@@ -132,13 +133,14 @@ export default function DialogBase({
   confirmVariant = "primary",
   showClose = true,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
   open: controlledOpen,
   onOpenChange,
 }: DialogProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

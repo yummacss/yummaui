@@ -103,7 +103,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the field, the popup and its day keys. Inherits the nearest `Shape`."
+      "description": "Corner radius of the field, the popup and its day keys. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -115,7 +115,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The popup's scale-in, the month sliding in and a day's press. Turn it off for all three; reduced motion does the same."
+      "description": "The popup's scale-in, the month sliding in and a day's press. Turn it off for all three; reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

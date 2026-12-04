@@ -153,13 +153,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the bar, its buttons, the popups and their items together. Inherits the nearest `Shape`."
+      "description": "Corner radius on the bar, its buttons, the popups and their items together. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The popups' fade in/out. Turn it off for instant menus, or when the user has asked for reduced motion."
+      "description": "The popups' fade in/out. Turn it off for instant menus, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

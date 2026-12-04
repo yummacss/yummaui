@@ -4,7 +4,7 @@ import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Avatar } from "@base-ui/react/avatar";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, INPUT_TEXT, RADIUS, type Shape, type Size, SIZE, useShape, Scroll } from "./style";
+import { FOCUS, INPUT_TEXT, RADIUS, Scroll, type Shape, SIZE, type Size, useAnimated, useShape } from "./style";
 
 // a popup, a row or a card cannot be a pill; under pill it takes rounded corners
 type IconSide = "leading" | "trailing";
@@ -61,7 +61,7 @@ export interface AutocompleteProps {
   size?: Size;
   /**
    * Corner radius, applied to the input and the popup together. Inherits the
-   * nearest `Shape`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -87,7 +87,7 @@ export interface AutocompleteProps {
   limit?: number;
   /**
    * Fades the popup in and out. Turn it off for a static popup, or when the
-   * user has asked for reduced motion.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /** Shown when nothing matches. */
@@ -190,7 +190,7 @@ export default function AutocompleteBase({
   loading = false,
   autoHighlight = false,
   limit = 0,
-  animated = true,
+  animated: animatedProp,
   placeholder,
   emptyMessage,
   onQueryChange,
@@ -198,6 +198,7 @@ export default function AutocompleteBase({
   focus = true,
   container,
 }: AutocompleteProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

@@ -51,7 +51,7 @@ export interface CheckboxGroupProps {
   countLabel?: string;
   /**
    * Every checkbox's shape, and the well around them. One a box sets wins.
-   * Inherits the nearest `Shape`; under `pill`, `rounded`.
+   * Inherits the nearest `Provider`; under `pill`, `rounded`.
    */
   shape?: (typeof SHAPES)[number];
 }

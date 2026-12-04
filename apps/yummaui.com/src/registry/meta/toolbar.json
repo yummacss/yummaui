@@ -94,13 +94,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the bar and every control inside it. The bar takes one step more than its controls. Inherits the nearest `Shape`."
+      "description": "Corner radius on the bar and every control inside it. The bar takes one step more than its controls. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The press-scale on buttons and toggles. Turn it off for static controls, or when the user has asked for reduced motion."
+      "description": "The press-scale on buttons and toggles. Turn it off for static controls, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

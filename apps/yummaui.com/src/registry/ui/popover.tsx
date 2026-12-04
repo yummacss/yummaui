@@ -5,7 +5,7 @@ import { IconX } from "@tabler/icons-react";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { asTrigger, FOCUS, RADIUS, useShape, type Shape } from "./style";
+import { asTrigger, FOCUS, RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 type Side = "top" | "right" | "bottom" | "left";
 type TriggerVariant = "icon" | "label";
@@ -96,12 +96,12 @@ export interface PopoverProps {
   /** An X beside the title. Clicking outside dismisses it either way. */
   showClose?: boolean;
   /**
-   * Corner radius on the trigger and the popup. Inherits the nearest `Shape`.
+   * Corner radius on the trigger and the popup. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The popup's scale-in. Turn it off for an instant popup, or when the user
-   * has asked for reduced motion.
+   * has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -140,11 +140,12 @@ export default function PopoverBase({
   onOpenChange,
   showClose = false,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
 }: PopoverProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

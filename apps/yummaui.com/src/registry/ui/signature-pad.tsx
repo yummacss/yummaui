@@ -20,7 +20,9 @@ export interface SignaturePadProps {
   ariaLabel?: string;
   /** Turns drawing off and dims the pad. */
   disabled?: boolean;
-  /** Corner radius of the pad and its buttons. Inherits the nearest `Shape`. */
+  /**
+   * Corner radius of the pad and its buttons. Inherits the nearest `Provider`.
+   */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

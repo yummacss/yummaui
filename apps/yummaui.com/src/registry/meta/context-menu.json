@@ -92,7 +92,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the trigger, popup and items together. Inherits the nearest `Shape`."
+      "description": "Corner radius on the trigger, popup and items together. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -104,7 +104,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The popup's fade in/out. Turn it off for an instant appearance, or when the user has asked for reduced motion."
+      "description": "The popup's fade in/out. Turn it off for an instant appearance, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

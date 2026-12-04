@@ -6,7 +6,7 @@ import { IconCheck, IconChevronRight } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { RADIUS, useShape, type Shape, Scroll } from "./style";
+import { RADIUS, Scroll, type Shape, useAnimated, useShape } from "./style";
 
 type IconPosition = "leading" | "trailing";
 
@@ -80,7 +80,7 @@ export interface MenubarProps {
   menus: MenubarMenu[];
   /**
    * Corner radius on the bar, its buttons, the popups and their items together.
-   * Inherits the nearest `Shape`.
+   * Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -95,7 +95,7 @@ export interface MenubarProps {
   iconPosition?: IconPosition;
   /**
    * The popups' fade in/out. Turn it off for instant menus, or when the user
-   * has asked for reduced motion.
+   * has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -114,10 +114,11 @@ export default function MenubarBase({
   shape: shapeProp,
   icon = true,
   iconPosition = "leading",
-  animated = true,
+  animated: animatedProp,
   className,
   container,
 }: MenubarProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const barClasses = merge(
     "d:f g:1 p:1 bg:raised bs-o:key bc:rim bw:1",

@@ -5,7 +5,7 @@ import { Toggle } from "@base-ui/react/toggle";
 import type { ComponentProps, ReactNode } from "react";
 import { useContext, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, Sliding, useShape, type Shape } from "./style";
+import { FOCUS, RADIUS, type Shape, Sliding, useAnimated, useShape } from "./style";
 
 type Size = "sm" | "md";
 
@@ -58,7 +58,7 @@ export interface ToggleProps
   pressed?: boolean;
   /** Called with the new state. Required for a controlled toggle. */
   onPressedChange?: (pressed: boolean) => void;
-  /** Corner radius. Inherits the nearest `Shape`. */
+  /** Corner radius. Inherits the nearest `Provider`. */
   shape?: Shape;
   /** The button's footprint. */
   size?: Size;
@@ -70,7 +70,7 @@ export interface ToggleProps
   disabled?: boolean;
   /**
    * The press-scale animation. Turn it off for an instant press, or when the
-   * user has asked for reduced motion.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -114,12 +114,13 @@ export default function ToggleBase({
   shape: shapeProp,
   size = "md",
   disabled = false,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   value,
   ...props
 }: ToggleProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

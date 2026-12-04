@@ -3,7 +3,7 @@
 import { PreviewCard } from "@base-ui/react/preview-card";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { merge } from "yummacss/merge";
-import { asTrigger, FOCUS, RADIUS, useShape, type Shape } from "./style";
+import { asTrigger, FOCUS, RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 const ARROW_PLACEMENT: Record<string, CSSProperties> = {
   top: { bottom: -6, rotate: "180deg" },
@@ -48,11 +48,11 @@ export interface PreviewCardProps {
   open?: boolean;
   /** Called with the new state. Required for a controlled preview card. */
   onOpenChange?: (open: boolean) => void;
-  /** Corner radius on the card. Inherits the nearest `Shape`. */
+  /** Corner radius on the card. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The card's fade in/out. Turn it off for an instant appearance, or when the
-   * user has asked for reduced motion.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -80,11 +80,12 @@ export default function PreviewCardBase({
   open,
   onOpenChange,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
 }: PreviewCardProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const popupClasses = [
     "d:f fd:c g:3 w:64 p:3 bg:raised bc:line bw:1 c:label fs:sm bs-o:pop",

@@ -68,13 +68,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the tile and the three eyes. Inherits the nearest `Shape`."
+      "description": "Corner radius of the tile and the three eyes. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The modules popping in from the middle when the value changes. Reduced motion turns it off."
+      "description": "The modules popping in from the middle when the value changes. Reduced motion turns it off. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

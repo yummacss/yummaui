@@ -635,7 +635,7 @@ describe("Yumma UI registry", () => {
 			if (/^const \w+: Record<Shape, string>/m.test(source))
 				wrong.push(`${id}: its own radius table, where RADIUS has a row`);
 			if (/\bshape\??: Shape\b/.test(source) && !source.includes("useShape"))
-				wrong.push(`${id}: a shape prop that ignores the nearest Shape`);
+				wrong.push(`${id}: a shape prop that ignores the nearest Provider`);
 		}
 		expect(wrong).toEqual([]);
 	});

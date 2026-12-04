@@ -64,7 +64,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius, applied to the track and the thumb together. Inherits the nearest `Shape`."
+      "description": "Corner radius, applied to the track and the thumb together. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -76,7 +76,7 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The thumb's slide when the state changes. Turn it off for an instant jump, or when the user has asked for reduced motion."
+      "description": "The thumb's slide when the state changes. Turn it off for an instant jump, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

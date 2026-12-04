@@ -1,5 +1,6 @@
 "use client";
 
+import { CSPProvider } from "@base-ui/react/csp-provider";
 import { ScrollArea } from "@base-ui/react/scroll-area";
 import {
   cloneElement,
@@ -15,29 +16,51 @@ import {
 } from "react";
 import { merge } from "yummacss/merge";
 
-/** The corner style every component shares, set app-wide with `Shape` or per component with its `shape` prop. */
+/** The corner style every component shares, set app-wide with `Provider` or per component with its `shape` prop. */
 export type Shape = "none" | "rounded" | "pill";
 
-/** The shape a component takes when neither a `Shape` above it nor its own prop sets one. */
+/** The shape a component takes when neither a `Provider` above it nor its own prop sets one. */
 export const DEFAULT_SHAPE: Shape = "rounded";
 
-const ShapeContext = createContext<Shape>(DEFAULT_SHAPE);
+const SettingsContext = createContext<{ shape: Shape; animated: boolean }>({
+  shape: DEFAULT_SHAPE,
+  animated: true,
+});
 
-export interface ShapeProps {
-  /** The shape for every component inside. */
-  value: Shape;
+export interface ProviderProps {
+  /** The shape of every component inside. @default "rounded" */
+  shape?: Shape;
+  /**
+   * Whether every component inside animates. `false` turns motion off app-wide,
+   * and a component's own `animated` prop still wins. @default true
+   */
+  animated?: boolean;
+  /**
+   * The nonce your Content Security Policy expects on the inline styles and
+   * scripts Base UI adds, such as Scroll Area's.
+   */
+  nonce?: string;
   children: ReactNode;
 }
 
-/** Sets the shape of every component inside it; a component's own `shape` prop still wins. */
-export function Shape({ value, children }: ShapeProps) {
-  return <ShapeContext value={value}>{children}</ShapeContext>;
+/** App-wide settings for every component inside it; a component's own prop still wins. */
+export function Provider({ shape, animated, nonce, children }: ProviderProps) {
+  const outer = useContext(SettingsContext);
+  const settings = { shape: shape ?? outer.shape, animated: animated ?? outer.animated };
+  const inner = <SettingsContext value={settings}>{children}</SettingsContext>;
+  return nonce === undefined ? inner : <CSPProvider nonce={nonce}>{inner}</CSPProvider>;
+}
+
+/** Whether to animate: the component's own `animated` prop, else the nearest `Provider`. */
+export function useAnimated(own?: boolean): boolean {
+  const inherited = useContext(SettingsContext).animated;
+  return own ?? inherited;
 }
 
 const ALL: readonly Shape[] = ["none", "rounded", "pill"];
 
 /**
- * The shape to draw: the component's own prop, else the nearest `Shape`, else
+ * The shape to draw: the component's own prop, else the nearest `Provider`, else
  * the default. A component that `takes` only some shapes gets `rounded` for one
  * it does not, or `pill` where it has no `rounded`.
  */
@@ -45,7 +68,7 @@ export function useShape<T extends Shape = Shape>(
   own?: T,
   takes: readonly T[] = ALL as readonly T[],
 ): T {
-  const inherited = useContext(ShapeContext);
+  const inherited = useContext(SettingsContext).shape;
   const shape: Shape = own ?? inherited;
   if ((takes as readonly Shape[]).includes(shape)) return shape as T;
   return (

@@ -6,7 +6,7 @@ import { Select } from "@base-ui/react/select";
 import { IconCheck, IconChevronDown } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, type Shape, type Size, SIZE, useShape, Scroll } from "./style";
+import { FOCUS, RADIUS, Scroll, type Shape, SIZE, type Size, useAnimated, useShape } from "./style";
 
 // a popup, a row or a card cannot be a pill; under pill it takes rounded corners
 type IconSide = "leading" | "trailing";
@@ -130,7 +130,7 @@ export interface SelectProps {
   size?: Size;
   /**
    * Corner radius, applied to the trigger and the popup together. Inherits the
-   * nearest `Shape`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -146,7 +146,7 @@ export interface SelectProps {
   disabled?: boolean;
   /**
    * Fades and scales the popup in and out. Turn it off for a static popup, or
-   * when the user has asked for reduced motion.
+   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -185,12 +185,13 @@ export default function SelectBase({
   iconPosition = "leading",
   compact = false,
   disabled = false,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
   ariaLabel,
 }: SelectProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

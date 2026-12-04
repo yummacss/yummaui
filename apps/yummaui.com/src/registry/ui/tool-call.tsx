@@ -24,7 +24,7 @@ export interface ToolCallProps {
   icon?: ReactNode;
   /** Open on its input and output at the start. */
   defaultOpen?: boolean;
-  /** Corner radius of the card. Inherits the nearest `Shape`. */
+  /** Corner radius of the card. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

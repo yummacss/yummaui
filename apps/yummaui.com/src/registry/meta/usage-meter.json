@@ -32,13 +32,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the card and the bar. Inherits the nearest `Shape`."
+      "description": "Corner radius of the card and the bar. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The bar's fill and the value's roll as it changes. Turn it off for a meter that jumps; reduced motion does the same."
+      "description": "The bar's fill and the value's roll as it changes. Turn it off for a meter that jumps; reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

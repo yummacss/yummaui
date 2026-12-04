@@ -61,13 +61,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the tree and on each row. Inherits the nearest `Shape`."
+      "description": "Corner radius on the tree and on each row. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The chevron's turn and the folder's open and close. Turn it off for an instant tree, or when the user has asked for reduced motion."
+      "description": "The chevron's turn and the folder's open and close. Turn it off for an instant tree, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

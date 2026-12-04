@@ -56,7 +56,7 @@ export interface OTPFieldProps
   mask?: boolean;
   /** Width, height and type size of every slot. */
   size?: Size;
-  /** Corner radius on each slot. Inherits the nearest `Shape`. */
+  /** Corner radius on each slot. Inherits the nearest `Provider`. */
   shape?: Shape;
   /** Blocks input and dims the whole field, label included. */
   disabled?: boolean;

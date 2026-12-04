@@ -75,13 +75,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the block and its buttons. Inherits the nearest `Shape`."
+      "description": "Corner radius of the block and its buttons. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The scrollbars fading in while you scroll or hover. Turn it off to keep them shown; reduced motion does the same."
+      "description": "The scrollbars fading in while you scroll or hover. Turn it off to keep them shown; reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

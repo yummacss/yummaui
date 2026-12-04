@@ -4,7 +4,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, Scroll, type Shape, type Size, useShape } from "./style";
+import { FOCUS, RADIUS, Scroll, type Shape, type Size, useAnimated, useShape } from "./style";
 
 type Orientation = "horizontal" | "vertical";
 // a panel cannot be a pill; under pill it takes rounded corners
@@ -54,7 +54,7 @@ export interface TabsProps {
    * Corner radius on the track and the tabs. `pill` steps down to `rounded`
    * when `orientation` is vertical: a capsule resolves its radius against the
    * narrow axis, so the track becomes a blob and the selected tab's indicator
-   * is clipped to the curve. Inherits the nearest `Shape`.
+   * is clipped to the curve. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -66,7 +66,7 @@ export interface TabsProps {
   iconPosition?: IconPosition;
   /**
    * The indicator's slide between tabs. Turn it off for an instant jump, or
-   * when the user has asked for reduced motion.
+   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -103,11 +103,12 @@ export default function TabsBase({
   shape: shapeProp,
   icon = true,
   iconPosition = "leading",
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   children,
 }: TabsProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

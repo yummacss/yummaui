@@ -5,7 +5,7 @@ import { IconChevronDown, IconLock } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, useShape } from "./style";
+import { FOCUS, RADIUS, useAnimated, useShape } from "./style";
 
 // a card reads wrong as a capsule
 const SHAPES = ["none", "rounded"] as const;
@@ -36,7 +36,7 @@ export interface AccordionProps {
   variant?: Variant;
   /**
    * Corner radius on `bordered` items. The other variants use a fixed radius,
-   * since no shape was ever paired with them. Inherits the nearest `Shape`;
+   * since no shape was ever paired with them. Inherits the nearest `Provider`;
    * under one it does not take, `rounded`.
    */
   shape?: (typeof SHAPES)[number];
@@ -64,6 +64,7 @@ export interface AccordionProps {
   /**
    * The icon's rotation & the panel's height/opacity animation. Turn it off for
    * an instant expand/collapse, or when the user has asked for reduced motion.
+   * Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -95,10 +96,11 @@ export default function AccordionBase({
   defaultValue,
   value: controlledValue,
   onValueChange,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
 }: AccordionProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp, SHAPES);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

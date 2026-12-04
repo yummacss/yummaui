@@ -50,7 +50,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the frame. Inherits the nearest `Shape`."
+      "description": "Corner radius of the frame. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

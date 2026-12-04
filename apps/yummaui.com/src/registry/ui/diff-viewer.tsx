@@ -27,7 +27,7 @@ export interface DiffViewerProps {
    * Unchanged lines kept around each change; longer runs fold behind a button.
    */
   context?: number;
-  /** Corner radius of the frame. Inherits the nearest `Shape`. */
+  /** Corner radius of the frame. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

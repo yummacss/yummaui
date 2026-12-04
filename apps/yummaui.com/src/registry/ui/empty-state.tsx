@@ -23,7 +23,7 @@ export interface EmptyStateProps {
   title: string;
   /** A line under the title. */
   description?: string;
-  /** Corner radius of the buttons. Inherits the nearest `Shape`. */
+  /** Corner radius of the buttons. Inherits the nearest `Provider`. */
   shape?: Shape;
   /** The filled button. Omit it for a state with nothing to do. */
   primaryLabel?: string;

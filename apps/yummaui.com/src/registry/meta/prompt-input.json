@@ -46,7 +46,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the field and its buttons. Inherits the nearest `Shape`."
+      "description": "Corner radius of the field and its buttons. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",

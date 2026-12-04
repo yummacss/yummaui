@@ -5,7 +5,7 @@ import { IconCheck, IconChevronRight } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { merge } from "yummacss/merge";
-import { RADIUS, useShape, type Shape, Scroll } from "./style";
+import { RADIUS, Scroll, type Shape, useAnimated, useShape } from "./style";
 
 type IconPosition = "leading" | "trailing";
 
@@ -80,7 +80,7 @@ export interface ContextMenuProps {
   items: ContextMenuItem[];
   /**
    * Corner radius on the trigger, popup and items together. Inherits the
-   * nearest `Shape`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -104,7 +104,7 @@ export interface ContextMenuProps {
   onOpenChange?: (open: boolean) => void;
   /**
    * The popup's fade in/out. Turn it off for an instant appearance, or when the
-   * user has asked for reduced motion.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -128,10 +128,11 @@ export default function ContextMenuBase({
   disabled = false,
   open: controlledOpen,
   onOpenChange,
-  animated = true,
+  animated: animatedProp,
   className,
   container,
 }: ContextMenuProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;

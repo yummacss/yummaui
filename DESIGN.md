@@ -11,7 +11,7 @@ value; the code imports it rather than repeating it.
 ## Shape
 
 Corners come from `RADIUS`, by the part's role, never from a hard-coded
-`br:` class. That is what lets one `Shape` restyle a whole screen.
+`br:` class. That is what lets one `Provider` restyle a whole screen.
 
 | Part                                                | Row                   |
 | --------------------------------------------------- | --------------------- |

@@ -5,7 +5,7 @@ import { IconCheck, IconMinus } from "@tabler/icons-react";
 import type { ComponentProps, ReactNode } from "react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, type Size, SIZE, useShape } from "./style";
+import { FOCUS, RADIUS, SIZE, type Size, useAnimated, useShape } from "./style";
 
 // a round box reads as a single choice, which is a radio
 const SHAPES = ["none", "rounded"] as const;
@@ -56,11 +56,12 @@ export interface CheckboxProps
    * aligned with the label at every size.
    */
   size?: Size;
-  /** Corner radius. Inherits the nearest `Shape`; under `pill`, `rounded`. */
+  /** Corner radius. Inherits the nearest `Provider`; under `pill`, `rounded`. */
   shape?: (typeof SHAPES)[number];
   /**
    * The mark's transition when the box is ticked. Turn it off for a static
-   * form, or when the user has asked for reduced motion.
+   * form, or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
    */
   animated?: boolean;
   /**
@@ -95,10 +96,11 @@ export default function CheckboxBase({
   defaultChecked,
   onCheckedChange,
   className,
-  animated = true,
+  animated: animatedProp,
   focus = true,
   ...props
 }: CheckboxProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp, SHAPES);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

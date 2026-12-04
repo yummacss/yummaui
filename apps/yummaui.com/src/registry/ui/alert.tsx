@@ -43,7 +43,7 @@ export interface AlertProps {
   onDismiss?: () => void;
   /** What the close button says to a screen reader. */
   dismissLabel?: string;
-  /** Corner radius of the alert & its tile. Inherits the nearest `Shape`. */
+  /** Corner radius of the alert & its tile. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it along with the

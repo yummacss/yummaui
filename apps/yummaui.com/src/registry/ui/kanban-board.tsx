@@ -40,7 +40,7 @@ export interface KanbanBoardProps {
   onColumnsChange?: (columns: KanbanColumn[]) => void;
   /** Shows how many cards each column holds. */
   counts?: boolean;
-  /** Corner radius of the columns and cards. Inherits the nearest `Shape`. */
+  /** Corner radius of the columns and cards. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of

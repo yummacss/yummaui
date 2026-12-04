@@ -29,7 +29,7 @@ export interface BannerAlertProps {
   onDismiss?: () => void;
   /**
    * Corner radius of the strip and its dismiss button. Inherits the nearest
-   * `Shape`; under one it does not take, `rounded`.
+   * `Provider`; under one it does not take, `rounded`.
    */
   shape?: (typeof SHAPES)[number];
   /**

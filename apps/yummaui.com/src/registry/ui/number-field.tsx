@@ -5,7 +5,7 @@ import { IconMinus, IconPlus } from "@tabler/icons-react";
 import type { ComponentProps } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { merge } from "yummacss/merge";
-import { INPUT_TEXT, MESSAGE_IN, RADIUS, Roll, type Shape, type Size, SIZE, useShape, useShake } from "./style";
+import { INPUT_TEXT, MESSAGE_IN, RADIUS, Roll, type Shape, SIZE, type Size, useAnimated, useShake, useShape } from "./style";
 
 const FOCUS = "ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus fv:zi:10";
 
@@ -73,12 +73,15 @@ export interface NumberFieldProps
    * grows only at `lg`.
    */
   size?: Size;
-  /** Corner radius on the group's outer edges. Inherits the nearest `Shape`. */
+  /**
+   * Corner radius on the group's outer edges. Inherits the nearest `Provider`.
+   */
   shape?: Shape;
 
   /**
    * Rolls the value when a step changes it, only the digits that differ moving.
-   * Typing changes it in place, and reduced motion does the same.
+   * Typing changes it in place, and reduced motion does the same. Inherits the
+   * nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -110,10 +113,11 @@ export default function NumberFieldBase({
   disabled = false,
   className,
   focus = true,
-  animated = true,
+  animated: animatedProp,
   onValueChange,
   ...props
 }: NumberFieldProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const id = useId();
   const format = (value: number | null) =>

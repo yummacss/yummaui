@@ -15,13 +15,13 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius on the focus outline. Inherits the nearest `Shape`; under `pill`, `rounded`."
+      "description": "Corner radius on the focus outline. Inherits the nearest `Provider`; under `pill`, `rounded`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The scrollbar fading in while you hover or scroll. Turn it off for a scrollbar that is simply there, or when the user has asked for reduced motion."
+      "description": "The scrollbar fading in while you hover or scroll. Turn it off for a scrollbar that is simply there, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

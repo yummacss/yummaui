@@ -6,7 +6,7 @@ import { IconCheck, IconSelector, IconX } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, INPUT_TEXT, RADIUS, type Shape, type Size, SIZE, useShape, Scroll } from "./style";
+import { FOCUS, INPUT_TEXT, RADIUS, Scroll, type Shape, SIZE, type Size, useAnimated, useShape } from "./style";
 
 // a field of chips grows past one line, where a capsule turns into a blob
 const SHAPES = ["none", "rounded"] as const;
@@ -72,7 +72,7 @@ export interface ComboboxProps {
   size?: Size;
   /**
    * Corner radius, applied to the input and the popup together. Inherits the
-   * nearest `Shape`; under one it does not take, `rounded`.
+   * nearest `Provider`; under one it does not take, `rounded`.
    */
   shape?: (typeof SHAPES)[number];
   /**
@@ -100,7 +100,7 @@ export interface ComboboxProps {
   loading?: boolean;
   /**
    * Fades the popup in and out. Turn it off for a static popup, or when the
-   * user has asked for reduced motion.
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /** Shown when nothing matches. */
@@ -177,13 +177,14 @@ export default function ComboboxBase({
   clearable = true,
   disabled = false,
   loading = false,
-  animated = true,
+  animated: animatedProp,
   placeholder,
   emptyMessage,
   className,
   focus = true,
   container,
 }: ComboboxProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp, SHAPES);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

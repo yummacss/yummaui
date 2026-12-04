@@ -1,7 +1,7 @@
 "use client";
 
 import { merge } from "yummacss/merge";
-import { RADIUS, useShape } from "./style";
+import { RADIUS, useAnimated, useShape } from "./style";
 
 type Kind = "line" | "block" | "circle";
 type Variant = "default" | "subtle";
@@ -38,7 +38,7 @@ export interface SkeletonProps {
   dimensions?: string;
   /**
    * The pulse. Turn it off for a static placeholder, or when the user has asked
-   * for reduced motion.
+   * for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -61,10 +61,11 @@ export default function SkeletonBase({
   shape = "line",
   variant = "default",
   dimensions,
-  animated = true,
+  animated: animatedProp,
   delay = 0,
   className,
 }: SkeletonProps) {
+  const animated = useAnimated(animatedProp);
   // a line rounds like a chip and a block like a control, in the nearest Shape
   const corner = useShape();
   const radius =

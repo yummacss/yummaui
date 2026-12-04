@@ -83,7 +83,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius, applied to the track, the indicator and the thumb together. Inherits the nearest `Shape`."
+      "description": "Corner radius, applied to the track, the indicator and the thumb together. Inherits the nearest `Provider`."
     },
     {
       "name": "disabled",

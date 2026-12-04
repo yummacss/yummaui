@@ -3,7 +3,7 @@
 import { IconArrowDownRight, IconArrowUpRight } from "@tabler/icons-react";
 import { merge } from "yummacss/merge";
 import Sparkline from "./sparkline";
-import { RADIUS, Roll, type Shape, useShape } from "./style";
+import { RADIUS, Roll, type Shape, useAnimated, useShape } from "./style";
 
 type Intent = "positive" | "negative" | "neutral";
 
@@ -32,11 +32,12 @@ export interface StatProps {
   intent?: Intent;
   /** A trend line under the number, oldest value first. */
   trend?: number[];
-  /** Corner radius of the card. Inherits the nearest `Shape`. */
+  /** Corner radius of the card. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * Rolls the value and the change when they change, only the digits that
-   * differ moving. Reduced motion changes them at once.
+   * differ moving. Reduced motion changes them at once. Inherits the nearest
+   * `Provider`.
    */
   animated?: boolean;
   /**
@@ -58,9 +59,10 @@ export default function Stat({
   intent = "neutral",
   trend,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
 }: StatProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const Arrow = direction === "up" ? IconArrowUpRight : IconArrowDownRight;
 

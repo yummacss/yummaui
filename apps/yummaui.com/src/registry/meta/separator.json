@@ -52,7 +52,7 @@
         "circle"
       ],
       "default": "rounded",
-      "description": "Corner radius on the icon button, the only part with corners. Only visible alongside `icon`. Inherits the nearest `Shape`, where `pill` draws a circle."
+      "description": "Corner radius on the icon button, the only part with corners. Only visible alongside `icon`. Inherits the nearest `Provider`, where `pill` draws a circle."
     },
     {
       "name": "className",

@@ -34,7 +34,7 @@ export interface PromptInputProps {
   /** Starting text. */
   defaultValue?: string;
   /**
-   * Corner radius of the field and its buttons. Inherits the nearest `Shape`.
+   * Corner radius of the field and its buttons. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /** Turns the whole input off. */

@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import { merge } from "yummacss/merge";
 import Action from "./button";
-import { Fit, FOCUS, RADIUS, type Shape, useShape } from "./style";
+import { Fit, FOCUS, RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 type IconPosition = "leading" | "trailing";
 // a card cannot be a pill; under pill it takes rounded corners
@@ -62,12 +62,13 @@ export interface OnboardingProps {
   closeOnEscape?: boolean;
   /**
    * Corner radius on the trigger, the popup and its controls. Inherits the
-   * nearest `Shape`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The slide transition between steps and the popup's scale-in. Turn it off
    * for an instant tour, or when the user has asked for reduced motion.
+   * Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -106,11 +107,12 @@ export default function OnboardingBase({
   finishLabel = "Done",
   closeOnEscape = true,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
 }: OnboardingProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

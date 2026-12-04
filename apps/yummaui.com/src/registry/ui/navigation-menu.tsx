@@ -5,7 +5,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, Scroll, useShape, type Shape } from "./style";
+import { FOCUS, RADIUS, Scroll, type Shape, useAnimated, useShape } from "./style";
 
 // a panel slides in from the side you moved from through a blur, and out the other way
 const SLIDE =
@@ -46,13 +46,13 @@ export interface NavigationMenuProps {
   label?: string;
   /**
    * Corner radius on the bar, its items, the panel and its icon tiles. Inherits
-   * the nearest `Shape`.
+   * the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The panel's scale-in, its resize between items and the slide between
    * panels. Turn it off for an instant menu, or when the user has asked for
-   * reduced motion.
+   * reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -78,11 +78,12 @@ export default function NavigationMenuBase({
   items,
   label = "Main",
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
 }: NavigationMenuProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
   const [value, setValue] = useState<string | null>(null);

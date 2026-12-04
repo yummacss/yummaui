@@ -4,7 +4,7 @@ import { Field } from "@base-ui/react/field";
 import { Switch } from "@base-ui/react/switch";
 import { type ReactNode, useId, useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, type Shape, type Size, useShape } from "./style";
+import { FOCUS, RADIUS, type Shape, type Size, useAnimated, useShape } from "./style";
 
 interface SizeSpec {
   track: string;
@@ -41,14 +41,15 @@ export interface SwitchProps {
   size?: Size;
   /**
    * Corner radius, applied to the track and the thumb together. Inherits the
-   * nearest `Shape`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks interaction and dims the whole control, label included. */
   disabled?: boolean;
   /**
    * The thumb's slide when the state changes. Turn it off for an instant jump,
-   * or when the user has asked for reduced motion.
+   * or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
    */
   animated?: boolean;
   /**
@@ -82,11 +83,12 @@ export default function SwitchBase({
   size = "md",
   shape: shapeProp,
   disabled = false,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   ariaLabel,
 }: SwitchProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

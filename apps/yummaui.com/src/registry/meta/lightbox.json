@@ -22,7 +22,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the thumbnails and the picture. Inherits the nearest `Shape`."
+      "description": "Corner radius of the thumbnails and the picture. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

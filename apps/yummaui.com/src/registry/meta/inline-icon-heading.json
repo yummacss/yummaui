@@ -27,13 +27,13 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "The corners of each chip & of the icon tile inside it. Inherits the nearest `Shape`."
+      "description": "The corners of each chip & of the icon tile inside it. Inherits the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The icons pop in one after another as the heading first renders. Turn it off for a heading that is simply there, or when the user has asked for reduced motion."
+      "description": "The icons pop in one after another as the heading first renders. Turn it off for a heading that is simply there, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",

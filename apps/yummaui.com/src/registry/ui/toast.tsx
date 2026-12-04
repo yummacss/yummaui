@@ -7,7 +7,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useRef } from "react";
 import { merge } from "yummacss/merge";
 import ButtonBase from "./button";
-import { FOCUS, RADIUS, type Shape, useShake, useShape } from "./style";
+import { FOCUS, RADIUS, type Shape, useAnimated, useShake, useShape } from "./style";
 
 type TriggerIntent = "neutral" | "danger";
 
@@ -71,12 +71,13 @@ export interface ToastProps {
    */
   triggerIntent?: TriggerIntent;
   /**
-   * Corner radius of the toast and its buttons. Inherits the nearest `Shape`.
+   * Corner radius of the toast and its buttons. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * Toasts slide in, stack and swipe away. Turn it off for an instant change,
-   * or when the user has asked for reduced motion.
+   * or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
    */
   animated?: boolean;
   /** Extra classes for the trigger. */
@@ -109,11 +110,12 @@ export default function ToastBase({
   limit = 3,
   triggerIntent = "neutral",
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
 }: ToastProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

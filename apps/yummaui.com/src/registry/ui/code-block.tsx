@@ -6,7 +6,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { IconCheck, IconCopy, IconFile } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState, type CSSProperties } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, type Shape, Swap, useShape } from "./style";
+import { FOCUS, RADIUS, type Shape, Swap, useAnimated, useShape } from "./style";
 
 export interface CodeBlockTab {
   /** The tab's name, such as a package manager or a file. */
@@ -46,7 +46,7 @@ export interface CodeBlockProps {
   fill?: boolean;
   /**
    * The scrollbars fading in while you scroll or hover. Turn it off to keep
-   * them shown; reduced motion does the same.
+   * them shown; reduced motion does the same. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /** What the copy button says. */
@@ -54,7 +54,7 @@ export interface CodeBlockProps {
   /** What the copy button says for a moment once it has copied. */
   copiedLabel?: string;
   /**
-   * Corner radius of the block and its buttons. Inherits the nearest `Shape`.
+   * Corner radius of the block and its buttons. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -162,13 +162,14 @@ export default function CodeBlock({
   lineNumbers = true,
   maxLines = 20,
   fill = false,
-  animated = true,
+  animated: animatedProp,
   copyLabel = "Copy",
   copiedLabel = "Copied",
   shape: shapeProp,
   focus = true,
   className,
 }: CodeBlockProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
   const [tab, setTab] = useState(tabs?.[0]?.label ?? "");

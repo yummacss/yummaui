@@ -9,7 +9,7 @@ import { IconMinus, IconPlus } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { merge } from "yummacss/merge";
-import { FOCUS, RADIUS, useShape, type Shape } from "./style";
+import { FOCUS, RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 export interface ToolbarButtonItem {
   type?: "button";
@@ -82,12 +82,12 @@ export interface ToolbarProps {
   items: ToolbarItem[];
   /**
    * Corner radius on the bar and every control inside it. The bar takes one
-   * step more than its controls. Inherits the nearest `Shape`.
+   * step more than its controls. Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /**
    * The press-scale on buttons and toggles. Turn it off for static controls, or
-   * when the user has asked for reduced motion.
+   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -112,10 +112,11 @@ export interface ToolbarProps {
 export default function ToolbarBase({
   items,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
 }: ToolbarProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus ? merge(FOCUS, focus === true ? "" : focus) : "";
 

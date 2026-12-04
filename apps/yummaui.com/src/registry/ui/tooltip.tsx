@@ -3,7 +3,7 @@
 import { Tooltip } from "@base-ui/react/tooltip";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { merge } from "yummacss/merge";
-import { asTrigger, FOCUS, RADIUS, useShape, type Shape } from "./style";
+import { asTrigger, FOCUS, RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 type Side = "top" | "right" | "bottom" | "left";
 type Variant = "light" | "dark" | "danger";
@@ -91,11 +91,11 @@ export interface TooltipProps {
    * contact.
    */
   delay?: number;
-  /** Corner radius on the tooltip. Inherits the nearest `Shape`. */
+  /** Corner radius on the tooltip. Inherits the nearest `Provider`. */
   shape?: Shape;
   /**
    * The tooltip's fade and rise. Turn it off for an instant tooltip, or when
-   * the user has asked for reduced motion.
+   * the user has asked for reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
   /**
@@ -129,11 +129,12 @@ export default function TooltipBase({
   arrow = true,
   delay = 300,
   shape: shapeProp,
-  animated = true,
+  animated: animatedProp,
   className,
   focus = true,
   container,
 }: TooltipProps) {
+  const animated = useAnimated(animatedProp);
   const shape = useShape(shapeProp);
   const outline = focus
     ? merge(

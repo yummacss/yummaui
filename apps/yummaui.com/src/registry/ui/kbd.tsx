@@ -9,7 +9,7 @@ const SHAPES = ["none", "rounded"] as const;
 export interface KbdProps {
   /** The keys to press together, each drawn as its own keycap. */
   keys: string[];
-  /** Corner radius of each keycap. Inherits the nearest `Shape`. */
+  /** Corner radius of each keycap. Inherits the nearest `Provider`. */
   shape?: (typeof SHAPES)[number];
   /**
    * Extra classes on each keycap. `merge` folds them in last, so one here

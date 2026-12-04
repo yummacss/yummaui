@@ -7,7 +7,7 @@ import { type KeyboardEvent, useId, useRef, useState } from "react";
 import type { Matcher } from "react-day-picker";
 import { merge } from "yummacss/merge";
 import Calendar, { type CalendarValue, type DateRange } from "./calendar";
-import { FOCUS, RADIUS, type Shape, SIZE, type Size, useShape } from "./style";
+import { FOCUS, RADIUS, type Shape, SIZE, type Size, useAnimated, useShape } from "./style";
 
 type Mode = "single" | "range";
 type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
@@ -67,14 +67,15 @@ export interface DatePickerProps<M extends Mode = "single"> {
   size?: Size;
   /**
    * Corner radius of the field, the popup and its day keys. Inherits the
-   * nearest `Shape`.
+   * nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks opening and dims the whole control, label included. */
   disabled?: boolean;
   /**
    * The popup's scale-in, the month sliding in and a day's press. Turn it off
-   * for all three; reduced motion does the same.
+   * for all three; reduced motion does the same. Inherits the nearest
+   * `Provider`.
    */
   animated?: boolean;
   /**
@@ -112,10 +113,11 @@ export default function DatePicker<M extends Mode = "single">({
   size = "md",
   shape: shapeProp,
   disabled = false,
-  animated = true,
+  animated: animatedProp,
   focus = true,
   className,
 }: DatePickerProps<M>) {
+  const animated = useAnimated(animatedProp);
   const mode: Mode = modeProp ?? "single";
   const id = useId();
   const shape = useShape(shapeProp);
