@@ -47,7 +47,7 @@ export interface ButtonGroupProps {
    * Draws each button's icon. `false` drops them, so every button shows its
    * label alone.
    */
-  icon?: boolean;
+  showIcons?: boolean;
   /**
    * Which end the icon sits at, on every button that has one. Unset, each
    * button keeps its own.
@@ -81,7 +81,7 @@ export default function ButtonGroup({
   shape: shapeProp,
   separated = true,
   stretch = false,
-  icon = true,
+  showIcons = true,
   iconPosition,
   iconOnly,
 }: ButtonGroupProps) {
@@ -102,7 +102,7 @@ export default function ButtonGroup({
       } as Partial<IconProps>);
     const className = merge(INSET, joint, child.props.className);
     if (!child.props.icon) return cloneElement(child, { className, shape: "none" });
-    if (!icon)
+    if (!showIcons)
       return cloneElement(child, {
         className,
         shape: "none",

@@ -20,7 +20,7 @@
       "description": "Buttons share the full width instead of sizing to their labels."
     },
     {
-      "name": "icon",
+      "name": "showIcons",
       "type": "boolean",
       "default": true,
       "description": "Draws each button's icon. `false` drops them, so every button shows its label alone."

@@ -61,7 +61,7 @@ export interface TabsProps {
    * Draws each tab's icon. `false` drops them, so every tab shows its label,
    * including one set to `iconOnly`.
    */
-  icon?: boolean;
+  showIcons?: boolean;
   /** Which end of a tab its `icon` sits at. Ignored when `iconOnly` is set. */
   iconPosition?: IconPosition;
   /**
@@ -101,7 +101,7 @@ export default function TabsBase({
   orientation = "horizontal",
   size = "md",
   shape: shapeProp,
-  icon = true,
+  showIcons = true,
   iconPosition = "leading",
   animated: animatedProp,
   className,
@@ -149,7 +149,7 @@ export default function TabsBase({
     <Tabs.List className={listClasses}>
       {items.map((item) => {
         const isSelected = value === item.value;
-        const glyph = icon ? item.icon : undefined;
+        const glyph = showIcons ? item.icon : undefined;
         const iconOnly = Boolean(glyph) && item.iconOnly;
 
         const tabClasses = merge(

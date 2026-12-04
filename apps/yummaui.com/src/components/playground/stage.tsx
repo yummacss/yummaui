@@ -157,7 +157,7 @@ export default function ComponentPlayground({
 				onValueChange={setTab}
 				size="sm"
 				shape="pill"
-				icon
+				showIcons
 				items={[
 					{
 						value: "preview",
