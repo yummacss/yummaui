@@ -45,8 +45,8 @@ export interface InlineIconHeadingProps {
   /** Text size of the whole heading; the chips scale with it. */
   size?: Size;
   /**
-   * The corners of each chip & of the icon tile inside it. Inherits the nearest
-   * `Provider`.
+   * The corners of each chip & of the icon tile inside it, inherited from the
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -56,8 +56,8 @@ export interface InlineIconHeadingProps {
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

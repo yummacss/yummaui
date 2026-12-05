@@ -34,7 +34,7 @@ export interface CheckboxGroupProps {
    * from some-checked.
    */
   allValues?: string[];
-  /** The checked values, controlled. Pair with `onValueChange`. */
+  /** The checked values, controlled; pair it with `onValueChange`. */
   value?: string[];
   /** The checked values on first render, uncontrolled. */
   defaultValue?: string[];

@@ -91,9 +91,8 @@ function renderOption(option: SelectOption, shape: Shape) {
 
 export interface SelectProps {
   /**
-   * Where the popup is rendered. Defaults to `document.body`, which is right
-   * almost always; pass an element to portal somewhere else, such as inside a
-   * frame or a container that owns its own stacking context.
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
    */
   container?: HTMLElement | null;
   /**
@@ -123,14 +122,14 @@ export interface SelectProps {
   value?: string | null;
   /**
    * Called with the newly selected value, or `null` if the selection was
-   * cleared. Required for a controlled select.
+   * cleared; required when controlled.
    */
   onValueChange?: (value: string | null) => void;
   /** Height and width of the trigger. The popup follows it. */
   size?: Size;
   /**
-   * Corner radius, applied to the trigger and the popup together. Inherits the
-   * nearest `Provider`.
+   * Corner radius, applied to the trigger and the popup together, inherited
+   * from the nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -146,20 +145,19 @@ export interface SelectProps {
   disabled?: boolean;
   /**
    * Fades and scales the popup in and out. Turn it off for a static popup, or
-   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
+   * when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
   /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
   /** The accessible name, for a select with no visible label. */

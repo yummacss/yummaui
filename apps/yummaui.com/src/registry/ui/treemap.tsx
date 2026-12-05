@@ -31,7 +31,8 @@ export interface TreemapProps {
   /** Formats the values and shares. */
   locale?: string;
   /**
-   * Corner radius of the card and the tiles. Inherits the nearest `Provider`.
+   * Corner radius of the card and the tiles, inherited from the nearest
+   * `Provider`.
    */
   shape?: Shape;
   /**
@@ -41,8 +42,8 @@ export interface TreemapProps {
    */
   focus?: boolean | string;
   /**
-   * Extra classes on the map itself, such as its height. `merge` folds them in
-   * last, so one here replaces the component's own class for the same utility.
+   * Extra classes on the map itself, such as its height, folded in last by
+   * `merge`, so they replace the component's own class for the same utility.
    */
   className?: string;
 }

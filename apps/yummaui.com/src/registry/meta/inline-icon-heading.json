@@ -27,7 +27,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "The corners of each chip & of the icon tile inside it. Inherits the nearest `Provider`."
+      "description": "The corners of each chip & of the icon tile inside it, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
@@ -38,7 +38,7 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

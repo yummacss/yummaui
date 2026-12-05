@@ -23,8 +23,8 @@ export interface ProgressProps {
    */
   shimmer?: boolean;
   /**
-   * Corner radius on both the track and the indicator. Inherits the nearest
-   * `Provider`.
+   * Corner radius on both the track and the indicator, inherited from the
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -33,8 +33,8 @@ export interface ProgressProps {
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

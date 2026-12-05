@@ -84,13 +84,15 @@ export interface CurrencyInputProps {
    * Marks the field invalid and shows this under it in place of `description`.
    */
   error?: string;
-  /** The amount, controlled. Pair with `onValueChange`. */
+  /** The amount, controlled; pair it with `onValueChange`. */
   value?: number | null;
   /** The amount on first render, uncontrolled. */
   defaultValue?: number | null;
   /** Called with the amount, or `null` when the field is cleared. */
   onValueChange?: (value: number | null) => void;
-  /** The currency, as an ISO code, controlled. Pair with `onCurrencyChange`. */
+  /**
+   * The currency, as an ISO code, controlled; pair it with `onCurrencyChange`.
+   */
   currency?: string;
   /** The currency on first render, uncontrolled. */
   defaultCurrency?: string;
@@ -107,7 +109,8 @@ export interface CurrencyInputProps {
   /** Height & width of the field. */
   size?: Size;
   /**
-   * Corner radius of the field and its popup. Inherits the nearest `Provider`.
+   * Corner radius of the field and its popup, inherited from the nearest
+   * `Provider`.
    */
   shape?: Shape;
   /**
@@ -116,14 +119,13 @@ export interface CurrencyInputProps {
    */
   container?: HTMLElement | null;
   /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
   /**
-   * Extra classes on the field. `merge` folds them in last, so one here
-   * replaces the component's own class for the same utility.
+   * Extra classes on the field, folded in last by `merge`, so they replace the
+   * component's own class for the same utility.
    */
   className?: string;
 }

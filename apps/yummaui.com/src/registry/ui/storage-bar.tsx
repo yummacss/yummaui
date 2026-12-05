@@ -40,7 +40,7 @@ export interface StorageBarProps {
   /** Names the empty part of the track in the legend. */
   rest?: string;
   /**
-   * Corner radius on the card, the track and the icon tiles. Inherits the
+   * Corner radius on the card, the track and the icon tiles, inherited from the
    * nearest `Provider`.
    */
   shape?: Shape;
@@ -51,8 +51,8 @@ export interface StorageBarProps {
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

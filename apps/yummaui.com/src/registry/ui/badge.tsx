@@ -102,7 +102,7 @@ export interface BadgeProps {
    * stays neutral regardless.
    */
   intent?: Intent;
-  /** Corner radius. Inherits the nearest `Provider`. */
+  /** Corner radius, inherited from the nearest `Provider`. */
   shape?: Shape;
   /** Padding, text size and icon size together. */
   size?: Size;
@@ -132,8 +132,8 @@ export interface BadgeProps {
    */
   onClose?: () => void;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
   /**

@@ -66,7 +66,7 @@ export interface CopyButtonProps {
   onCopy?: (value: string) => void;
   /** Height, padding and text size. */
   size?: Size;
-  /** Corner radius. Inherits the nearest `Provider`. */
+  /** Corner radius, inherited from the nearest `Provider`. */
   shape?: Shape;
   /** Blocks copying and dims the button. */
   disabled?: boolean;
@@ -76,14 +76,13 @@ export interface CopyButtonProps {
    */
   animated?: boolean;
   /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

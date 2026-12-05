@@ -72,8 +72,8 @@ export interface GaugeProps {
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

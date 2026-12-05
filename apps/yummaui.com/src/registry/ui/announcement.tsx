@@ -36,19 +36,18 @@ export interface AnnouncementProps {
   /** Padding and text size, the badge's with it. */
   size?: Size;
   /**
-   * Corner radius of the announcement and its badge. Inherits the nearest
+   * Corner radius of the announcement and its badge, inherited from the nearest
    * `Provider`.
    */
   shape?: Shape;
   /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

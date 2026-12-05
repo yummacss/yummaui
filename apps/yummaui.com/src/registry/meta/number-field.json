@@ -65,7 +65,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the group's outer edges. Inherits the nearest `Provider`."
+      "description": "Corner radius on the group's outer edges, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -88,7 +88,7 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",

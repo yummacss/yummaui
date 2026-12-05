@@ -56,7 +56,7 @@ export interface OTPFieldProps
   mask?: boolean;
   /** Width, height and type size of every slot. */
   size?: Size;
-  /** Corner radius on each slot. Inherits the nearest `Provider`. */
+  /** Corner radius on each slot, inherited from the nearest `Provider`. */
   shape?: Shape;
   /** Blocks input and dims the whole field, label included. */
   disabled?: boolean;
@@ -72,8 +72,8 @@ export interface OTPFieldProps
    */
   focus?: boolean | string;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

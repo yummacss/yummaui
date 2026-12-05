@@ -13,7 +13,10 @@ export interface UsageMeterProps {
   resets?: string;
   /** The percent from which it warns. */
   warnAt?: number;
-  /** Corner radius of the card and the bar. Inherits the nearest `Provider`. */
+  /**
+   * Corner radius of the card and the bar, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
   /**
    * The bar's fill and the value's roll as it changes. Turn it off for a meter
@@ -21,8 +24,8 @@ export interface UsageMeterProps {
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

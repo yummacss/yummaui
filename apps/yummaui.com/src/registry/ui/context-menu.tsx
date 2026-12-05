@@ -60,9 +60,8 @@ export type ContextMenuItem =
 
 export interface ContextMenuProps {
   /**
-   * Where the popup is rendered. Defaults to `document.body`, which is right
-   * almost always; pass an element to portal somewhere else, such as inside a
-   * frame or a container that owns its own stacking context.
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
    */
   container?: HTMLElement | null;
   /** The right-clickable tile's label, such as a file name. */
@@ -79,7 +78,7 @@ export interface ContextMenuProps {
    */
   items: ContextMenuItem[];
   /**
-   * Corner radius on the trigger, popup and items together. Inherits the
+   * Corner radius on the trigger, popup and items together, inherited from the
    * nearest `Provider`.
    */
   shape?: Shape;
@@ -100,7 +99,7 @@ export interface ContextMenuProps {
    * open before anyone right-clicks was never demonstrated & makes no sense.
    */
   open?: boolean;
-  /** Called with the new state. Required for a controlled menu. */
+  /** Called with the new state; required when controlled. */
   onOpenChange?: (open: boolean) => void;
   /**
    * The popup's fade in/out. Turn it off for an instant appearance, or when the
@@ -108,8 +107,8 @@ export interface ContextMenuProps {
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

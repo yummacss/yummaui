@@ -61,9 +61,9 @@ export interface ToggleProps
   defaultPressed?: boolean;
   /** Controlled state. */
   pressed?: boolean;
-  /** Called with the new state. Required for a controlled toggle. */
+  /** Called with the new state; required when controlled. */
   onPressedChange?: (pressed: boolean) => void;
-  /** Corner radius. Inherits the nearest `Provider`. */
+  /** Corner radius, inherited from the nearest `Provider`. */
   shape?: Shape;
   /** The button's footprint. */
   size?: Size;
@@ -79,16 +79,14 @@ export interface ToggleProps
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
   /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
 }

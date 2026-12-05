@@ -35,9 +35,8 @@ export interface OnboardingStep {
 
 export interface OnboardingProps {
   /**
-   * Where the popup is rendered. Defaults to `document.body`, which is right
-   * almost always; pass an element to portal somewhere else, such as inside a
-   * frame or a container that owns its own stacking context.
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
    */
   container?: HTMLElement | null;
   /** The trigger button's label. */
@@ -61,8 +60,8 @@ export interface OnboardingProps {
    */
   closeOnEscape?: boolean;
   /**
-   * Corner radius on the trigger, the popup and its controls. Inherits the
-   * nearest `Provider`.
+   * Corner radius on the trigger, the popup and its controls, inherited from
+   * the nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -72,16 +71,14 @@ export interface OnboardingProps {
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
   /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
 }

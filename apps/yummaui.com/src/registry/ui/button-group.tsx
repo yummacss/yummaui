@@ -34,7 +34,7 @@ export interface ButtonGroupProps {
   className?: string;
   /** The buttons, spaced and rounded as one control. */
   children: ReactNode;
-  /** Corner radius of the group. Inherits the nearest `Provider`. */
+  /** Corner radius of the group, inherited from the nearest `Provider`. */
   shape?: Shape;
   /**
    * Draws a rule between each pair of buttons. Turn it off when the buttons

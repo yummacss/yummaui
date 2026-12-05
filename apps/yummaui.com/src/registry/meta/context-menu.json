@@ -81,7 +81,7 @@
       "name": "onOpenChange",
       "type": "none",
       "typeName": "(open: boolean) => void",
-      "description": "Called with the new state. Required for a controlled menu."
+      "description": "Called with the new state; required when controlled."
     },
     {
       "name": "shape",
@@ -92,7 +92,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the trigger, popup and items together. Inherits the nearest `Provider`."
+      "description": "Corner radius on the trigger, popup and items together, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -109,13 +109,13 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered. Defaults to `document.body`, which is right almost always; pass an element to portal somewhere else, such as inside a frame or a container that owns its own stacking context."
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
     }
   ],
   "scene": [

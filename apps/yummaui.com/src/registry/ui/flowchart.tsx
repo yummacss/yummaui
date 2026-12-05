@@ -57,8 +57,8 @@ export interface FlowchartProps {
   /** The zoom bar in the corner: out, in and fit. */
   controls?: boolean;
   /**
-   * Corner radius of the canvas, the steps and the bar. Inherits the nearest
-   * `Provider`.
+   * Corner radius of the canvas, the steps and the bar, inherited from the
+   * nearest `Provider`.
    */
   shape?: Shape;
   /**
@@ -67,14 +67,13 @@ export interface FlowchartProps {
    */
   animated?: boolean;
   /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
   /**
-   * Extra classes on the canvas, where its height goes. `merge` folds them in
-   * last, so one here replaces the component's own class for the same utility.
+   * Extra classes on the canvas, where its height goes, folded in last by
+   * `merge`, so they replace the component's own class for the same utility.
    */
   className?: string;
 }

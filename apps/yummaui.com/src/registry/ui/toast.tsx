@@ -71,7 +71,8 @@ export interface ToastProps {
    */
   triggerIntent?: TriggerIntent;
   /**
-   * Corner radius of the toast and its buttons. Inherits the nearest `Provider`.
+   * Corner radius of the toast and its buttons, inherited from the nearest
+   * `Provider`.
    */
   shape?: Shape;
   /**
@@ -80,13 +81,14 @@ export interface ToastProps {
    * `Provider`.
    */
   animated?: boolean;
-  /** Extra classes for the trigger. */
+  /**
+   * Extra classes for the trigger, folded in last by `merge`, so they replace
+   * the component's own class for the same utility.
+   */
   className?: string;
   /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it on every focusable part of the component,
-   * which is more than `className` reaches. Removing it outright and putting
-   * nothing back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
   /**

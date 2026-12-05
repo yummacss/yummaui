@@ -50,7 +50,7 @@ function isTheme(value: unknown): value is Theme {
 }
 
 export interface ThemeSwitcherProps {
-  /** The picked theme, controlled. Pair it with `onValueChange`. */
+  /** The picked theme, controlled; pair it with `onValueChange`. */
   value?: Theme;
   /** The theme picked on first render, uncontrolled. */
   defaultValue?: Theme;
@@ -77,8 +77,8 @@ export interface ThemeSwitcherProps {
   /** Height of the track and its options, or of the `cycle` button. */
   size?: Size;
   /**
-   * Corner radius of the track and of the key that slides on it. Inherits the
-   * nearest `Provider`.
+   * Corner radius of the track and of the key that slides on it, inherited from
+   * the nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks every option and dims the control. */
@@ -90,15 +90,13 @@ export interface ThemeSwitcherProps {
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
   /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it on every focusable part of the component,
-   * which is more than `className` reaches. Removing it outright and putting
-   * nothing back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
 }

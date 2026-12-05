@@ -259,7 +259,7 @@ export interface CalendarProps<M extends Mode = "single"> {
   mode?: M;
   /** The picked day or range on first render, uncontrolled. */
   defaultValue?: CalendarValue<M>;
-  /** The picked day or range, controlled. Pair with `onValueChange`. */
+  /** The picked day or range, controlled; pair it with `onValueChange`. */
   value?: CalendarValue<M>;
   /**
    * Called with the new day or range whenever it changes, and the day that was
@@ -289,8 +289,8 @@ export interface CalendarProps<M extends Mode = "single"> {
    */
   sliding?: boolean;
   /**
-   * Where the month and year lists are rendered. Defaults to `document.body`;
-   * pass an element to portal somewhere else, such as inside a frame.
+   * Where the month and year lists are rendered: `document.body` unless you
+   * pass an element, such as one inside a frame.
    */
   container?: HTMLElement | null;
   /**
@@ -299,7 +299,7 @@ export interface CalendarProps<M extends Mode = "single"> {
    */
   footer?: boolean;
   /**
-   * Corner radius of the panel and its day keys. Inherits the nearest
+   * Corner radius of the panel and its day keys, inherited from the nearest
    * `Provider`.
    */
   shape?: Shape;
@@ -311,14 +311,13 @@ export interface CalendarProps<M extends Mode = "single"> {
    */
   animated?: boolean;
   /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
    */
   focus?: boolean | string;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

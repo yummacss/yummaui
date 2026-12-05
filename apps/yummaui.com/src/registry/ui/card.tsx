@@ -11,11 +11,11 @@ export interface CardProps {
   description?: string;
   /** What the card holds under the heading, buttons included. */
   children?: ReactNode;
-  /** Corner radius of the card. Inherits the nearest `Provider`. */
+  /** Corner radius of the card, inherited from the nearest `Provider`. */
   shape?: Shape;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }

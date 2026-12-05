@@ -50,7 +50,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the group. Inherits the nearest `Provider`."
+      "description": "Corner radius of the group, inherited from the nearest `Provider`."
     },
     {
       "name": "className",

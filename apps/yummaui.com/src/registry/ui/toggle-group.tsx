@@ -30,7 +30,7 @@ export interface ToggleGroupProps {
   multiple?: boolean;
   /** Ignores interaction on every toggle in the group. */
   disabled?: boolean;
-  /** The pressed toggles, controlled. Pair with `onValueChange`. */
+  /** The pressed toggles, controlled; pair it with `onValueChange`. */
   value?: readonly string[];
   /** The pressed toggles on first render, uncontrolled. */
   defaultValue?: readonly string[];

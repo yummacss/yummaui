@@ -32,7 +32,7 @@ export interface StatProps {
   intent?: Intent;
   /** A trend line under the number, oldest value first. */
   trend?: number[];
-  /** Corner radius of the card. Inherits the nearest `Provider`. */
+  /** Corner radius of the card, inherited from the nearest `Provider`. */
   shape?: Shape;
   /**
    * Rolls the value and the change when they change, only the digits that
@@ -41,8 +41,8 @@ export interface StatProps {
    */
   animated?: boolean;
   /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
    */
   className?: string;
 }
