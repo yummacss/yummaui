@@ -10,40 +10,21 @@ import { type Corner, FOCUS, RADIUS, shapeOf, useCorner } from "./style";
 type Orientation = "horizontal" | "vertical";
 
 export interface SeparatorProps {
-  /**
-   * Renders as a clickable button in the middle, sized & shaped to match. Wins
-   * over `label` if both are set.
-   */
+  /** Renders as a clickable button in the middle, sized & shaped to match. */
   icon?: ReactNode;
   /** Called when the icon button is pressed. */
   onIconClick?: () => void;
   /** The icon button's accessible name, such as "Add a section". */
   iconLabel?: string;
-  /** Renders as plain text in the middle. Ignored if `icon` is set. */
+  /** Renders as plain text in the middle. */
   label?: ReactNode;
-  /**
-   * Corner radius on the icon button, the only part with corners. Only visible
-   * alongside `icon`. Inherits the nearest `Provider`, where `pill` draws a
-   * circle.
-   */
+  /** Corner radius on the icon button, the only part with corners. */
   iconShape?: Corner;
-  /**
-   * A vertical rule for a row layout, like a button group. Applies to the
-   * `icon` and `label` forms too, which turn with it.
-   */
+  /** A vertical rule for a row layout, like a button group. */
   orientation?: Orientation;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

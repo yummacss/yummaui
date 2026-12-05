@@ -6,19 +6,19 @@
       "type": "none",
       "typeName": "ReactNode",
       "exampleIcon": "IconTrash",
-      "description": "The trigger's content, an icon usually. Pair it with `triggerLabel` when there is no text."
+      "description": "The trigger's content, an icon usually."
     },
     {
       "name": "render",
       "type": "none",
       "typeName": "ReactElement",
-      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one."
     },
     {
       "name": "triggerLabel",
       "type": "string",
       "example": "Move to Trash",
-      "description": "The trigger's `aria-label`. An icon-only trigger has no accessible name without it."
+      "description": "The trigger's `aria-label`."
     },
     {
       "name": "content",
@@ -43,7 +43,7 @@
         "left"
       ],
       "default": "top",
-      "description": "Which side of the trigger the tooltip opens on. It flips automatically if there is no room."
+      "description": "Which side of the trigger the tooltip opens on."
     },
     {
       "name": "sideOffset",
@@ -55,13 +55,13 @@
       "name": "arrow",
       "type": "boolean",
       "default": true,
-      "description": "A pointer notched into the tooltip's edge, aimed back at the trigger. It re-aims itself when `side` changes."
+      "description": "A pointer notched into the tooltip's edge, aimed back at the trigger."
     },
     {
       "name": "delay",
       "type": "number",
       "default": 300,
-      "description": "How long a hover must rest before it opens, in ms. Set to `0` to open on contact."
+      "description": "How long a hover must rest before it opens, in ms."
     },
     {
       "name": "variant",
@@ -72,7 +72,7 @@
         "danger"
       ],
       "default": "light",
-      "description": "The tooltip's surface and its trigger together. `light` and `dark` are the two neutral surfaces; `danger` reads red at both ends, for a destructive action.",
+      "description": "The tooltip's surface and its trigger together.",
       "example": "dark"
     },
     {
@@ -84,31 +84,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the tooltip. Inherits the nearest `Provider`."
+      "description": "Corner radius on the tooltip."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The tooltip's fade and rise. Turn it off for an instant tooltip, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The tooltip's fade and rise."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered. Defaults to `document.body`, which is right almost always; pass an element to portal somewhere else, such as inside a frame or a container that owns its own stacking context."
+      "description": "Where the popup is rendered."
     }
   ],
   "scene": [

@@ -15,13 +15,13 @@
           "count": 3
         }
       ],
-      "description": "One entry per day with activity. Days left out count as zero."
+      "description": "One entry per day with activity."
     },
     {
       "name": "end",
       "type": "string",
       "example": "2026-11-05",
-      "description": "The last day shown, as `YYYY-MM-DD`. Defaults to today."
+      "description": "The last day shown, as `YYYY-MM-DD`."
     },
     {
       "name": "weeks",
@@ -64,20 +64,20 @@
         "none",
         "rounded"
       ],
-      "description": "Corner radius on the card and the days. Inherits the nearest `Provider`; under a pill it is rounded, so the days stay squares.",
+      "description": "Corner radius on the card and the days.",
       "default": "rounded"
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline on each day. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline on each day."
     }
   ],
   "scene": [

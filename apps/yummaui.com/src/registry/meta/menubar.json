@@ -126,13 +126,13 @@
           ]
         }
       ],
-      "description": "Each menu's `label`, its `items`, and an optional `disabled`. Every menu owns its own open state, so opening one closes the last."
+      "description": "Each menu's `label`, its `items`, and an optional `disabled`."
     },
     {
       "name": "showIcons",
       "type": "boolean",
       "default": true,
-      "description": "Draws each item's icon. `false` drops them, so every row shows its label alone."
+      "description": "Draws each item's icon."
     },
     {
       "name": "iconPosition",
@@ -142,7 +142,7 @@
         "trailing"
       ],
       "default": "leading",
-      "description": "Which end of an item its `icon` sits at. A `shortcut` always trails regardless."
+      "description": "Which end of an item its `icon` sits at."
     },
     {
       "name": "shape",
@@ -153,24 +153,24 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the bar, its buttons, the popups and their items together. Inherits the nearest `Provider`."
+      "description": "Corner radius on the bar, its buttons, the popups and their items together."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The popups' fade in/out. Turn it off for instant menus, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The popups' fade in/out."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered. Defaults to `document.body`, which is right almost always; pass an element to portal somewhere else, such as inside a frame or a container that owns its own stacking context."
+      "description": "Where the popup is rendered."
     }
   ],
   "scene": [

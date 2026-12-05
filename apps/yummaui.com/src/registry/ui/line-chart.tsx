@@ -14,10 +14,7 @@ export interface LineChartSeries {
 export interface LineChartProps {
   /** The points along the bottom, such as months. */
   labels: string[];
-  /**
-   * The lines. The first draws solid in the fill color; the rest draw dashed
-   * and quieter, for a comparison such as last year.
-   */
+  /** The lines. */
   series: LineChartSeries[];
   /** What the chart shows, for screen readers and its table. */
   ariaLabel: string;
@@ -25,10 +22,7 @@ export interface LineChartProps {
   format?: (value: number) => string;
   /** The plot's height in pixels. */
   height?: number;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

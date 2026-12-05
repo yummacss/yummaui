@@ -53,50 +53,31 @@ export interface FileUploadProps {
   hint?: string;
   /**
    * Files your app is uploading, each with its own progress, listed under the
-   * zone in place of the picked ones. Pair with `onCancel`.
+   * zone in place of the picked ones.
    */
   items?: FileUploadItem[];
   /** Called with an item's `id` when its cancel button is pressed. */
   onCancel?: (id: string) => void;
-  /**
-   * A line outside the zone, for formats and limits. Replaced by `error`'s
-   * message when it is set.
-   */
+  /** A line outside the zone, for formats and limits. */
   description?: string;
-  /**
-   * Replaces the cloud glyph in the tile. It is sized and colored by the zone,
-   * so pass the glyph and nothing else.
-   */
+  /** Replaces the cloud glyph in the tile. */
   icon?: ReactNode;
-  /**
-   * Passed to the file input, so the picker filters by it. A comma separated
-   * list of extensions or MIME types, `image/*,.pdf`. A drop is not filtered:
-   * the browser only applies this to the picker, so check the type yourself in
-   * `onFilesChange`.
-   */
+  /** Passed to the file input, so the picker filters by it. */
   accept?: string;
-  /**
-   * Lets the zone hold more than one file. Each pick or drop adds to the list,
-   * and a file already in it is not added twice; off, the newest file replaces
-   * the old one.
-   */
+  /** Lets the zone hold more than one file. */
   multiple?: boolean;
   /**
    * Called with the whole list whenever it changes, on a pick, a drop or a
    * removal.
    */
   onFilesChange?: (files: File[]) => void;
-  /** Corner radius. Inherits the nearest `Provider`. */
+  /** Corner radius. */
   shape?: Shape;
-  /**
-   * `dashed` is the drop-zone convention and carries the extra width it needs
-   * to read as one. `solid` is a heavier, more permanent box, so it stays thin.
-   * `none` leaves the zone to its background.
-   */
+  /** The drop zone's edge: dashed, solid or none. */
   border?: Border;
   /**
    * Turns the border, tile and text red & shows this message in place of
-   * `description`. Crosses with `border`, so a solid zone can be in error too.
+   * `description`.
    */
   error?: string;
   /**
@@ -104,18 +85,9 @@ export interface FileUploadProps {
    * reads as unavailable rather than merely empty.
    */
   disabled?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

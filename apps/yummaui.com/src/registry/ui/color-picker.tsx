@@ -102,55 +102,27 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 export interface ColorPickerProps {
   /** Text above the picker. */
   label?: string;
-  /**
-   * The color, as a hex like `#5b4bdb`. Controlled; pair with `onValueChange`.
-   */
+  /** The color, as a hex like `#5b4bdb`. */
   value?: string;
-  /**
-   * The color it starts on when uncontrolled. Without one, the middle shade of
-   * a violet.
-   */
+  /** The color it starts on when uncontrolled. */
   defaultValue?: string;
   /** Called with the new hex whenever the color changes. */
   onValueChange?: (value: string) => void;
-  /**
-   * `inline` shows a hue slider, nine shades and a hex field in place.
-   * `popover` puts any color behind a swatch button: a saturation and
-   * brightness area, a hue slider, a hex field and `swatches`.
-   */
+  /** Shown in place, or behind a swatch button that opens it. */
   variant?: Variant;
-  /** Colors one press away, under the hex field. Popover only. */
+  /** Colors one press away, under the hex field. */
   swatches?: string[];
-  /**
-   * An opacity slider under the hue slider. Below 100% the value carries two
-   * more hex digits, as in `#5b4bdb80`. Popover only.
-   */
+  /** An opacity slider under the hue slider. */
   opacity?: boolean;
   /** Blocks every part of the picker & dims it. */
   disabled?: boolean;
-  /**
-   * Where the popup is rendered. Defaults to `document.body`, which is right
-   * almost always; pass an element to portal somewhere else, such as inside a
-   * frame or a container that owns its own stacking context.
-   */
+  /** Where the popup is rendered. */
   container?: HTMLElement | null;
-  /**
-   * Corner radius of the shades, the field & the swatch. Inherits the nearest
-   * `Provider`.
-   */
+  /** Corner radius of the shades, the field & the swatch. */
   shape?: Shape;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

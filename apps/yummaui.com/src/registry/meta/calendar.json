@@ -21,7 +21,7 @@
       "name": "value",
       "type": "none",
       "typeName": "Date | DateRange",
-      "description": "The picked day or range, controlled. Pair with `onValueChange`.",
+      "description": "The picked day or range, controlled.",
       "controlled": true,
       "handler": "onValueChange"
     },
@@ -53,7 +53,7 @@
       "name": "sliding",
       "type": "boolean",
       "default": true,
-      "description": "The picked day's key slides from pick to pick. Off, the picked day fills in place, as suits a popup that closes on the pick."
+      "description": "The picked day's key slides from pick to pick."
     },
     {
       "name": "footer",
@@ -76,7 +76,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the panel and its day keys. Inherits the nearest `Provider`."
+      "description": "Corner radius of the panel and its day keys."
     },
     {
       "name": "disabled",
@@ -88,25 +88,25 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The picked day's key sliding to the next pick. Turn it off for one that jumps; reduced motion does the same. Inherits the nearest `Provider`."
+      "description": "The picked day's key sliding to the next pick."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the month and year lists are rendered. Defaults to `document.body`; pass an element to portal somewhere else, such as inside a frame."
+      "description": "Where the month and year lists are rendered."
     }
   ],
   "scene": [

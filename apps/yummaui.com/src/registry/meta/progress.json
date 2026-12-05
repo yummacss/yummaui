@@ -6,7 +6,7 @@
       "type": "number",
       "typeName": "number | null",
       "example": 60,
-      "description": "The current value, 0-100. Pass `null` for an indeterminate, always-animated sliding bar. There is no fill level to show, so the schema here cannot demo it, but the prop accepts it."
+      "description": "The current value, 0-100."
     },
     {
       "name": "label",
@@ -19,7 +19,7 @@
       "name": "shimmer",
       "type": "boolean",
       "default": false,
-      "description": "A band of light that sweeps along the fill on a loop while the bar is below 100. Needs `animated`, and stops under reduced motion."
+      "description": "A band of light that sweeps along the fill on a loop while the bar is below 100."
     },
     {
       "name": "shape",
@@ -30,18 +30,18 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on both the track and the indicator. Inherits the nearest `Provider`."
+      "description": "Corner radius on both the track and the indicator."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The indicator's width transition as `value` changes. Indeterminate progress always animates regardless of this. Inherits the nearest `Provider`."
+      "description": "The indicator's width transition as `value` changes."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     }
   ],
   "scene": [

@@ -86,22 +86,13 @@ const ICON_ONLY: Record<Size, string> = {
 };
 
 export interface ButtonProps extends ComponentProps<typeof Button> {
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * Visual weight. `primary` for the main action on a view, `danger` for
-   * destructive ones.
-   */
+  /** Visual weight. */
   variant?: Variant;
-  /**
-   * Height, padding and text size. Every size is a fixed height, so a row of
-   * buttons lines up.
-   */
+  /** Height, padding and text size. */
   size?: Size;
-  /** Corner radius. Inherits the nearest `Provider`. */
+  /** Corner radius. */
   shape?: Shape;
   /**
    * Swaps the icon for a spinner, dims the button and blocks interaction, while
@@ -110,54 +101,36 @@ export interface ButtonProps extends ComponentProps<typeof Button> {
    * order while a reader is waiting on it.
    */
   loading?: boolean;
-  /**
-   * A glyph beside the label. Pass the icon and nothing else; the base gap
-   * spaces it for you. With `iconOnly` it becomes the whole button, so give
-   * that one an `aria-label`.
-   */
+  /** A glyph beside the label. */
   icon?: ReactNode;
   /** Which end `icon` sits at. */
   iconPosition?: IconSide;
   /**
    * Drops the label and draws the icon alone, keeping the label as the
-   * accessible name. Needs `icon`: without one there would be nothing left to
-   * show, so the prop has no effect.
+   * accessible name.
    */
   iconOnly?: boolean;
   /**
    * Acts only once the button has been held down, for `true` 1.5 seconds or for
-   * this many milliseconds. A stronger color sweeps across while it is held and
-   * drains back if it is let go early. Space and Enter hold too.
+   * this many milliseconds.
    */
   hold?: boolean | number;
   /** What the button says for a moment once a hold completes. */
   holdLabel?: string;
-  /** Called once a hold completes. A held button never calls `onClick`. */
+  /** Called once a hold completes. */
   onHold?: () => void;
   /**
    * Acts only once a countdown runs out, for `true` 5 seconds or for this many
-   * milliseconds. A press starts it and turns the button pale with the seconds
-   * left in a badge, and a second press cancels it. Not with `hold`.
+   * milliseconds.
    */
   countdown?: boolean | number;
   /** What the button says while the countdown runs, beside the seconds left. */
   countdownLabel?: string;
-  /**
-   * Called once a countdown runs out. A counting button never calls `onClick`.
-   */
+  /** Called once a countdown runs out. */
   onCountdown?: () => void;
-  /**
-   * The hover and focus transition. Turn it off for a static button, or when
-   * the user has asked for reduced motion. Inherits the nearest `Provider`.
-   */
+  /** The hover and focus transition. */
   transition?: boolean;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
   /** The button's label. */
   children?: ReactNode;

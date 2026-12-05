@@ -11,7 +11,7 @@
       "name": "items",
       "type": "none",
       "typeName": "SortableListItem[]",
-      "description": "Controlled order. Pass it with `onItemsChange`."
+      "description": "Controlled order."
     },
     {
       "name": "onItemsChange",
@@ -23,7 +23,7 @@
       "name": "handle",
       "type": "boolean",
       "default": true,
-      "description": "Drag by the grip alone, which leaves the rest of the row free for buttons and links. `false` lets the whole row drag."
+      "description": "Drag by the grip alone, which leaves the rest of the row free for buttons and links."
     },
     {
       "name": "numbered",
@@ -45,19 +45,19 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the list and its rows. Inherits the nearest `Provider`."
+      "description": "Corner radius of the list and its rows."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     }
   ],
   "scene": [

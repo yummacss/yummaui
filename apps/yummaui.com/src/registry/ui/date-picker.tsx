@@ -27,7 +27,7 @@ export interface DatePickerProps<M extends Mode = "single"> {
   mode?: M;
   /** The picked day or range on first render, uncontrolled. */
   defaultValue?: CalendarValue<M>;
-  /** The picked day or range, controlled. Pair with `onValueChange`. */
+  /** The picked day or range, controlled. */
   value?: CalendarValue<M>;
   /**
    * Called with the new day or range whenever it changes, and the day that was
@@ -58,36 +58,19 @@ export interface DatePickerProps<M extends Mode = "single"> {
    * `2026-11-09/2026-11-13`.
    */
   name?: string;
-  /**
-   * Where the popup is rendered. Defaults to `document.body`; pass an element
-   * to portal somewhere else, such as inside a frame.
-   */
+  /** Where the popup is rendered. */
   container?: HTMLElement | null;
   /** The field's height, width and text. */
   size?: Size;
-  /**
-   * Corner radius of the field, the popup and its day keys. Inherits the
-   * nearest `Provider`.
-   */
+  /** Corner radius of the field, the popup and its day keys. */
   shape?: Shape;
   /** Blocks opening and dims the whole control, label included. */
   disabled?: boolean;
-  /**
-   * The popup's scale-in, the month sliding in and a day's press. Turn it off
-   * for all three; reduced motion does the same. Inherits the nearest
-   * `Provider`.
-   */
+  /** The popup's scale-in, the month sliding in and a day's press. */
   animated?: boolean;
-  /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

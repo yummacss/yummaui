@@ -5,7 +5,7 @@
       "name": "icon",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "The glyph in the badge. No badge renders without one.",
+      "description": "The glyph in the badge.",
       "example": {
         "$icon": "IconFolder",
         "size": "w:6 h:6 c:label"
@@ -27,7 +27,7 @@
       "name": "primaryLabel",
       "type": "string",
       "example": "New document",
-      "description": "The filled button. Omit it for a state with nothing to do."
+      "description": "The filled button."
     },
     {
       "name": "primaryIcon",
@@ -86,19 +86,19 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the buttons. Inherits the nearest `Provider`."
+      "description": "Corner radius of the buttons."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     }
   ],
   "scene": [

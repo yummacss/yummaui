@@ -30,14 +30,10 @@ export interface TabItem {
 export interface TabsProps {
   /**
    * Each tab's `value` and `label`, plus optional `icon`, `iconOnly`, `count`,
-   * `disabled` and `panel`. `label` stays the accessible name when `iconOnly`
-   * hides it.
+   * `disabled` and `panel`.
    */
   items: TabItem[];
-  /**
-   * The tab selected on first render. Falls back to the first item. Pair
-   * `value` with `onValueChange` instead if you are controlling it.
-   */
+  /** The tab selected on first render. */
   defaultValue?: string;
   /** Controlled selection. */
   value?: string;
@@ -50,37 +46,17 @@ export interface TabsProps {
   orientation?: Orientation;
   /** Tab padding and label size together. */
   size?: Size;
-  /**
-   * Corner radius on the track and the tabs. `pill` steps down to `rounded`
-   * when `orientation` is vertical: a capsule resolves its radius against the
-   * narrow axis, so the track becomes a blob and the selected tab's indicator
-   * is clipped to the curve. Inherits the nearest `Provider`.
-   */
+  /** Corner radius on the track and the tabs. */
   shape?: Shape;
-  /**
-   * Draws each tab's icon. `false` drops them, so every tab shows its label,
-   * including one set to `iconOnly`.
-   */
+  /** Draws each tab's icon. */
   showIcons?: boolean;
-  /** Which end of a tab its `icon` sits at. Ignored when `iconOnly` is set. */
+  /** Which end of a tab its `icon` sits at. */
   iconPosition?: IconPosition;
-  /**
-   * The indicator's slide between tabs. Turn it off for an instant jump, or
-   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
-   */
+  /** The indicator's slide between tabs. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
   /**
    * Panels of your own, from Base UI's `Tabs.Panel`, after the list in the same

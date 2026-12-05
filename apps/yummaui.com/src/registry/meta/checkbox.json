@@ -5,12 +5,12 @@
       "name": "label",
       "type": "string",
       "example": "Show hidden files",
-      "description": "The text beside the box. The whole thing is one `<label>`, so clicking the text toggles it."
+      "description": "The text beside the box."
     },
     {
       "name": "description",
       "type": "string",
-      "description": "A second line under the label, indented to line up with it. Use it for the consequence of ticking the box, not for a restatement of the label.",
+      "description": "A second line under the label, indented to line up with it.",
       "example": "Files whose names start with a dot, like .env"
     },
     {
@@ -35,13 +35,13 @@
       "name": "defaultChecked",
       "type": "boolean",
       "default": false,
-      "description": "Starting state when you are not controlling it. Pair `checked` with `onCheckedChange` instead if you are.",
+      "description": "Starting state when you are not controlling it.",
       "controlled": true
     },
     {
       "name": "checked",
       "type": "boolean",
-      "description": "Controlled state. Passing it without `onCheckedChange` gives a box that cannot be ticked; `readOnly` is the honest way to say that.",
+      "description": "Controlled state.",
       "controlled": true,
       "handler": "onCheckedChange"
     },
@@ -49,13 +49,13 @@
       "name": "onCheckedChange",
       "type": "none",
       "typeName": "(checked: boolean) => void",
-      "description": "Called with the new state. Required for a controlled checkbox."
+      "description": "Called with the new state."
     },
     {
       "name": "indeterminate",
       "type": "boolean",
       "default": false,
-      "description": "Draws the dash that means a partial selection. Checkbox Group derives it from its children, which is where it earns its place; on a lone checkbox you set it yourself.",
+      "description": "Draws the dash that means a partial selection.",
       "controlled": true
     },
     {
@@ -67,7 +67,7 @@
         "lg"
       ],
       "default": "md",
-      "description": "Box, tick and label together. The description's indent follows, so it stays aligned with the label at every size."
+      "description": "Box, tick and label together."
     },
     {
       "name": "shape",
@@ -77,7 +77,7 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius. Inherits the nearest `Provider`; under `pill`, `rounded`."
+      "description": "Corner radius."
     },
     {
       "name": "disabled",
@@ -89,25 +89,25 @@
       "name": "readOnly",
       "type": "boolean",
       "default": false,
-      "description": "Shows a value without offering to change it. Unlike `disabled` it stays focusable and is not dimmed, so it can still be read."
+      "description": "Shows a value without offering to change it."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The mark's transition when the box is ticked. Turn it off for a static form, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The mark's transition when the box is ticked."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     }
   ],
   "scene": [

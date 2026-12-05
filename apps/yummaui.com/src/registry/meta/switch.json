@@ -17,7 +17,7 @@
       "name": "defaultChecked",
       "type": "boolean",
       "default": false,
-      "description": "Starting state when you are not controlling it. Pair `checked` with `onCheckedChange` instead if you are.",
+      "description": "Starting state when you are not controlling it.",
       "controlled": true
     },
     {
@@ -31,13 +31,13 @@
       "name": "onCheckedChange",
       "type": "none",
       "typeName": "(checked: boolean) => void",
-      "description": "Called with the new state. Required for a controlled switch."
+      "description": "Called with the new state."
     },
     {
       "name": "icon",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "Shown on the track, revealed as the thumb slides past it once checked. Absent from the DOM while unchecked, not just hidden."
+      "description": "Shown on the track, revealed as the thumb slides past it once checked."
     },
     {
       "name": "ariaLabel",
@@ -64,7 +64,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius, applied to the track and the thumb together. Inherits the nearest `Provider`."
+      "description": "Corner radius, applied to the track and the thumb together."
     },
     {
       "name": "disabled",
@@ -76,19 +76,19 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The thumb's slide when the state changes. Turn it off for an instant jump, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The thumb's slide when the state changes."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     }
   ],
   "scene": [

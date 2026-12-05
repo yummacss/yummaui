@@ -20,10 +20,7 @@ export interface CodeBlockTab {
 export interface CodeBlockProps {
   /** The text to show, and what Copy puts on the clipboard. */
   code?: string;
-  /**
-   * The same text from your highlighter, one node per line. Without it the
-   * lines show plain.
-   */
+  /** The same text from your highlighter, one node per line. */
   lines?: ReactNode[];
   /** A file name in the header, beside a file icon. */
   title?: string;
@@ -35,40 +32,23 @@ export interface CodeBlockProps {
   highlightLines?: number[];
   /** Numbers down the left. */
   lineNumbers?: boolean;
-  /**
-   * How many lines show before the block scrolls. Shift and the wheel scroll it
-   * sideways.
-   */
+  /** How many lines show before the block scrolls. */
   maxLines?: number;
   /**
    * Takes its container's height and scrolls inside it, in place of `maxLines`.
    */
   fill?: boolean;
-  /**
-   * The scrollbars fading in while you scroll or hover. Turn it off to keep
-   * them shown; reduced motion does the same. Inherits the nearest `Provider`.
-   */
+  /** The scrollbars fading in while you scroll or hover. */
   animated?: boolean;
   /** What the copy button says. */
   copyLabel?: string;
   /** What the copy button says for a moment once it has copied. */
   copiedLabel?: string;
-  /**
-   * Corner radius of the block and its buttons. Inherits the nearest `Provider`.
-   */
+  /** Corner radius of the block and its buttons. */
   shape?: Shape;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

@@ -16,16 +16,13 @@ export interface MarqueeProps {
   reverse?: boolean;
   /** Stops the row while a pointer is over it or focus is inside it. */
   pauseOnHover?: boolean;
-  /** Controlled pause. Pass it with `onPausedChange`. */
+  /** Controlled pause. */
   paused?: boolean;
   /**
    * Called when the pause key is pressed, with whether the row is now paused.
    */
   onPausedChange?: (paused: boolean) => void;
-  /**
-   * Shows a key at the row's end that pauses and resumes it. Turn it off only
-   * when the page has its own control, since moving content needs one.
-   */
+  /** Shows a key at the row's end that pauses and resumes it. */
   pauseButton?: boolean;
   /** Fades the row out at both ends. */
   fade?: boolean;
@@ -33,19 +30,11 @@ export interface MarqueeProps {
    * What the row holds, read once by screen readers instead of the moving copy.
    */
   ariaLabel?: string;
-  /** Corner radius of the pause key. Inherits the nearest `Provider`. */
+  /** Corner radius of the pause key. */
   shape?: Shape;
-  /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it on every focusable part of the component,
-   * which is more than `className` reaches. Removing it outright and putting
-   * nothing back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

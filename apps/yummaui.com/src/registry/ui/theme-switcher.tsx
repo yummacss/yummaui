@@ -50,18 +50,17 @@ function isTheme(value: unknown): value is Theme {
 }
 
 export interface ThemeSwitcherProps {
-  /** The picked theme, controlled. Pair it with `onValueChange`. */
+  /** The picked theme, controlled. */
   value?: Theme;
   /** The theme picked on first render, uncontrolled. */
   defaultValue?: Theme;
   /**
    * Called with the theme whenever it changes, and once with a remembered one.
-   * Applying it, a class or an attribute on the page, is yours to do.
    */
   onValueChange?: (value: Theme) => void;
   /**
    * Remembers the choice in `localStorage` under this key and restores it on
-   * the next visit. Leave it out and nothing is stored.
+   * the next visit.
    */
   storageKey?: string;
   /**
@@ -69,37 +68,19 @@ export interface ThemeSwitcherProps {
    * System, Light, Dark on each press, showing the current one.
    */
   variant?: Variant;
-  /**
-   * Draws the icons alone, keeping each label as its accessible name. Ignored
-   * by `cycle`.
-   */
+  /** Draws the icons alone, keeping each label as its accessible name. */
   iconOnly?: boolean;
   /** Height of the track and its options, or of the `cycle` button. */
   size?: Size;
-  /**
-   * Corner radius of the track and of the key that slides on it. Inherits the
-   * nearest `Provider`.
-   */
+  /** Corner radius of the track and of the key that slides on it. */
   shape?: Shape;
   /** Blocks every option and dims the control. */
   disabled?: boolean;
-  /**
-   * The raised key sliding to the picked option. Turn it off for an instant
-   * jump; reduced motion does the same. On `cycle`, the new icon turning in.
-   * Inherits the nearest `Provider`.
-   */
+  /** The raised key sliding to the picked option. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it on every focusable part of the component,
-   * which is more than `className` reaches. Removing it outright and putting
-   * nothing back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

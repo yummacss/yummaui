@@ -17,56 +17,32 @@ const ARROW_PLACEMENT: Record<string, CSSProperties> = {
 const ARROW_HEIGHT = 6;
 
 export interface PreviewCardProps {
-  /**
-   * Where the popup is rendered. Defaults to `document.body`, which is right
-   * almost always; pass an element to portal somewhere else, such as inside a
-   * frame or a container that owns its own stacking context.
-   */
+  /** Where the popup is rendered. */
   container?: HTMLElement | null;
-  /**
-   * A pointer notched into the card's edge, aimed back at the trigger. It
-   * re-aims itself when the card flips to fit.
-   */
+  /** A pointer notched into the card's edge, aimed back at the trigger. */
   arrow?: boolean;
   /** The inline content that opens the card on hover or focus. */
   trigger?: ReactNode;
   /**
    * Your own element as the trigger, such as a link, an avatar or a picture, in
-   * place of the default one. It takes the trigger's behavior and none of its
-   * look; the focus outline and `className` merge onto its classes. An element
-   * that cannot take focus, like an `<img>`, needs `tabIndex={0}`.
+   * place of the default one.
    */
   render?: ReactElement<{ className?: string }>;
   /** The card's contents. */
   children: ReactNode;
-  /**
-   * Starting state when you are not controlling it. Pair `open` with
-   * `onOpenChange` instead if you are.
-   */
+  /** Starting state when you are not controlling it. */
   defaultOpen?: boolean;
   /** Controlled state. */
   open?: boolean;
-  /** Called with the new state. Required for a controlled preview card. */
+  /** Called with the new state. */
   onOpenChange?: (open: boolean) => void;
-  /** Corner radius on the card. Inherits the nearest `Provider`. */
+  /** Corner radius on the card. */
   shape?: Shape;
-  /**
-   * The card's fade in/out. Turn it off for an instant appearance, or when the
-   * user has asked for reduced motion. Inherits the nearest `Provider`.
-   */
+  /** The card's fade in/out. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

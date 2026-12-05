@@ -4,7 +4,7 @@
     {
       "name": "value",
       "type": "string",
-      "description": "The typed digits, controlled. Pair with `onValueChange`."
+      "description": "The typed digits, controlled."
     },
     {
       "name": "defaultValue",
@@ -65,19 +65,19 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the keys. Inherits the nearest `Provider`."
+      "description": "Corner radius of the keys."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     }
   ],
   "scene": [

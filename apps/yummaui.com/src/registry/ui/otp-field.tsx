@@ -43,20 +43,15 @@ export interface OTPFieldProps
   success?: string;
   /** How many characters the code has, one slot each. */
   length?: number;
-  /**
-   * Slots per group, with a dash between groups. `0` draws one unbroken row.
-   */
+  /** Slots per group, with a dash between groups. */
   groupSize?: number;
-  /**
-   * Which characters a slot accepts. Anything else is dropped as it is typed or
-   * pasted, and the mobile keyboard follows it.
-   */
+  /** Which characters a slot accepts. */
   validationType?: ValidationType;
   /** Draws each character as a dot, as a password field does. */
   mask?: boolean;
   /** Width, height and type size of every slot. */
   size?: Size;
-  /** Corner radius on each slot. Inherits the nearest `Provider`. */
+  /** Corner radius on each slot. */
   shape?: Shape;
   /** Blocks input and dims the whole field, label included. */
   disabled?: boolean;
@@ -65,16 +60,9 @@ export interface OTPFieldProps
    * submits.
    */
   required?: boolean;
-  /**
-   * The focus outline on the slot being typed in. `true` draws it, `false`
-   * removes it, and a string of Yumma CSS utilities restyles it. Removing it
-   * outright and putting nothing back fails WCAG 2.4.7.
-   */
+  /** The focus outline on the slot being typed in. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

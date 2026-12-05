@@ -79,7 +79,7 @@
           "description": "Your folders sync in the background. Change any of this later in Settings."
         }
       ],
-      "description": "Each step's `title`, `description` and optional `choices`. Steps advance one at a time and the dialog resets to the first when it closes."
+      "description": "Each step's `title`, `description` and optional `choices`."
     },
     {
       "name": "onFinish",
@@ -97,7 +97,7 @@
       "name": "closeOnEscape",
       "type": "boolean",
       "default": true,
-      "description": "Esc closes the tour, as it does any dialog. Turn it off for a tour that must be finished or closed from its last step."
+      "description": "Esc closes the tour, as it does any dialog."
     },
     {
       "name": "shape",
@@ -108,31 +108,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the trigger, the popup and its controls. Inherits the nearest `Provider`."
+      "description": "Corner radius on the trigger, the popup and its controls."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The slide transition between steps and the popup's scale-in. Turn it off for an instant tour, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The slide transition between steps and the popup's scale-in."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered. Defaults to `document.body`, which is right almost always; pass an element to portal somewhere else, such as inside a frame or a container that owns its own stacking context."
+      "description": "Where the popup is rendered."
     }
   ],
   "scene": [

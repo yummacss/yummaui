@@ -11,7 +11,7 @@
       "name": "series",
       "type": "none",
       "typeName": "LineChartSeries[]",
-      "description": "The lines. The first draws solid in the fill color; the rest draw dashed and quieter, for a comparison such as last year."
+      "description": "The lines."
     },
     {
       "name": "ariaLabel",
@@ -33,7 +33,7 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     }
   ],
   "scene": [

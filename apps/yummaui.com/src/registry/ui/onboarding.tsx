@@ -34,11 +34,7 @@ export interface OnboardingStep {
 }
 
 export interface OnboardingProps {
-  /**
-   * Where the popup is rendered. Defaults to `document.body`, which is right
-   * almost always; pass an element to portal somewhere else, such as inside a
-   * frame or a container that owns its own stacking context.
-   */
+  /** Where the popup is rendered. */
   container?: HTMLElement | null;
   /** The trigger button's label. */
   trigger: ReactNode;
@@ -46,43 +42,21 @@ export interface OnboardingProps {
   triggerIcon?: ReactNode;
   /** Which end of the trigger its `triggerIcon` sits at. */
   iconPosition?: IconPosition;
-  /**
-   * Each step's `title`, `description` and optional `choices`. Steps advance
-   * one at a time and the dialog resets to the first when it closes.
-   */
+  /** Each step's `title`, `description` and optional `choices`. */
   steps: OnboardingStep[];
   /** Called on the last step's Done with the id of every picked choice. */
   onFinish?: (picked: string[]) => void;
   /** The last step's button. */
   finishLabel?: string;
-  /**
-   * Esc closes the tour, as it does any dialog. Turn it off for a tour that
-   * must be finished or closed from its last step.
-   */
+  /** Esc closes the tour, as it does any dialog. */
   closeOnEscape?: boolean;
-  /**
-   * Corner radius on the trigger, the popup and its controls. Inherits the
-   * nearest `Provider`.
-   */
+  /** Corner radius on the trigger, the popup and its controls. */
   shape?: Shape;
-  /**
-   * The slide transition between steps and the popup's scale-in. Turn it off
-   * for an instant tour, or when the user has asked for reduced motion.
-   * Inherits the nearest `Provider`.
-   */
+  /** The slide transition between steps and the popup's scale-in. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

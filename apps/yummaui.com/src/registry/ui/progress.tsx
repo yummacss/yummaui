@@ -6,11 +6,7 @@ import { merge } from "yummacss/merge";
 import { RADIUS, type Shape, useAnimated, useShape } from "./style";
 
 export interface ProgressProps {
-  /**
-   * The current value, 0-100. Pass `null` for an indeterminate, always-animated
-   * sliding bar. There is no fill level to show, so the schema here cannot demo
-   * it, but the prop accepts it.
-   */
+  /** The current value, 0-100. */
   value: number | null;
   /**
    * Text above the track, correctly wired to it via Base UI's own
@@ -19,23 +15,14 @@ export interface ProgressProps {
   label: ReactNode;
   /**
    * A band of light that sweeps along the fill on a loop while the bar is below
-   * 100. Needs `animated`, and stops under reduced motion.
+   * 100.
    */
   shimmer?: boolean;
-  /**
-   * Corner radius on both the track and the indicator. Inherits the nearest
-   * `Provider`.
-   */
+  /** Corner radius on both the track and the indicator. */
   shape?: Shape;
-  /**
-   * The indicator's width transition as `value` changes. Indeterminate progress
-   * always animates regardless of this. Inherits the nearest `Provider`.
-   */
+  /** The indicator's width transition as `value` changes. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

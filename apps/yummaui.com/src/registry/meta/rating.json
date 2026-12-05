@@ -11,18 +11,18 @@
       "name": "max",
       "type": "number",
       "default": 5,
-      "description": "How many marks to draw, and the top of the scale. Ignored when `icons` is set."
+      "description": "How many marks to draw, and the top of the scale."
     },
     {
       "name": "icons",
       "type": "none",
       "typeName": "RatingIcon[]",
-      "description": "A custom icon set, for a single-choice picker instead of N stars. When set, `value`/`defaultValue` index into it (0-based, `-1` for none) rather than counting filled stars, and `count` is ignored."
+      "description": "A custom icon set, for a single-choice picker instead of N stars."
     },
     {
       "name": "defaultValue",
       "type": "number",
-      "description": "The rating on first render. Pair `value` with `onValueChange` instead if you are controlling it.",
+      "description": "The rating on first render.",
       "example": 4
     },
     {
@@ -34,13 +34,13 @@
       "name": "onValueChange",
       "type": "none",
       "typeName": "(value: number) => void",
-      "description": "Called with the new rating. Pressing the current rating again clears it to 0."
+      "description": "Called with the new rating."
     },
     {
       "name": "emptyHint",
       "type": "string",
       "default": "Click to rate",
-      "description": "Shown under the stars while nothing is selected. Once a rating is set it reads `3 of 5`."
+      "description": "Shown under the stars while nothing is selected."
     },
     {
       "name": "score",
@@ -50,7 +50,7 @@
     {
       "name": "hint",
       "type": "string",
-      "description": "Replaces the `3 of 5` readout under the marks. A read-only average reports what it is an average of, which a count of filled stars cannot say."
+      "description": "Replaces the `3 of 5` readout under the marks."
     },
     {
       "name": "children",
@@ -68,25 +68,25 @@
       "name": "readOnly",
       "type": "boolean",
       "default": false,
-      "description": "A rating that only reports one: an average, someone else's score. It draws at full strength and stays out of the tab order, announced once as a single value rather than as five controls. That is the difference from `disabled`, which dims, because it means \"you could, but not now\"."
+      "description": "A rating that only reports one: an average, someone else's score."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The pop each mark makes as it fills, and the press-scale under the pointer. Turn it off for static stars, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The pop each mark makes as it fills, and the press-scale under the pointer."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     }
   ],
   "scene": [

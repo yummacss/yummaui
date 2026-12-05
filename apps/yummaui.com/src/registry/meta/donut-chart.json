@@ -5,7 +5,7 @@
       "name": "data",
       "type": "none",
       "typeName": "DonutChartDatum[]",
-      "description": "The parts, in order around the circle. Each draws a lighter step of the fill color, and a fifth and later share the lightest, so fold small parts into \"Other\"."
+      "description": "The parts, in order around the circle."
     },
     {
       "name": "ariaLabel",
@@ -15,7 +15,7 @@
     {
       "name": "total",
       "type": "number",
-      "description": "The whole the circle measures against. Without it, the parts fill the circle."
+      "description": "The whole the circle measures against."
     },
     {
       "name": "centerValue",
@@ -36,7 +36,7 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     }
   ],
   "scene": [

@@ -57,34 +57,21 @@ export interface CopyButtonProps {
   failedLabel?: string;
   /** Draws the icon alone, keeping `copyLabel` as the accessible name. */
   iconOnly?: boolean;
-  /**
-   * Shows `value` in a sunk field with the button at its end. When the browser
-   * will not copy, the text is selected, so the keyboard can.
-   */
+  /** Shows `value` in a sunk field with the button at its end. */
   field?: boolean;
   /** Called with `value` once it is on the clipboard. */
   onCopy?: (value: string) => void;
   /** Height, padding and text size. */
   size?: Size;
-  /** Corner radius. Inherits the nearest `Provider`. */
+  /** Corner radius. */
   shape?: Shape;
   /** Blocks copying and dims the button. */
   disabled?: boolean;
-  /**
-   * The icon crossing over, the word rolling and a shake on a refusal. Reduced
-   * motion turns them off. Inherits the nearest `Provider`.
-   */
+  /** The icon crossing over, the word rolling and a shake on a refusal. */
   animated?: boolean;
-  /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

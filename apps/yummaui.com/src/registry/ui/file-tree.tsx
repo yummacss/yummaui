@@ -67,46 +67,25 @@ function toTree(paths: string[]): Node[] {
 }
 
 export interface FileTreeProps {
-  /**
-   * Every file by its path, `Documents/budget.xlsx`. Folders come from the
-   * paths; end one with `/` for an empty folder.
-   */
+  /** Every file by its path, `Documents/budget.xlsx`. */
   paths: string[];
   /** The tree's accessible name. */
   label?: string;
   /** The folders open on first render, by path. */
   defaultExpanded?: string[];
-  /**
-   * The row picked on first render, by path. Pair `selected` with
-   * `onSelectedChange` instead if you are controlling it.
-   */
+  /** The row picked on first render, by path. */
   defaultSelected?: string;
   /** The controlled picked row, by path. */
   selected?: string;
   /** Called with the path of the row just picked. */
   onSelectedChange?: (selected: string) => void;
-  /**
-   * Corner radius on the tree and on each row. Inherits the nearest `Provider`.
-   */
+  /** Corner radius on the tree and on each row. */
   shape?: Shape;
-  /**
-   * The chevron's turn and the folder's open and close. Turn it off for an
-   * instant tree, or when the user has asked for reduced motion. Inherits the
-   * nearest `Provider`.
-   */
+  /** The chevron's turn and the folder's open and close. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

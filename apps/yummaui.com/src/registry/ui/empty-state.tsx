@@ -12,7 +12,7 @@ const ICON_VARIANTS: Record<IconVariant, string> = {
 };
 
 export interface EmptyStateProps {
-  /** The glyph in the badge. No badge renders without one. */
+  /** The glyph in the badge. */
   icon?: ReactNode;
   /**
    * `accent` for an invitation to act, `neutral` for a plain absence: nothing
@@ -23,9 +23,9 @@ export interface EmptyStateProps {
   title: string;
   /** A line under the title. */
   description?: string;
-  /** Corner radius of the buttons. Inherits the nearest `Provider`. */
+  /** Corner radius of the buttons. */
   shape?: Shape;
-  /** The filled button. Omit it for a state with nothing to do. */
+  /** The filled button. */
   primaryLabel?: string;
   /** A glyph before the primary label. */
   primaryIcon?: ReactNode;
@@ -37,18 +37,9 @@ export interface EmptyStateProps {
   secondaryIcon?: ReactNode;
   /** Called when the secondary button is pressed. */
   onSecondary?: () => void;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

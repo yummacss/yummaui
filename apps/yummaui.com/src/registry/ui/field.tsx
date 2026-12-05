@@ -47,55 +47,30 @@ const STATUS_MESSAGE: Record<Status, string> = {
 
 export interface FieldProps
   extends Omit<ComponentProps<typeof Field.Control>, "size"> {
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Text above the control. `Field.Root` and `Field.Label` associate it
-   * automatically, so no `id`/`htmlFor` bookkeeping is needed.
-   */
+  /** Text above the control. */
   label?: string;
 
-  /**
-   * A line under the control, for format or context. Replaced by `error` or
-   * `success` when either is set.
-   */
+  /** A line under the control, for format or context. */
   description?: string;
 
-  /**
-   * Red border, a warning icon & this message in place of `description`. Wins
-   * over `success` if both are set.
-   */
+  /** Red border, a warning icon & this message in place of `description`. */
   error?: string;
 
-  /**
-   * A red border with no message, such as while Form marks a failed submit.
-   * `error` also shows its text.
-   */
+  /** A red border with no message, such as while Form marks a failed submit. */
   invalid?: boolean;
 
   /** Green border, a check icon & this message in place of `description`. */
   success?: string;
   /** Height and width of the control. */
   size?: Size;
-  /** Corner radius. Inherits the nearest `Provider`. */
+  /** Corner radius. */
   shape?: Shape;
 
-  /**
-   * Any icon. It is positioned over the control, so pass the glyph and nothing
-   * else. Hidden once `error` or `success` is set, which claim the trailing
-   * slot for their own icon.
-   */
+  /** A glyph inside the control, before the text. */
   icon?: ReactNode;
   /** Which end `icon` sits at. */
   iconPosition?: IconSide;
@@ -108,8 +83,6 @@ export interface FieldProps
 
   /**
    * Static content flush against the control's leading edge, like a URL scheme.
-   * Mutually exclusive with `icon`/`suffix` in practice: each claims the same
-   * row.
    */
   prefixNode?: ReactNode;
 
@@ -121,8 +94,6 @@ export interface FieldProps
 
   /**
    * Adds a trailing button that shows and hides the value, for password fields.
-   * Always trailing and always interactive, so it overrides `iconPosition` and
-   * `icon`.
    */
   revealable?: boolean;
 }

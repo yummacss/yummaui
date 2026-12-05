@@ -8,18 +8,13 @@ export interface SparklineProps {
   values: number[];
   /** What the line shows, for screen readers, such as "Revenue, rising". */
   ariaLabel: string;
-  /**
-   * The drawing's width in pixels. Without it, the line fills its container.
-   */
+  /** The drawing's width in pixels. */
   width?: number;
   /** The drawing's height in pixels. */
   height?: number;
   /** A dot on the latest value. */
   dot?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

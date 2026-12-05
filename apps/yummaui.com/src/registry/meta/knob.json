@@ -11,12 +11,12 @@
       "name": "defaultValue",
       "type": "number",
       "example": 64,
-      "description": "The value at the start. A double-click returns to it, or to the first `value`."
+      "description": "The value at the start."
     },
     {
       "name": "value",
       "type": "number",
-      "description": "Controlled value. Pass it with `onValueChange`.",
+      "description": "Controlled value.",
       "controlled": true,
       "handler": "onValueChange"
     },
@@ -94,19 +94,19 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "A step from the keyboard or the wheel turning over 150ms, and the value rolling. Reduced motion turns both off. Inherits the nearest `Provider`."
+      "description": "A step from the keyboard or the wheel turning over 150ms, and the value rolling."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     }
   ],
   "scene": [

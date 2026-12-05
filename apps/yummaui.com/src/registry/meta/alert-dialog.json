@@ -6,13 +6,13 @@
       "type": "none",
       "typeName": "ReactNode",
       "example": "Delete 12 files",
-      "description": "The trigger button's label. Leave it out when `open` opens it from code."
+      "description": "The trigger button's label."
     },
     {
       "name": "render",
       "type": "none",
       "typeName": "ReactElement",
-      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one."
     },
     {
       "name": "triggerIcon",
@@ -35,7 +35,7 @@
     {
       "name": "open",
       "type": "boolean",
-      "description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row. Uncontrolled (the default) if omitted.",
+      "description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row.",
       "controlled": true,
       "handler": "onOpenChange"
     },
@@ -49,7 +49,7 @@
       "name": "icon",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "The glyph in the badge above the title. No badge renders without one.",
+      "description": "The glyph in the badge above the title.",
       "exampleIcon": "IconTrash"
     },
     {
@@ -80,13 +80,13 @@
       "name": "onConfirm",
       "type": "none",
       "typeName": "() => void",
-      "description": "Called when the confirm button is pressed. The dialog closes either way."
+      "description": "Called when the confirm button is pressed."
     },
     {
       "name": "showClose",
       "type": "boolean",
       "default": true,
-      "description": "The X in the corner. The Cancel button remains either way, so turning this off never traps anyone.",
+      "description": "The X in the corner.",
       "example": false
     },
     {
@@ -129,31 +129,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the popup, the badge and the buttons. `square` squares off the badge too. Inherits the nearest `Provider`."
+      "description": "Corner radius on the popup, the badge and the buttons."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The backdrop's fade and the popup's scale-in. Turn it off for an instant dialog, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The backdrop's fade and the popup's scale-in."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered. Defaults to `document.body`, which is right almost always; pass an element to portal somewhere else, such as inside a frame or a container that owns its own stacking context."
+      "description": "Where the popup is rendered."
     }
   ],
   "scene": [

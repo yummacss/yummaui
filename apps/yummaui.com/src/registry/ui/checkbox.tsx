@@ -31,16 +31,10 @@ const UNCHECKED = "bw:1 bg:field bs-o:key bc:rim";
 
 export interface CheckboxProps
   extends Omit<ComponentProps<typeof Checkbox.Root>, "className"> {
-  /**
-   * The text beside the box. The whole thing is one `<label>`, so clicking the
-   * text toggles it.
-   */
+  /** The text beside the box. */
   label?: ReactNode;
 
-  /**
-   * A second line under the label, indented to line up with it. Use it for the
-   * consequence of ticking the box, not for a restatement of the label.
-   */
+  /** A second line under the label, indented to line up with it. */
   description?: string;
   /** A glyph between the box and the label. */
   icon?: ReactNode;
@@ -51,31 +45,15 @@ export interface CheckboxProps
    * ticked, for a list in a Checkbox Group.
    */
   row?: boolean;
-  /**
-   * Box, tick and label together. The description's indent follows, so it stays
-   * aligned with the label at every size.
-   */
+  /** Box, tick and label together. */
   size?: Size;
-  /** Corner radius. Inherits the nearest `Provider`; under `pill`, `rounded`. */
+  /** Corner radius. */
   shape?: (typeof SHAPES)[number];
-  /**
-   * The mark's transition when the box is ticked. Turn it off for a static
-   * form, or when the user has asked for reduced motion. Inherits the nearest
-   * `Provider`.
-   */
+  /** The mark's transition when the box is ticked. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

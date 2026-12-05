@@ -5,19 +5,19 @@
       "name": "label",
       "type": "none",
       "example": "Description",
-      "description": "Text above the control. `Field.Root` and `Field.Label` associate it automatically, so no `id`/`htmlFor` bookkeeping is needed.",
+      "description": "Text above the control.",
       "typeName": "string"
     },
     {
       "name": "description",
       "type": "string",
-      "description": "A line under the control, for format or context. Replaced by `error` or `success` when either is set.",
+      "description": "A line under the control, for format or context.",
       "example": "Shown under the folder name and found by search."
     },
     {
       "name": "error",
       "type": "string",
-      "description": "Red border, a warning icon & this message in place of `description`. Wins over `success` if both are set."
+      "description": "Red border, a warning icon & this message in place of `description`."
     },
     {
       "name": "success",
@@ -28,7 +28,7 @@
       "name": "maxLength",
       "type": "number",
       "example": 200,
-      "description": "Caps the value and draws the counter under the field. Zero draws neither."
+      "description": "Caps the value and draws the counter under the field."
     },
     {
       "name": "onChange",
@@ -44,7 +44,7 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius. Inherits the nearest `Provider`; under one it does not take, `rounded`."
+      "description": "Corner radius."
     },
     {
       "name": "disabled",
@@ -61,14 +61,14 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     }
   ],
   "scene": [

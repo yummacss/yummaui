@@ -10,14 +10,14 @@
     {
       "name": "value",
       "type": "string",
-      "description": "The color, as a hex like `#5b4bdb`. Controlled; pair with `onValueChange`.",
+      "description": "The color, as a hex like `#5b4bdb`.",
       "controlled": true,
       "handler": "onValueChange"
     },
     {
       "name": "defaultValue",
       "type": "string",
-      "description": "The color it starts on when uncontrolled. Without one, the middle shade of a violet."
+      "description": "The color it starts on when uncontrolled."
     },
     {
       "name": "onValueChange",
@@ -29,13 +29,13 @@
       "name": "swatches",
       "type": "none",
       "typeName": "string[]",
-      "description": "Colors one press away, under the hex field. Popover only."
+      "description": "Colors one press away, under the hex field."
     },
     {
       "name": "opacity",
       "type": "boolean",
       "default": false,
-      "description": "An opacity slider under the hue slider. Below 100% the value carries two more hex digits, as in `#5b4bdb80`. Popover only."
+      "description": "An opacity slider under the hue slider."
     },
     {
       "name": "variant",
@@ -45,7 +45,7 @@
         "popover"
       ],
       "default": "inline",
-      "description": "`inline` shows a hue slider, nine shades and a hex field in place. `popover` puts any color behind a swatch button: a saturation and brightness area, a hue slider, a hex field and `swatches`."
+      "description": "Shown in place, or behind a swatch button that opens it."
     },
     {
       "name": "shape",
@@ -56,7 +56,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the shades, the field & the swatch. Inherits the nearest `Provider`."
+      "description": "Corner radius of the shades, the field & the swatch."
     },
     {
       "name": "disabled",
@@ -67,20 +67,20 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered. Defaults to `document.body`, which is right almost always; pass an element to portal somewhere else, such as inside a frame or a container that owns its own stacking context."
+      "description": "Where the popup is rendered."
     }
   ],
   "scene": [

@@ -51,17 +51,17 @@ function place(state: Toast.Root.State): CSSProperties {
 }
 
 export interface ToastProps {
-  /** The button that raises a toast. Each press adds one to the stack. */
+  /** The button that raises a toast. */
   trigger: ReactNode;
   /** The toast's first line. */
   title: string;
   /** A line under the title. */
   description?: string;
-  /** A button in the toast, `Undo` usually. Leave it out for none. */
+  /** A button in the toast, `Undo` usually. */
   actionLabel?: string;
-  /** Called when the action is pressed. The toast closes either way. */
+  /** Called when the action is pressed. */
   onAction?: () => void;
-  /** Milliseconds before a toast closes by itself. `0` keeps it open. */
+  /** Milliseconds before a toast closes by itself. */
   timeout?: number;
   /** How many toasts stay visible; older ones wait until there is room. */
   limit?: number;
@@ -70,29 +70,15 @@ export interface ToastProps {
    * something.
    */
   triggerIntent?: TriggerIntent;
-  /**
-   * Corner radius of the toast and its buttons. Inherits the nearest `Provider`.
-   */
+  /** Corner radius of the toast and its buttons. */
   shape?: Shape;
-  /**
-   * Toasts slide in, stack and swipe away. Turn it off for an instant change,
-   * or when the user has asked for reduced motion. Inherits the nearest
-   * `Provider`.
-   */
+  /** Toasts slide in, stack and swipe away. */
   animated?: boolean;
-  /** Extra classes for the trigger. */
+  /** Extra classes for the trigger, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it on every focusable part of the component,
-   * which is more than `className` reaches. Removing it outright and putting
-   * nothing back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Where the toasts are portalled. Leave it empty for the document body; set
-   * it inside a frame or a container that owns its own stacking context.
-   */
+  /** Where the toasts are portalled. */
   container?: HTMLElement | null;
 }
 

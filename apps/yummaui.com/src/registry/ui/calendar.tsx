@@ -259,7 +259,7 @@ export interface CalendarProps<M extends Mode = "single"> {
   mode?: M;
   /** The picked day or range on first render, uncontrolled. */
   defaultValue?: CalendarValue<M>;
-  /** The picked day or range, controlled. Pair with `onValueChange`. */
+  /** The picked day or range, controlled. */
   value?: CalendarValue<M>;
   /**
    * Called with the new day or range whenever it changes, and the day that was
@@ -283,43 +283,24 @@ export interface CalendarProps<M extends Mode = "single"> {
    * default.
    */
   endMonth?: Date;
-  /**
-   * The picked day's key slides from pick to pick. Off, the picked day fills in
-   * place, as suits a popup that closes on the pick.
-   */
+  /** The picked day's key slides from pick to pick. */
   sliding?: boolean;
-  /**
-   * Where the month and year lists are rendered. Defaults to `document.body`;
-   * pass an element to portal somewhere else, such as inside a frame.
-   */
+  /** Where the month and year lists are rendered. */
   container?: HTMLElement | null;
   /**
    * The line under the grid: the picked day and a Today key, or the range and
    * its nights.
    */
   footer?: boolean;
-  /**
-   * Corner radius of the panel and its day keys. Inherits the nearest
-   * `Provider`.
-   */
+  /** Corner radius of the panel and its day keys. */
   shape?: Shape;
   /** Blocks picking and dims every day. */
   disabled?: boolean;
-  /**
-   * The picked day's key sliding to the next pick. Turn it off for one that
-   * jumps; reduced motion does the same. Inherits the nearest `Provider`.
-   */
+  /** The picked day's key sliding to the next pick. */
   animated?: boolean;
-  /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

@@ -85,7 +85,7 @@
           "href": "/settings"
         }
       ],
-      "description": "The bar, left to right. Each item's `label`, plus `links` for a panel (with `columns`) or `href` for a plain link."
+      "description": "The bar, left to right."
     },
     {
       "name": "label",
@@ -102,31 +102,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the bar, its items, the panel and its icon tiles. Inherits the nearest `Provider`."
+      "description": "Corner radius on the bar, its items, the panel and its icon tiles."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The panel's scale-in, its resize between items and the slide between panels. Turn it off for an instant menu, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The panel's scale-in, its resize between items and the slide between panels."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered. Defaults to `document.body`, which is right almost always; pass an element to portal somewhere else, such as inside a frame or a container that owns its own stacking context."
+      "description": "Where the popup is rendered."
     }
   ],
   "scene": [

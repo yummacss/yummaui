@@ -11,18 +11,11 @@ export interface DonutChartDatum {
 }
 
 export interface DonutChartProps {
-  /**
-   * The parts, in order around the circle. Each draws a lighter step of the
-   * fill color, and a fifth and later share the lightest, so fold small parts
-   * into "Other".
-   */
+  /** The parts, in order around the circle. */
   data: DonutChartDatum[];
   /** What the chart shows, for screen readers and its table. */
   ariaLabel: string;
-  /**
-   * The whole the circle measures against. Without it, the parts fill the
-   * circle.
-   */
+  /** The whole the circle measures against. */
   total?: number;
   /** The large text in the middle, such as a percentage. */
   centerValue?: string;
@@ -30,10 +23,7 @@ export interface DonutChartProps {
   centerLabel?: string;
   /** How a value reads in the middle on hover and in the table. */
   format?: (value: number) => string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

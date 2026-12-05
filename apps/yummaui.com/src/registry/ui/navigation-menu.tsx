@@ -31,42 +31,22 @@ export interface NavigationItem {
 }
 
 export interface NavigationMenuProps {
-  /**
-   * Where the popup is rendered. Defaults to `document.body`, which is right
-   * almost always; pass an element to portal somewhere else, such as inside a
-   * frame or a container that owns its own stacking context.
-   */
+  /** Where the popup is rendered. */
   container?: HTMLElement | null;
-  /**
-   * The bar, left to right. Each item's `label`, plus `links` for a panel (with
-   * `columns`) or `href` for a plain link.
-   */
+  /** The bar, left to right. */
   items: NavigationItem[];
   /** The navigation's accessible name. */
   label?: string;
-  /**
-   * Corner radius on the bar, its items, the panel and its icon tiles. Inherits
-   * the nearest `Provider`.
-   */
+  /** Corner radius on the bar, its items, the panel and its icon tiles. */
   shape?: Shape;
   /**
    * The panel's scale-in, its resize between items and the slide between
-   * panels. Turn it off for an instant menu, or when the user has asked for
-   * reduced motion. Inherits the nearest `Provider`.
+   * panels.
    */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

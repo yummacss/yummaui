@@ -29,9 +29,9 @@ export interface ActivityDay {
 }
 
 export interface ActivityHeatmapProps {
-  /** One entry per day with activity. Days left out count as zero. */
+  /** One entry per day with activity. */
   data: ActivityDay[];
-  /** The last day shown, as `YYYY-MM-DD`. Defaults to today. */
+  /** The last day shown, as `YYYY-MM-DD`. */
   end?: string;
   /** How many weeks back from `end`, each a column starting on Monday. */
   weeks?: number;
@@ -43,21 +43,11 @@ export interface ActivityHeatmapProps {
   locale?: string;
   /** Size of each day. */
   size?: keyof typeof SIZES;
-  /**
-   * Corner radius on the card and the days. Inherits the nearest `Provider`;
-   * under a pill it is rounded, so the days stay squares.
-   */
+  /** Corner radius on the card and the days. */
   shape?: (typeof SHAPES)[number];
-  /**
-   * The focus outline on each day. `true` draws it, `false` removes it, and a
-   * string of Yumma CSS utilities restyles it. Removing it outright and putting
-   * nothing back fails WCAG 2.4.7.
-   */
+  /** The focus outline on each day. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

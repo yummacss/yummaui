@@ -5,20 +5,20 @@
       "name": "trigger",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "The trigger's content, an icon usually. Pair it with `triggerLabel` when there is no text.",
+      "description": "The trigger's content, an icon usually.",
       "exampleIcon": "IconPalette"
     },
     {
       "name": "render",
       "type": "none",
       "typeName": "ReactElement",
-      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one."
     },
     {
       "name": "triggerLabel",
       "type": "string",
       "example": "Folder color",
-      "description": "The trigger's `aria-label`. An icon-only trigger has no accessible name without it."
+      "description": "The trigger's `aria-label`."
     },
     {
       "name": "title",
@@ -37,7 +37,7 @@
       "name": "children",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "Extra content below the description: a swatch grid, say. Style it yourself."
+      "description": "Extra content below the description: a swatch grid, say."
     },
     {
       "name": "side",
@@ -49,7 +49,7 @@
         "left"
       ],
       "default": "bottom",
-      "description": "Which side of the trigger the popup opens on. It flips automatically if there is no room."
+      "description": "Which side of the trigger the popup opens on."
     },
     {
       "name": "sideOffset",
@@ -61,24 +61,24 @@
       "name": "arrow",
       "type": "boolean",
       "default": true,
-      "description": "A pointer notched into the popup's edge, aimed back at the trigger. It re-aims itself when `side` changes."
+      "description": "A pointer notched into the popup's edge, aimed back at the trigger."
     },
     {
       "name": "openOnHover",
       "type": "boolean",
       "default": false,
-      "description": "Opens on hover as well as click. Consider that a popup which opens on hover is hard to reach on touch."
+      "description": "Opens on hover as well as click."
     },
     {
       "name": "delay",
       "type": "number",
       "default": 300,
-      "description": "How long a hover must rest before the popup opens, in ms. Ignored unless `openOnHover` is set."
+      "description": "How long a hover must rest before the popup opens, in ms."
     },
     {
       "name": "open",
       "type": "boolean",
-      "description": "Controlled open state, for closing the popup from inside `children` - after a selection, say. Uncontrolled (the default) if omitted.",
+      "description": "Controlled open state, for closing the popup from inside `children` - after a selection, say.",
       "controlled": true,
       "handler": "onOpenChange"
     },
@@ -92,7 +92,7 @@
       "name": "showClose",
       "type": "boolean",
       "default": false,
-      "description": "An X beside the title. Clicking outside dismisses it either way."
+      "description": "An X beside the title."
     },
     {
       "name": "triggerVariant",
@@ -114,31 +114,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the trigger and the popup. Inherits the nearest `Provider`."
+      "description": "Corner radius on the trigger and the popup."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The popup's scale-in. Turn it off for an instant popup, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The popup's scale-in."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered. Defaults to `document.body`, which is right almost always; pass an element to portal somewhere else, such as inside a frame or a container that owns its own stacking context."
+      "description": "Where the popup is rendered."
     }
   ],
   "scene": [

@@ -51,13 +51,13 @@
           "destructive": true
         }
       ],
-      "description": "A discriminated union. `{ label }` is a plain action (plus optional `icon`, `shortcut`, `destructive`, `disabled`, `onClick`). `{ type: \"separator\" }` divides. `{ type: \"group\", label?, items }` wraps a `role=\"group\"` block under a heading. `{ type: \"checkbox\", label, checked, onCheckedChange }` and `{ type: \"radio\", value, onValueChange, options }` are the stateful kinds. `{ type: \"submenu\", label, items }` nests, recursively."
+      "description": "The rows: actions, separators, groups, checkboxes, radios and submenus."
     },
     {
       "name": "showIcons",
       "type": "boolean",
       "default": true,
-      "description": "Draws each action's icon. `false` drops them, so every row shows its label alone.",
+      "description": "Draws each action's icon.",
       "example": false
     },
     {
@@ -68,12 +68,12 @@
         "trailing"
       ],
       "default": "leading",
-      "description": "Which end of an item its `icon` sits at. A `shortcut` always trails regardless."
+      "description": "Which end of an item its `icon` sits at."
     },
     {
       "name": "open",
       "type": "boolean",
-      "description": "Controlled state. There is no `defaultOpen` - a context menu that starts open before anyone right-clicks was never demonstrated & makes no sense.",
+      "description": "Controlled state.",
       "controlled": true,
       "handler": "onOpenChange"
     },
@@ -81,7 +81,7 @@
       "name": "onOpenChange",
       "type": "none",
       "typeName": "(open: boolean) => void",
-      "description": "Called with the new state. Required for a controlled menu."
+      "description": "Called with the new state."
     },
     {
       "name": "shape",
@@ -92,7 +92,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the trigger, popup and items together. Inherits the nearest `Provider`."
+      "description": "Corner radius on the trigger, popup and items together."
     },
     {
       "name": "disabled",
@@ -104,18 +104,18 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The popup's fade in/out. Turn it off for an instant appearance, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "The popup's fade in/out."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered. Defaults to `document.body`, which is right almost always; pass an element to portal somewhere else, such as inside a frame or a container that owns its own stacking context."
+      "description": "Where the popup is rendered."
     }
   ],
   "scene": [

@@ -40,43 +40,28 @@ const STATUSES: Record<Exclude<Status, "none">, string> = {
 };
 
 export interface AvatarProps {
-  /** The image. Leave it out, or let it fail, and the fallback takes over. */
+  /** The image. */
   src?: string;
   /**
    * Alt text for the image, and the source of the initials when there is no
-   * image. Without it the fallback is a generic person icon.
+   * image.
    */
   name?: string;
   /** Diameter, and the size of the initials or icon inside it. */
   size?: Size;
-  /**
-   * A presence dot in the bottom right corner. It carries meaning, so it is
-   * labelled for screen readers rather than left decorative.
-   */
+  /** A presence dot in the bottom right corner. */
   status?: Status;
-  /**
-   * A badge in the top right corner. `status` takes the bottom right, so the
-   * two never collide and both can be on at once.
-   */
+  /** A badge in the top right corner. */
   badge?: boolean;
-  /**
-   * The badge's icon, in place of the verified check. Give it `w:100% h:100%`
-   * to fill the badge.
-   */
+  /** The badge's icon, in place of the verified check. */
   badgeIcon?: ReactNode;
   /** The badge's accessible name. */
   badgeLabel?: string;
-  /**
-   * What shows when there is no image, in place of the initials. Leave it empty
-   * for the initials, or for the person icon when there is no `name` either.
-   */
+  /** What shows when there is no image, in place of the initials. */
   fallback?: ReactNode;
   /** Drawn inside the avatar, in place of an image or initials. */
   children?: ReactNode;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

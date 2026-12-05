@@ -24,7 +24,7 @@ export interface ProgressStates {
 export interface ProgressTimelineProps {
   /** The steps, first to last. */
   steps: ProgressStep[];
-  /** The index of the step in progress. Every step before it is done. */
+  /** The index of the step in progress. */
   currentStep: number;
   /**
    * What each state is called under its step, so color is never the only sign
@@ -33,10 +33,7 @@ export interface ProgressTimelineProps {
   states?: ProgressStates;
   /** Names the list for screen readers. */
   label?: string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

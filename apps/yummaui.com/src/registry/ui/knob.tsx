@@ -32,12 +32,9 @@ const arc = (from: number, to: number, r = 46) => {
 export interface KnobProps {
   /** The name above the knob, which also names it to screen readers. */
   label: string;
-  /**
-   * The value at the start. A double-click returns to it, or to the first
-   * `value`.
-   */
+  /** The value at the start. */
   defaultValue?: number;
-  /** Controlled value. Pass it with `onValueChange`. */
+  /** Controlled value. */
   value?: number;
   /** Called with the new value. */
   onValueChange?: (value: number) => void;
@@ -63,19 +60,12 @@ export interface KnobProps {
   disabled?: boolean;
   /**
    * A step from the keyboard or the wheel turning over 150ms, and the value
-   * rolling. Reduced motion turns both off. Inherits the nearest `Provider`.
+   * rolling.
    */
   animated?: boolean;
-  /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

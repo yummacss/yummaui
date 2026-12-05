@@ -90,57 +90,29 @@ type Intent = keyof typeof INTENTS;
 export interface BadgeProps {
   /** The badge's label. */
   children: ReactNode;
-  /**
-   * `outline` is a neutral bordered badge regardless of `color`. `subtle` and
-   * `solid` tint every part of the badge, including the dot, count and close
-   * button, to `color`.
-   */
+  /** The badge's look: outlined, or tinted subtle or solid in `color`. */
   variant?: Variant;
-  /**
-   * What the badge means, not which hue it is. `variant` decides the look;
-   * `intent` tints it, including the dot, count and close button. `outline`
-   * stays neutral regardless.
-   */
+  /** What the badge means, not which hue it is. */
   intent?: Intent;
-  /** Corner radius. Inherits the nearest `Provider`. */
+  /** Corner radius. */
   shape?: Shape;
   /** Padding, text size and icon size together. */
   size?: Size;
-  /**
-   * Any icon. The slot is sized to the badge and the color is inherited, but a
-   * glyph that carries its own width and height keeps them, so pass it at the
-   * badge's icon size (`w:3 h:3` on `sm` and `md`, `w:4 h:4` on `lg`).
-   */
+  /** A glyph before the label. */
   icon?: ReactNode;
   /** Which end `icon` sits at. */
   iconPosition?: IconPosition;
-  /**
-   * A small leading status indicator, tinted to `color`. Typically used alone,
-   * without `icon`.
-   */
+  /** A small leading status indicator, tinted to `color`. */
   dot?: boolean;
-  /**
-   * A trailing numeric badge. Reads as attention-red on `outline` regardless of
-   * `color`, since a notification count usually means the same thing no matter
-   * the parent badge's own theme.
-   */
+  /** A trailing numeric badge. */
   count?: string | number;
-  /**
-   * Renders a trailing close button & calls this when it is pressed. The badge
-   * itself does not track dismissed state, so remove it from whatever list
-   * renders it.
-   */
+  /** Renders a trailing close button & calls this when it is pressed. */
   onClose?: () => void;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
   /**
    * The close button's focus outline, the only focusable part of a badge, so it
-   * applies when `onClose` is set. `true` draws it, `false` removes it, and a
-   * string of Yumma CSS utilities restyles it. Removing it outright and putting
-   * nothing back fails WCAG 2.4.7.
+   * applies when `onClose` is set.
    */
   focus?: boolean | string;
 }

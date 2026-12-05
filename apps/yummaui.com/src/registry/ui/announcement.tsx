@@ -21,7 +21,7 @@ export interface AnnouncementProps {
   children: ReactNode;
   /** The badge's word, such as "New". */
   label: string;
-  /** Where the announcement goes. Without it, the pill is plain text. */
+  /** Where the announcement goes. */
   href?: string;
   /** What the news means, which tints the badge. */
   intent?: Intent;
@@ -31,25 +31,15 @@ export interface AnnouncementProps {
   dot?: boolean;
   /** Which end the badge sits at. */
   badgePosition?: Side;
-  /** An arrow at the end, saying the pill is a link. Shown with `href`. */
+  /** An arrow at the end, saying the pill is a link. */
   arrow?: boolean;
   /** Padding and text size, the badge's with it. */
   size?: Size;
-  /**
-   * Corner radius of the announcement and its badge. Inherits the nearest
-   * `Provider`.
-   */
+  /** Corner radius of the announcement and its badge. */
   shape?: Shape;
-  /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

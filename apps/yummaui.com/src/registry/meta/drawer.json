@@ -6,13 +6,13 @@
       "type": "none",
       "typeName": "ReactNode",
       "example": "File details",
-      "description": "The trigger button's label. An element, such as a list row, is the trigger itself and keeps its own look. Leave it out when `open` opens it from code."
+      "description": "The trigger button's label."
     },
     {
       "name": "render",
       "type": "none",
       "typeName": "ReactElement",
-      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one."
     },
     {
       "name": "triggerIcon",
@@ -34,7 +34,7 @@
     {
       "name": "open",
       "type": "boolean",
-      "description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row. Uncontrolled (the default) if omitted.",
+      "description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row.",
       "controlled": true,
       "handler": "onOpenChange"
     },
@@ -59,7 +59,7 @@
       "name": "defaultSnapPoint",
       "type": "none",
       "typeName": "number | string",
-      "description": "The snap point it opens at. The first one when omitted."
+      "description": "The snap point it opens at."
     },
     {
       "name": "snapPoint",
@@ -108,13 +108,13 @@
       "name": "children",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "The body, below the description. Style it yourself. A Drawer placed here opens on top of this one; a `bottom` or `top` drawer then steps back behind it, which needs the `nested` state."
+      "description": "The body, below the description."
     },
     {
       "name": "closeLabel",
       "type": "string",
       "example": "Done",
-      "description": "A full-width button at the end that closes the drawer. None renders without it."
+      "description": "A full-width button at the end that closes the drawer."
     },
     {
       "name": "side",
@@ -138,7 +138,7 @@
       "name": "showClose",
       "type": "boolean",
       "default": false,
-      "description": "An X in the corner. A swipe, a click outside and Esc close it either way."
+      "description": "An X in the corner."
     },
     {
       "name": "variant",
@@ -170,31 +170,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the edge that faces the page, and on the buttons. Inherits the nearest `Provider`."
+      "description": "Corner radius on the edge that faces the page, and on the buttons."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The slide in and out and the backdrop's fade. A swipe follows the finger either way. Inherits the nearest `Provider`."
+      "description": "The slide in and out and the backdrop's fade."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the drawer is rendered. Defaults to `document.body`; pass an element to portal somewhere else, such as inside a frame."
+      "description": "Where the drawer is rendered."
     }
   ],
   "scene": [

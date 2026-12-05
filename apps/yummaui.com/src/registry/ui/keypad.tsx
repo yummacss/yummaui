@@ -16,7 +16,7 @@ const QUIET =
 export interface KeypadProps {
   /** A PIN of a fixed length, shown as dots, or an amount with its currency. */
   variant?: Variant;
-  /** The typed digits, controlled. Pair with `onValueChange`. */
+  /** The typed digits, controlled. */
   value?: string;
   /** The typed digits on first render, uncontrolled. */
   defaultValue?: string;
@@ -32,18 +32,11 @@ export interface KeypadProps {
   locale?: string;
   /** The line over the display, and the keypad's accessible name. */
   label?: string;
-  /** Corner radius of the keys. Inherits the nearest `Provider`. */
+  /** Corner radius of the keys. */
   shape?: Shape;
-  /**
-   * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

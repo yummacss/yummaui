@@ -47,19 +47,19 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the card and the tiles. Inherits the nearest `Provider`."
+      "description": "Corner radius of the card and the tiles."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes on the map itself, such as its height. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes on the map itself, such as its height, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline on each tile. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline on each tile."
     }
   ],
   "scene": [

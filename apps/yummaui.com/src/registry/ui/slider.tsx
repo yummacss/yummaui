@@ -26,16 +26,11 @@ export interface SliderProps {
   description?: string;
   /**
    * A single number for one thumb, or a two-item array for a range with two.
-   * Whichever shape you start with is the shape the slider keeps. It does not
-   * switch thumb count at runtime.
    */
   defaultValue?: Value;
   /** Controlled value, same shape rule as `defaultValue`. */
   value?: Value;
-  /**
-   * Called with the new value on every change. Required for a controlled
-   * slider.
-   */
+  /** Called with the new value on every change. */
   onValueChange?: (value: Value) => void;
   /** Lower bound. */
   min?: number;
@@ -45,37 +40,21 @@ export interface SliderProps {
   step?: number;
   /**
    * Corner radius, applied to the track, the indicator and the thumb together.
-   * Inherits the nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks interaction and dims the control. */
   disabled?: boolean;
-  /**
-   * How the value is shown beside the label. Defaults to `50%` for one thumb,
-   * `20 - 80` for a range; override for currency, units, or anything else.
-   */
+  /** How the value is shown beside the label. */
   formatValue?: (value: Value) => ReactNode;
-  /**
-   * A unit after the value, such as `px`. The number reads bold and the unit
-   * quiet. Ignored when `formatValue` is set.
-   */
+  /** A unit after the value, such as `px`. */
   unit?: string;
   /**
    * Labels spread evenly under the track, first at the start, last at the end.
    */
   marks?: string[];
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

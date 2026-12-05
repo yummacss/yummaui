@@ -9,13 +9,13 @@
         "vertical"
       ],
       "default": "horizontal",
-      "description": "A vertical rule for a row layout, like a button group. Applies to the `icon` and `label` forms too, which turn with it."
+      "description": "A vertical rule for a row layout, like a button group."
     },
     {
       "name": "icon",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "Renders as a clickable button in the middle, sized & shaped to match. Wins over `label` if both are set.",
+      "description": "Renders as a clickable button in the middle, sized & shaped to match.",
       "exampleIcon": "IconPlus",
       "example": {
         "$icon": "IconPlus",
@@ -40,7 +40,7 @@
       "type": "none",
       "typeName": "ReactNode",
       "example": "or",
-      "description": "Renders as plain text in the middle. Ignored if `icon` is set.",
+      "description": "Renders as plain text in the middle.",
       "switch": true
     },
     {
@@ -52,19 +52,19 @@
         "circle"
       ],
       "default": "rounded",
-      "description": "Corner radius on the icon button, the only part with corners. Only visible alongside `icon`. Inherits the nearest `Provider`, where `pill` draws a circle."
+      "description": "Corner radius on the icon button, the only part with corners."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes. `merge` folds them in last, so one here replaces the component's own class for the same utility."
+      "description": "Extra classes, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it along with the danger, error and success tints that ride with it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     }
   ],
   "scene": [

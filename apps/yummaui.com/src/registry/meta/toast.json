@@ -6,7 +6,7 @@
       "type": "none",
       "typeName": "ReactNode",
       "example": "Move to Trash",
-      "description": "The button that raises a toast. Each press adds one to the stack."
+      "description": "The button that raises a toast."
     },
     {
       "name": "title",
@@ -24,19 +24,19 @@
       "name": "actionLabel",
       "type": "string",
       "example": "Undo",
-      "description": "A button in the toast, `Undo` usually. Leave it out for none."
+      "description": "A button in the toast, `Undo` usually."
     },
     {
       "name": "onAction",
       "type": "none",
       "typeName": "() => void",
-      "description": "Called when the action is pressed. The toast closes either way."
+      "description": "Called when the action is pressed."
     },
     {
       "name": "timeout",
       "type": "number",
       "default": 5000,
-      "description": "Milliseconds before a toast closes by itself. `0` keeps it open."
+      "description": "Milliseconds before a toast closes by itself."
     },
     {
       "name": "limit",
@@ -64,31 +64,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the toast and its buttons. Inherits the nearest `Provider`."
+      "description": "Corner radius of the toast and its buttons."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "Toasts slide in, stack and swipe away. Turn it off for an instant change, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+      "description": "Toasts slide in, stack and swipe away."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes for the trigger."
+      "description": "Extra classes for the trigger, merged last so they win."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it on every focusable part of the component, which is more than `className` reaches. Removing it outright and putting nothing back fails WCAG 2.4.7."
+      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the toasts are portalled. Leave it empty for the document body; set it inside a frame or a container that owns its own stacking context."
+      "description": "Where the toasts are portalled."
     }
   ],
   "scene": [

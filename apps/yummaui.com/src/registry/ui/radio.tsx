@@ -38,25 +38,15 @@ const PICKED =
 const UNPICKED = "bw:1 bg:field bs-o:key bc:rim";
 
 export interface RadioProps {
-  /**
-   * The choices. `value` and `label` are required; `description` and `icon` are
-   * optional per option. The shape is fixed rather than generic because you own
-   * the file: data that does not fit is an edit to the option body, not an API.
-   */
+  /** The choices. */
   options: RadioOption[];
-  /**
-   * A caption above the group, correctly wired to it via `aria-labelledby`.
-   * Without one the group has no accessible name at all.
-   */
+  /** A caption above the group, correctly wired to it via `aria-labelledby`. */
   label?: string;
-  /**
-   * The option selected when you are not controlling the group. Pair `value`
-   * with `onValueChange` instead if you are.
-   */
+  /** The option selected when you are not controlling the group. */
   defaultValue?: string;
   /** Controlled selection. */
   value?: string;
-  /** Called with the newly selected value. Required for a controlled group. */
+  /** Called with the newly selected value. */
   onValueChange?: (value: string) => void;
   /**
    * `card` draws each option as a card the whole of which picks it, with its
@@ -65,31 +55,15 @@ export interface RadioProps {
   variant?: Variant;
   /** The circle, the dot and the label together. */
   size?: Size;
-  /**
-   * Corner radius of a card and its icon tile. The circle stays round, since
-   * round is what says one of these. Inherits the nearest `Provider`.
-   */
+  /** Corner radius of a card and its icon tile. */
   shape?: Shape;
   /** Blocks interaction and dims every option. */
   disabled?: boolean;
-  /**
-   * The dot's transition when selection changes. Turn it off for a static
-   * group, or when the user has asked for reduced motion. Inherits the nearest
-   * `Provider`.
-   */
+  /** The dot's transition when selection changes. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
 }
 

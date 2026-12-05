@@ -11,7 +11,7 @@
       "name": "separated",
       "type": "boolean",
       "default": true,
-      "description": "Draws a rule between each pair of buttons. Turn it off when the buttons already carry their own edges."
+      "description": "Draws a rule between each pair of buttons."
     },
     {
       "name": "stretch",
@@ -23,7 +23,7 @@
       "name": "showIcons",
       "type": "boolean",
       "default": true,
-      "description": "Draws each button's icon. `false` drops them, so every button shows its label alone."
+      "description": "Draws each button's icon."
     },
     {
       "name": "iconPosition",
@@ -33,13 +33,13 @@
         "trailing"
       ],
       "default": "leading",
-      "description": "Which end the icon sits at, on every button that has one. Unset, each button keeps its own."
+      "description": "Which end the icon sits at, on every button that has one."
     },
     {
       "name": "iconOnly",
       "type": "boolean",
       "default": false,
-      "description": "Draws each button's icon alone, keeping its label as the accessible name. A button without an icon keeps its label."
+      "description": "Draws each button's icon alone, keeping its label as the accessible name."
     },
     {
       "name": "shape",
@@ -50,7 +50,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the group. Inherits the nearest `Provider`."
+      "description": "Corner radius of the group."
     },
     {
       "name": "className",

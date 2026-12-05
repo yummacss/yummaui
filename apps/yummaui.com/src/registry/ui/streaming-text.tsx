@@ -5,7 +5,7 @@ import { merge } from "yummacss/merge";
 import { useAnimated } from "./style";
 
 export interface StreamingTextProps {
-  /** The text so far. Each new word fades in as the text grows. */
+  /** The text so far. */
   text: string;
   /**
    * Still arriving: draws a caret after the last word, or the waiting line
@@ -16,15 +16,9 @@ export interface StreamingTextProps {
   pending?: "shimmer" | "dots" | "caret";
   /** The waiting line's words, for `shimmer`. */
   pendingLabel?: string;
-  /**
-   * The words' fade. Turn it off for text that appears at once, or when the
-   * user has asked for reduced motion. Inherits the nearest `Provider`.
-   */
+  /** The words' fade. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

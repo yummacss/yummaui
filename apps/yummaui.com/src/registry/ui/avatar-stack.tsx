@@ -15,21 +15,15 @@ const OVERLAPS: Record<Overlap, string> = {
 export interface AvatarStackProps {
   /** Merged with the stack's own classes, so a utility you pass wins. */
   className?: string;
-  /** The avatars. Each one overlaps the one before it. */
+  /** The avatars. */
   children: ReactNode;
-  /**
-   * How far each avatar sits over the one before it. `none` spaces them
-   * normally.
-   */
+  /** How far each avatar sits over the one before it. */
   overlap?: Overlap;
   /**
    * Show at most this many avatars, then one more reading `+N` for the rest.
-   * Unset shows every avatar you pass.
    */
   max?: number;
-  /**
-   * Size of the `+N` avatar only. The avatars you pass carry their own `size`.
-   */
+  /** Size of the `+N` avatar only. */
   size?: Size;
 }
 

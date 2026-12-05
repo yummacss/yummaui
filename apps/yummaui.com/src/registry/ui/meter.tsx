@@ -35,12 +35,9 @@ export interface MeterSegment {
 }
 
 export interface MeterProps {
-  /**
-   * Corner radius of the track. Inherits the nearest `Provider`; under one it
-   * does not take, a pill.
-   */
+  /** Corner radius of the track. */
   shape?: (typeof SHAPES)[number];
-  /** The current value. With `segments`, their sum takes its place. */
+  /** The current value. */
   value?: number;
   /** Defaults to Base UI's own Meter minimum (0). */
   min?: number;
@@ -50,27 +47,15 @@ export interface MeterProps {
    * Text above the track, correctly wired to it via Base UI's own Meter.Label.
    */
   label: ReactNode;
-  /**
-   * A line under the label. Only shown alongside `icon` - without one there is
-   * no header block for it to sit in.
-   */
+  /** A line under the label. */
   description?: string;
-  /**
-   * A leading avatar. Setting this switches the header to a grouped
-   * icon+label+description block & moves the value display below the track
-   * instead of beside the label. It sits in a fixed 32px tile that colors the
-   * glyph but does not resize it, so pass one sized to fit (`w:4 h:4`).
-   */
+  /** A leading avatar. */
   icon?: ReactNode;
-  /**
-   * What the reading means, not which hue it is. The five map to Yumma families
-   * in the shipped `INTENTS` table; point one somewhere else and the type
-   * follows.
-   */
+  /** What the reading means, not which hue it is. */
   intent?: Intent;
   /**
    * Splits the bar into shares, each a lighter step of the intent, with a
-   * legend under the track. Up to three; a fourth repeats the last color.
+   * legend under the track.
    */
   segments?: MeterSegment[];
   /**
@@ -81,13 +66,9 @@ export interface MeterProps {
   rest?: string;
   /**
    * The indicator's width transition and the value's roll as `value` changes.
-   * Reduced motion turns both off. Inherits the nearest `Provider`.
    */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
 }
 

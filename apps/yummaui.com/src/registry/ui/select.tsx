@@ -90,18 +90,9 @@ function renderOption(option: SelectOption, shape: Shape) {
 }
 
 export interface SelectProps {
-  /**
-   * Where the popup is rendered. Defaults to `document.body`, which is right
-   * almost always; pass an element to portal somewhere else, such as inside a
-   * frame or a container that owns its own stacking context.
-   */
+  /** Where the popup is rendered. */
   container?: HTMLElement | null;
-  /**
-   * The choices. `value` and `label` are required; `description`, `avatar` and
-   * `icon` are optional per option. The shape is fixed rather than generic
-   * because you own the file: data that does not fit is an edit to the option
-   * body, not an API.
-   */
+  /** The choices. */
   options: SelectOption[] | SelectGroup[];
   /** Text above the trigger. */
   label?: string;
@@ -114,53 +105,32 @@ export interface SelectProps {
   description?: string;
   /** Shown on the trigger before anything is selected. */
   placeholder?: string;
-  /**
-   * The option selected when you are not controlling it. Pair `value` with
-   * `onValueChange` instead if you are.
-   */
+  /** The option selected when you are not controlling it. */
   defaultValue?: string | null;
   /** Controlled selection. */
   value?: string | null;
   /**
    * Called with the newly selected value, or `null` if the selection was
-   * cleared. Required for a controlled select.
+   * cleared.
    */
   onValueChange?: (value: string | null) => void;
-  /** Height and width of the trigger. The popup follows it. */
+  /** Height and width of the trigger. */
   size?: Size;
-  /**
-   * Corner radius, applied to the trigger and the popup together. Inherits the
-   * nearest `Provider`.
-   */
+  /** Corner radius, applied to the trigger and the popup together. */
   shape?: Shape;
-  /**
-   * A single icon fixed on the trigger, not per option. For the per-option
-   * kind, give an option an `avatar` instead.
-   */
+  /** A single icon fixed on the trigger, not per option. */
   icon?: ReactNode;
-  /** Which side `icon` sits on. Trailing sits just before the chevron. */
+  /** Which side `icon` sits on. */
   iconPosition?: IconSide;
   /** On phones the trigger shows only `icon` and the chevron. */
   compact?: boolean;
   /** Blocks interaction and dims the whole control, label included. */
   disabled?: boolean;
-  /**
-   * Fades and scales the popup in and out. Turn it off for a static popup, or
-   * when the user has asked for reduced motion. Inherits the nearest `Provider`.
-   */
+  /** Fades and scales the popup in and out. */
   animated?: boolean;
-  /**
-   * Extra classes. `merge` folds them in last, so one here replaces the
-   * component's own class for the same utility.
-   */
+  /** Extra classes, merged last so they win. */
   className?: string;
-  /**
-   * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
-   * is more than `className` reaches. Removing it outright and putting nothing
-   * back fails WCAG 2.4.7.
-   */
+  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
   focus?: boolean | string;
   /** The accessible name, for a select with no visible label. */
   ariaLabel?: string;
