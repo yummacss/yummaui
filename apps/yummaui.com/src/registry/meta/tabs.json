@@ -52,7 +52,7 @@
       "description": "`vertical` stacks the tabs and sits any panels beside them rather than below."
     },
     {
-      "name": "icon",
+      "name": "showIcons",
       "type": "boolean",
       "default": true,
       "description": "Draws each tab's icon. `false` drops them, so every tab shows its label, including one set to `iconOnly`.",
@@ -149,7 +149,7 @@
           }
         ],
         "defaultValue": "storage",
-        "icon": true
+        "showIcons": true
       }
     }
   ]

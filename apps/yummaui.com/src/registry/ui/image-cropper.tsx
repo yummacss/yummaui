@@ -16,7 +16,7 @@ export interface ImageCropperProps {
   /** A round crop for avatars, or a square one. */
   crop?: "circle" | "square";
   /** The cropped picture's width and height in pixels. */
-  size?: number;
+  outputSize?: number;
   /** How far the slider zooms in. */
   maxZoom?: number;
   /** Corner radius of the frame. Inherits the nearest `Provider`. */
@@ -55,7 +55,7 @@ export default function ImageCropper({
   src,
   onChange,
   crop: kind = "circle",
-  size = 256,
+  outputSize = 256,
   maxZoom = 3,
   shape: shapeProp,
   className,
@@ -71,11 +71,11 @@ export default function ImageCropper({
   useEffect(() => {
     if (!area || !report.current) return;
     let live = true;
-    void cropped(src, area, size).then((png) => live && report.current?.(png));
+    void cropped(src, area, outputSize).then((png) => live && report.current?.(png));
     return () => {
       live = false;
     };
-  }, [src, area, size]);
+  }, [src, area, outputSize]);
 
   return (
     <div className={merge("d:f fd:c g:3 w:100% c:label", className)}>

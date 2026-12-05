@@ -64,6 +64,7 @@
         "rounded",
         "pill"
       ],
+      "default": "rounded",
       "description": "Corner radius of the keys. Inherits the nearest `Provider`."
     },
     {

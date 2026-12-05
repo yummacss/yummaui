@@ -50,6 +50,11 @@ export interface ToggleProps
    */
   label?: string;
   /**
+   * The accessible name when there is no `label`. An icon-only toggle has no
+   * visible text, so set it every time.
+   */
+  ariaLabel?: string;
+  /**
    * Starting state when you are not controlling it. Pair `pressed` with
    * `onPressedChange` instead if you are.
    */
@@ -107,6 +112,7 @@ function Pop({ on, children }: { on: boolean; children: ReactNode }) {
 export default function ToggleBase({
   icon,
   label,
+  ariaLabel,
   pressedIcon,
   defaultPressed,
   pressed: controlledPressed,
@@ -185,6 +191,7 @@ export default function ToggleBase({
           {label}
         </Button>
       )}
+      aria-label={ariaLabel}
       {...props}
     />
   );

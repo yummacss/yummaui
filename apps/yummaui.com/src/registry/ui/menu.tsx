@@ -129,7 +129,7 @@ export interface MenuProps {
    * Draws each item's icon. `false` drops them, so every row shows its label
    * alone.
    */
-  icon?: boolean;
+  showIcons?: boolean;
   /**
    * Which end of an item its `icon` sits at. A `shortcut` always trails
    * regardless.
@@ -175,7 +175,7 @@ export default function MenuBase({
   items,
   size = "md",
   shape: shapeProp,
-  icon = true,
+  showIcons = true,
   iconPosition = "leading",
   disabled = false,
   open: controlledOpen,
@@ -315,7 +315,7 @@ export default function MenuBase({
         return (
           <Menu.SubmenuRoot key={key}>
             <Menu.SubmenuTrigger className={itemClasses(false, true)}>
-              {icon && item.icon && (
+              {showIcons && item.icon && (
                 <span className="d:f fs:0 c:hint">{item.icon}</span>
               )}
               <span className="fg:1">{item.label}</span>
@@ -341,7 +341,7 @@ export default function MenuBase({
       const destructive = Boolean(action.destructive);
       const trailing =
         Boolean(action.shortcut) ||
-        (icon && Boolean(action.icon) && iconPosition === "trailing");
+        (showIcons && Boolean(action.icon) && iconPosition === "trailing");
 
       return (
         <Menu.Item
@@ -350,7 +350,7 @@ export default function MenuBase({
           onClick={action.onClick}
           className={itemClasses(destructive, trailing)}
         >
-          {icon && action.icon && iconPosition === "leading" && (
+          {showIcons && action.icon && iconPosition === "leading" && (
             <span className={`d:f fs:0 ${destructive ? "" : "c:hint"}`}>
               {action.icon}
             </span>
@@ -360,7 +360,7 @@ export default function MenuBase({
           ) : (
             action.label
           )}
-          {icon && action.icon && iconPosition === "trailing" && (
+          {showIcons && action.icon && iconPosition === "trailing" && (
             <span className={`d:f fs:0 ${destructive ? "" : "c:hint"}`}>
               {action.icon}
             </span>

@@ -21,6 +21,7 @@
         "rounded",
         "pill"
       ],
+      "default": "rounded",
       "description": "Corner radius of the markers and quotes. Inherits the nearest `Provider`."
     },
     {

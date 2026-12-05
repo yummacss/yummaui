@@ -87,7 +87,7 @@ export interface ContextMenuProps {
    * Draws each action's icon. `false` drops them, so every row shows its label
    * alone.
    */
-  icon?: boolean;
+  showIcons?: boolean;
   /**
    * Which end of an item its `icon` sits at. A `shortcut` always trails
    * regardless.
@@ -123,7 +123,7 @@ export default function ContextMenuBase({
   triggerIcon,
   items,
   shape: shapeProp,
-  icon = true,
+  showIcons = true,
   iconPosition = "leading",
   disabled = false,
   open: controlledOpen,
@@ -283,7 +283,7 @@ export default function ContextMenuBase({
 
       const trailing =
         Boolean(action.shortcut) ||
-        (icon && Boolean(action.icon) && iconPosition === "trailing");
+        (showIcons && Boolean(action.icon) && iconPosition === "trailing");
 
       return (
         <ContextMenu.Item
@@ -292,7 +292,7 @@ export default function ContextMenuBase({
           onClick={action.onClick}
           className={itemClasses(destructive, trailing)}
         >
-          {icon && action.icon && iconPosition === "leading" && (
+          {showIcons && action.icon && iconPosition === "leading" && (
             <span className={`d:f fs:0 ${destructive ? "" : "c:hint"}`}>
               {action.icon}
             </span>
@@ -302,7 +302,7 @@ export default function ContextMenuBase({
           ) : (
             action.label
           )}
-          {icon && action.icon && iconPosition === "trailing" && (
+          {showIcons && action.icon && iconPosition === "trailing" && (
             <span className={`d:f fs:0 ${destructive ? "" : "c:hint"}`}>
               {action.icon}
             </span>

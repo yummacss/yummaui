@@ -46,10 +46,10 @@
       "description": "Identifies this toggle inside a `ToggleGroup`. When set, Base UI derives `pressed` from the group's own value array, and the pressed toggle draws as a raised chip on the group's track."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "example": "Toggle theme",
-      "description": "The button has no visible text, so this is the only accessible name it gets. Set it every time."
+      "description": "The accessible name when there is no `label`. An icon-only toggle has no visible text, so set it every time."
     },
     {
       "name": "size",
@@ -105,7 +105,7 @@
         {
           "component": "Toggle",
           "props": {
-            "aria-label": "Favorite",
+            "ariaLabel": "Favorite",
             "icon": {
               "$icon": "IconStar",
               "size": "w:5 h:5"
@@ -116,7 +116,7 @@
         {
           "component": "Toggle",
           "props": {
-            "aria-label": "Pin to sidebar",
+            "ariaLabel": "Pin to sidebar",
             "icon": {
               "$icon": "IconPin",
               "size": "w:5 h:5"
@@ -126,7 +126,7 @@
         {
           "component": "Toggle",
           "props": {
-            "aria-label": "Keep offline",
+            "ariaLabel": "Keep offline",
             "icon": {
               "$icon": "IconCloud",
               "size": "w:5 h:5"
