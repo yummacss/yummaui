@@ -259,7 +259,7 @@ export interface CalendarProps<M extends Mode = "single"> {
   mode?: M;
   /** The picked day or range on first render, uncontrolled. */
   defaultValue?: CalendarValue<M>;
-  /** The picked day or range, controlled. */
+  /** The picked day or range, controlled; pair it with `onValueChange`. */
   value?: CalendarValue<M>;
   /**
    * Called with the new day or range whenever it changes, and the day that was
@@ -283,24 +283,42 @@ export interface CalendarProps<M extends Mode = "single"> {
    * default.
    */
   endMonth?: Date;
-  /** The picked day's key slides from pick to pick. */
+  /**
+   * The picked day's key slides from pick to pick. Off, the picked day fills in
+   * place, as suits a popup that closes on the pick.
+   */
   sliding?: boolean;
-  /** Where the month and year lists are rendered. */
+  /**
+   * Where the month and year lists are rendered: `document.body` unless you
+   * pass an element, such as one inside a frame.
+   */
   container?: HTMLElement | null;
   /**
    * The line under the grid: the picked day and a Today key, or the range and
    * its nights.
    */
   footer?: boolean;
-  /** Corner radius of the panel and its day keys. */
+  /**
+   * Corner radius of the panel and its day keys, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
   /** Blocks picking and dims every day. */
   disabled?: boolean;
-  /** The picked day's key sliding to the next pick. */
+  /**
+   * The picked day's key sliding to the next pick. Turn it off for one that
+   * jumps; reduced motion does the same. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

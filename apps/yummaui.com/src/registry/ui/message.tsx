@@ -19,7 +19,7 @@ export interface MessageProps {
   name?: string;
   /** A small mark beside the name, such as the model's. */
   avatar?: ReactNode;
-  /** The text Copy puts on the clipboard. */
+  /** The text Copy puts on the clipboard. Without it there is no Copy. */
   copyText?: string;
   /** Adds Retry under an assistant's message. */
   onRetry?: () => void;
@@ -27,11 +27,20 @@ export interface MessageProps {
    * Adds a thumbs up under an assistant's message, called with its new state.
    */
   onFeedback?: (good: boolean) => void;
-  /** Corner radius of the bubble and the action buttons. */
+  /**
+   * Corner radius of the bubble and the action buttons, inherited from the
+   * nearest `Provider`.
+   */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

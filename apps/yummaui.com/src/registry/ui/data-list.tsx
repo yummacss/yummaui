@@ -20,7 +20,10 @@ export interface DataListProps {
   layout?: Layout;
   /** A line between rows. */
   divided?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

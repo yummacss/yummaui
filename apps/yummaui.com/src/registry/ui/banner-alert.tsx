@@ -27,11 +27,20 @@ export interface BannerAlertProps {
   dismissible?: boolean;
   /** Called once the banner is dismissed, such as to remember it. */
   onDismiss?: () => void;
-  /** Corner radius of the strip and its dismiss button. */
+  /**
+   * Corner radius of the strip and its dismiss button. Inherits the nearest
+   * `Provider`; under one it does not take, `rounded`.
+   */
   shape?: (typeof SHAPES)[number];
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

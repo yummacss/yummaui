@@ -20,7 +20,7 @@
     {
       "name": "value",
       "type": "number",
-      "description": "The amount, controlled."
+      "description": "The amount, controlled; pair it with `onValueChange`."
     },
     {
       "name": "defaultValue",
@@ -36,7 +36,7 @@
     {
       "name": "currency",
       "type": "string",
-      "description": "The currency, as an ISO code, controlled."
+      "description": "The currency, as an ISO code, controlled; pair it with `onCurrencyChange`."
     },
     {
       "name": "defaultCurrency",
@@ -54,7 +54,7 @@
       "name": "currencies",
       "type": "none",
       "typeName": "string[]",
-      "description": "The ISO codes the picker offers."
+      "description": "The ISO codes the picker offers. One code hides the picker."
     },
     {
       "name": "locale",
@@ -82,7 +82,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the field and its popup."
+      "description": "Corner radius of the field and its popup, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -99,14 +99,14 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes on the field, merged last so they win."
+      "description": "Extra classes on the field, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     },
     {
       "name": "container",

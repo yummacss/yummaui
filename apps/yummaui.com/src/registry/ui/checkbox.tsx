@@ -31,10 +31,16 @@ const UNCHECKED = "bw:1 bg:field bs-o:key bc:rim";
 
 export interface CheckboxProps
   extends Omit<ComponentProps<typeof Checkbox.Root>, "className"> {
-  /** The text beside the box. */
+  /**
+   * The text beside the box. The whole thing is one `<label>`, so clicking the
+   * text toggles it.
+   */
   label?: ReactNode;
 
-  /** A second line under the label, indented to line up with it. */
+  /**
+   * A second line under the label, indented to line up with it. Use it for the
+   * consequence of ticking the box, not for a restatement of the label.
+   */
   description?: string;
   /** A glyph between the box and the label. */
   icon?: ReactNode;
@@ -45,15 +51,31 @@ export interface CheckboxProps
    * ticked, for a list in a Checkbox Group.
    */
   row?: boolean;
-  /** Box, tick and label together. */
+  /**
+   * Box, tick and label together. The description's indent follows, so it stays
+   * aligned with the label at every size.
+   */
   size?: Size;
-  /** Corner radius. */
+  /**
+   * Corner radius. Inherits the nearest `Provider`; under `pill`, `rounded`.
+   */
   shape?: (typeof SHAPES)[number];
-  /** The mark's transition when the box is ticked. */
+  /**
+   * The mark's transition when the box is ticked. Turn it off for a static
+   * form, or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

@@ -6,13 +6,13 @@
       "type": "none",
       "typeName": "ReactNode",
       "example": "readme.md",
-      "description": "The button's content."
+      "description": "The button's content. Pass a chevron yourself if you want one. It is not added for you, so an avatar, a name and an icon compose as freely as a plain string. An element, such as a `Button`, is the trigger itself and keeps its own look, with `className` merged onto it."
     },
     {
       "name": "render",
       "type": "none",
       "typeName": "ReactElement",
-      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one."
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
     },
     {
       "name": "items",
@@ -62,13 +62,13 @@
           "shortcut": "Del"
         }
       ],
-      "description": "The rows: actions, separators, groups, checkboxes, radios and submenus."
+      "description": "A discriminated union. `{ label }` is a plain action (plus optional `icon`, `shortcut`, `destructive`, `disabled`, `onClick`). `{ type: \"separator\" }` divides. `{ type: \"group\", label?, items }` wraps a `role=\"group\"` block under a heading. `{ type: \"checkbox\", label, checked, onCheckedChange }` and `{ type: \"radio\", value, onValueChange, options }` are the stateful kinds. `{ type: \"submenu\", label, icon?, items }` nests, recursively."
     },
     {
       "name": "showIcons",
       "type": "boolean",
       "default": true,
-      "description": "Draws each item's icon."
+      "description": "Draws each item's icon. `false` drops them, so every row shows its label alone."
     },
     {
       "name": "iconPosition",
@@ -78,12 +78,12 @@
         "trailing"
       ],
       "default": "leading",
-      "description": "Which end of an item its `icon` sits at."
+      "description": "Which end of an item its `icon` sits at. A `shortcut` always trails regardless."
     },
     {
       "name": "open",
       "type": "boolean",
-      "description": "Controlled state.",
+      "description": "Controlled state. There is no `defaultOpen` - a dropdown that starts open before anyone presses its trigger was never demonstrated.",
       "controlled": true,
       "handler": "onOpenChange"
     },
@@ -91,7 +91,7 @@
       "name": "onOpenChange",
       "type": "none",
       "typeName": "(open: boolean) => void",
-      "description": "Called with the new state."
+      "description": "Called with the new state; required when controlled."
     },
     {
       "name": "size",
@@ -113,7 +113,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the trigger, popup and items together."
+      "description": "Corner radius on the trigger, popup and items together, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -125,25 +125,25 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The popup's fade and the trigger's hover transition."
+      "description": "The popup's fade and the trigger's hover transition. Turn it off for an instant menu, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered."
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
     }
   ],
   "scene": [

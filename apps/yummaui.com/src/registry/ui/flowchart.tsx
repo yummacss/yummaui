@@ -56,15 +56,24 @@ export interface FlowchartProps {
   draggable?: boolean;
   /** The zoom bar in the corner: out, in and fit. */
   controls?: boolean;
-  /** Corner radius of the canvas, the steps and the bar. */
+  /**
+   * Corner radius of the canvas, the steps and the bar, inherited from the
+   * nearest `Provider`.
+   */
   shape?: Shape;
-  /** A dragged step lifting and the running dash flowing. */
+  /**
+   * A dragged step lifting and the running dash flowing. Reduced motion turns
+   * both off. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
   /**
-   * Extra classes on the canvas, where its height goes, merged last so they
-   * win.
+   * Extra classes on the canvas, where its height goes, folded in last by
+   * `merge`, so they replace the component's own class for the same utility.
    */
   className?: string;
 }

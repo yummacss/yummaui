@@ -80,18 +80,26 @@ const LIFT: Partial<Record<Side, string>> = {
 const SURFACE = "p:r d:f fd:c bg:raised bc:line c:label bw:1 bs-o:pop";
 
 export interface DrawerProps {
-  /** Where the drawer is rendered. */
+  /**
+   * Where the drawer is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame.
+   */
   container?: HTMLElement | null;
-  /** The trigger button's label. */
+  /**
+   * The trigger button's label. An element, such as a list row, is the trigger
+   * itself and keeps its own look. Leave it out when `open` opens it from code.
+   */
   trigger?: ReactNode;
   /**
    * Your own element as the trigger, such as a link, an avatar or a picture, in
-   * place of the default one.
+   * place of the default one. It takes the trigger's behavior and none of its
+   * look; the focus outline and `className` merge onto its classes. An element
+   * that cannot take focus, like an `<img>`, needs `tabIndex={0}`.
    */
   render?: ReactElement<{ className?: string }>;
   /**
    * Controlled open state, for opening it from code: a menu item, a keyboard
-   * shortcut or a list row.
+   * shortcut or a list row. Uncontrolled (the default) if omitted.
    */
   open?: boolean;
   /** Called whenever it opens or closes, controlled or not. */
@@ -101,7 +109,7 @@ export interface DrawerProps {
    * a length.
    */
   snapPoints?: SnapPoint[];
-  /** The snap point it opens at. */
+  /** The snap point it opens at. The first one when omitted. */
   defaultSnapPoint?: SnapPoint;
   /** Controlled snap point, with `onSnapPointChange`. */
   snapPoint?: SnapPoint | null;
@@ -124,9 +132,16 @@ export interface DrawerProps {
   title: string;
   /** The body text, wired up by Base UI's own Drawer.Description. */
   description?: ReactNode;
-  /** The body, below the description. */
+  /**
+   * The body, below the description. Style it yourself. A Drawer placed here
+   * opens on top of this one; a `bottom` or `top` drawer then steps back behind
+   * it, which needs the `nested` state.
+   */
   children?: ReactNode;
-  /** A full-width button at the end that closes the drawer. */
+  /**
+   * A full-width button at the end that closes the drawer. None renders without
+   * it.
+   */
   closeLabel?: string;
   /** The edge it slides in from, and the direction a swipe closes it. */
   side?: Side;
@@ -137,20 +152,34 @@ export interface DrawerProps {
   variant?: Variant;
   /** A grab bar on the edge facing the page, for a `bottom` or `top` drawer. */
   handle?: boolean;
-  /** An X in the corner. */
+  /**
+   * An X in the corner. A swipe, a click outside and Esc close it either way.
+   */
   showClose?: boolean;
   /**
    * Padding and text size of the trigger and the close button, on the same
    * scale as Button.
    */
   size?: Size;
-  /** Corner radius on the edge that faces the page, and on the buttons. */
+  /**
+   * Corner radius on the edge that faces the page, and on the buttons,
+   * inherited from the nearest `Provider`.
+   */
   shape?: Shape;
-  /** The slide in and out and the backdrop's fade. */
+  /**
+   * The slide in and out and the backdrop's fade. A swipe follows the finger
+   * either way. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

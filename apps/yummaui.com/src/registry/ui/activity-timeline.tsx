@@ -22,9 +22,15 @@ export interface ActivityTimelineProps {
   events: ActivityEvent[];
   /** Names the list for screen readers. */
   label?: string;
-  /** Corner radius of the markers and quotes. */
+  /**
+   * Corner radius of the markers and quotes, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

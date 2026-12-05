@@ -34,7 +34,10 @@ export interface OnboardingStep {
 }
 
 export interface OnboardingProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
   /** The trigger button's label. */
   trigger: ReactNode;
@@ -42,21 +45,41 @@ export interface OnboardingProps {
   triggerIcon?: ReactNode;
   /** Which end of the trigger its `triggerIcon` sits at. */
   iconPosition?: IconPosition;
-  /** Each step's `title`, `description` and optional `choices`. */
+  /**
+   * Each step's `title`, `description` and optional `choices`. Steps advance
+   * one at a time and the dialog resets to the first when it closes.
+   */
   steps: OnboardingStep[];
   /** Called on the last step's Done with the id of every picked choice. */
   onFinish?: (picked: string[]) => void;
   /** The last step's button. */
   finishLabel?: string;
-  /** Esc closes the tour, as it does any dialog. */
+  /**
+   * Esc closes the tour, as it does any dialog. Turn it off for a tour that
+   * must be finished or closed from its last step.
+   */
   closeOnEscape?: boolean;
-  /** Corner radius on the trigger, the popup and its controls. */
+  /**
+   * Corner radius on the trigger, the popup and its controls, inherited from
+   * the nearest `Provider`.
+   */
   shape?: Shape;
-  /** The slide transition between steps and the popup's scale-in. */
+  /**
+   * The slide transition between steps and the popup's scale-in. Turn it off
+   * for an instant tour, or when the user has asked for reduced motion.
+   * Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

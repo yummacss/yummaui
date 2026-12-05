@@ -5,19 +5,19 @@
       "name": "label",
       "type": "none",
       "example": "Description",
-      "description": "Text above the control.",
+      "description": "Text above the control. `Field.Root` and `Field.Label` associate it automatically, so no `id`/`htmlFor` bookkeeping is needed.",
       "typeName": "string"
     },
     {
       "name": "description",
       "type": "string",
-      "description": "A line under the control, for format or context.",
+      "description": "A line under the control, for format or context. Replaced by `error` or `success` when either is set.",
       "example": "Shown under the folder name and found by search."
     },
     {
       "name": "error",
       "type": "string",
-      "description": "Red border, a warning icon & this message in place of `description`."
+      "description": "Red border, a warning icon & this message in place of `description`. Wins over `success` if both are set."
     },
     {
       "name": "success",
@@ -28,7 +28,7 @@
       "name": "maxLength",
       "type": "number",
       "example": 200,
-      "description": "Caps the value and draws the counter under the field."
+      "description": "Caps the value and draws the counter under the field. Zero draws neither."
     },
     {
       "name": "onChange",
@@ -44,7 +44,7 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius."
+      "description": "Corner radius. Inherits the nearest `Provider`; under one it does not take, `rounded`."
     },
     {
       "name": "disabled",
@@ -61,14 +61,14 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

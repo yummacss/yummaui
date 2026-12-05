@@ -51,17 +51,17 @@ function place(state: Toast.Root.State): CSSProperties {
 }
 
 export interface ToastProps {
-  /** The button that raises a toast. */
+  /** The button that raises a toast. Each press adds one to the stack. */
   trigger: ReactNode;
   /** The toast's first line. */
   title: string;
   /** A line under the title. */
   description?: string;
-  /** A button in the toast, `Undo` usually. */
+  /** A button in the toast, `Undo` usually. Leave it out for none. */
   actionLabel?: string;
-  /** Called when the action is pressed. */
+  /** Called when the action is pressed. The toast closes either way. */
   onAction?: () => void;
-  /** Milliseconds before a toast closes by itself. */
+  /** Milliseconds before a toast closes by itself. `0` keeps it open. */
   timeout?: number;
   /** How many toasts stay visible; older ones wait until there is room. */
   limit?: number;
@@ -70,15 +70,31 @@ export interface ToastProps {
    * something.
    */
   triggerIntent?: TriggerIntent;
-  /** Corner radius of the toast and its buttons. */
+  /**
+   * Corner radius of the toast and its buttons, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** Toasts slide in, stack and swipe away. */
+  /**
+   * Toasts slide in, stack and swipe away. Turn it off for an instant change,
+   * or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes for the trigger, merged last so they win. */
+  /**
+   * Extra classes for the trigger, folded in last by `merge`, so they replace
+   * the component's own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Where the toasts are portalled. */
+  /**
+   * Where the toasts are portalled. Leave it empty for the document body; set
+   * it inside a frame or a container that owns its own stacking context.
+   */
   container?: HTMLElement | null;
 }
 

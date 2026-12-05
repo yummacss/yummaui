@@ -18,7 +18,7 @@
       "name": "href",
       "type": "string",
       "example": "#",
-      "description": "Where the announcement goes."
+      "description": "Where the announcement goes. Without it, the pill is plain text."
     },
     {
       "name": "solid",
@@ -46,7 +46,7 @@
       "name": "arrow",
       "type": "boolean",
       "default": true,
-      "description": "An arrow at the end, saying the pill is a link."
+      "description": "An arrow at the end, saying the pill is a link. Shown with `href`."
     },
     {
       "name": "intent",
@@ -81,19 +81,19 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the announcement and its badge."
+      "description": "Corner radius of the announcement and its badge, inherited from the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

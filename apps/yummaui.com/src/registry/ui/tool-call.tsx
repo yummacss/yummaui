@@ -24,11 +24,17 @@ export interface ToolCallProps {
   icon?: ReactNode;
   /** Open on its input and output at the start. */
   defaultOpen?: boolean;
-  /** Corner radius of the card. */
+  /** Corner radius of the card, inherited from the nearest `Provider`. */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

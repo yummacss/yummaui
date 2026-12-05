@@ -39,7 +39,7 @@
           }
         }
       ],
-      "description": "What fills the space, biggest first reads best."
+      "description": "What fills the space, biggest first reads best. Each one's `label` and `value`, plus an optional `icon`. Up to five steps of the fill color."
     },
     {
       "name": "max",
@@ -74,18 +74,18 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the card, the track and the icon tiles."
+      "description": "Corner radius on the card, the track and the icon tiles, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The numbers counting up and the shares growing in when it first shows."
+      "description": "The numbers counting up and the shares growing in when it first shows. Turn it off for a bar that is simply there; reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

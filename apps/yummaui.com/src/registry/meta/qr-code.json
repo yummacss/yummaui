@@ -28,7 +28,7 @@
         "dots"
       ],
       "default": "rounded",
-      "description": "How each module is drawn."
+      "description": "How each module is drawn. Square reads at the smallest sizes."
     },
     {
       "name": "level",
@@ -40,7 +40,7 @@
         "H"
       ],
       "default": "M",
-      "description": "How much of the code can be covered and still read: `L` 7%, `M` 15%, `Q` 25%, `H` 30%."
+      "description": "How much of the code can be covered and still read: `L` 7%, `M` 15%, `Q` 25%, `H` 30%. An `icon` raises it to `H`."
     },
     {
       "name": "icon",
@@ -68,18 +68,18 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the tile and the three eyes."
+      "description": "Corner radius of the tile and the three eyes, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The modules popping in from the middle when the value changes."
+      "description": "The modules popping in from the middle when the value changes. Reduced motion turns it off. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

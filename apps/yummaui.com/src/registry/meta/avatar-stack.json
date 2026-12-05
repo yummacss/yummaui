@@ -5,7 +5,7 @@
       "name": "children",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "The avatars."
+      "description": "The avatars. Each one overlaps the one before it."
     },
     {
       "name": "overlap",
@@ -17,12 +17,12 @@
         "lg"
       ],
       "default": "md",
-      "description": "How far each avatar sits over the one before it."
+      "description": "How far each avatar sits over the one before it. `none` spaces them normally."
     },
     {
       "name": "max",
       "type": "number",
-      "description": "Show at most this many avatars, then one more reading `+N` for the rest.",
+      "description": "Show at most this many avatars, then one more reading `+N` for the rest. Unset shows every avatar you pass.",
       "example": 3
     },
     {
@@ -34,7 +34,7 @@
         "lg"
       ],
       "default": "md",
-      "description": "Size of the `+N` avatar only."
+      "description": "Size of the `+N` avatar only. The avatars you pass carry their own `size`."
     },
     {
       "name": "className",

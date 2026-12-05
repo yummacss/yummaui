@@ -40,7 +40,10 @@ const WARN_AT = 20;
 
 export interface TextareaProps
   extends Omit<ComponentProps<"textarea">, "className" | "onChange"> {
-  /** Text above the control. */
+  /**
+   * Text above the control. `Field.Root` and `Field.Label` associate it
+   * automatically, so no `id`/`htmlFor` bookkeeping is needed.
+   */
   label?: string;
 
   /**
@@ -49,24 +52,42 @@ export interface TextareaProps
    */
   required?: boolean;
 
-  /** A line under the control, for format or context. */
+  /**
+   * A line under the control, for format or context. Replaced by `error` or
+   * `success` when either is set.
+   */
   description?: string;
 
-  /** Red border, a warning icon & this message in place of `description`. */
+  /**
+   * Red border, a warning icon & this message in place of `description`. Wins
+   * over `success` if both are set.
+   */
   error?: string;
 
   /** Green border, a check icon & this message in place of `description`. */
   success?: string;
 
-  /** Caps the value and draws the counter under the field. */
+  /**
+   * Caps the value and draws the counter under the field. Zero draws neither.
+   */
   maxLength?: number;
-  /** Corner radius. */
+  /**
+   * Corner radius. Inherits the nearest `Provider`; under one it does not take,
+   * `rounded`.
+   */
   shape?: (typeof SHAPES)[number];
   /** Called on every input event. */
   onChange?: (event: ChangeEvent<HTMLTextAreaElement>) => void;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

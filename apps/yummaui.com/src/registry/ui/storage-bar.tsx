@@ -26,7 +26,10 @@ export interface StorageCategory {
 }
 
 export interface StorageBarProps {
-  /** What fills the space, biggest first reads best. */
+  /**
+   * What fills the space, biggest first reads best. Each one's `label` and
+   * `value`, plus an optional `icon`. Up to five steps of the fill color.
+   */
   categories: StorageCategory[];
   /** The whole space, in `unit`. */
   max: number;
@@ -36,11 +39,21 @@ export interface StorageBarProps {
   label?: string;
   /** Names the empty part of the track in the legend. */
   rest?: string;
-  /** Corner radius on the card, the track and the icon tiles. */
+  /**
+   * Corner radius on the card, the track and the icon tiles, inherited from the
+   * nearest `Provider`.
+   */
   shape?: Shape;
-  /** The numbers counting up and the shares growing in when it first shows. */
+  /**
+   * The numbers counting up and the shares growing in when it first shows. Turn
+   * it off for a bar that is simply there; reduced motion does the same.
+   * Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

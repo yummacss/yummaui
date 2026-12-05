@@ -46,9 +46,15 @@ const ACTION =
   "d:f b:0 ai:c jc:c w:6 h:6 p:0 bg:transparent c:hint c:p h:c:label";
 
 export interface ComboboxProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
-  /** What to choose from. */
+  /**
+   * What to choose from. Same shape as Autocomplete's: `label` is matched and
+   * shown, `description` and `avatar` are optional.
+   */
   items: ComboboxItem[] | ComboboxGroup[];
   /** Field label above the input. */
   label?: ReactNode;
@@ -59,30 +65,55 @@ export interface ComboboxProps {
   description?: string;
   /** Placeholder text. */
   placeholder?: string;
-  /** Height and width of the input. */
+  /**
+   * Height and width of the input. The popup and the trigger column follow it.
+   */
   size?: Size;
-  /** Corner radius, applied to the input and the popup together. */
+  /**
+   * Corner radius, applied to the input and the popup together. Inherits the
+   * nearest `Provider`; under one it does not take, `rounded`.
+   */
   shape?: (typeof SHAPES)[number];
-  /** Allows more than one selection. */
+  /**
+   * Allows more than one selection. Choices become removable chips under the
+   * input.
+   */
   multiple?: boolean;
   /**
    * The selection on first render: one item's label, or an array of labels with
    * `multiple`.
    */
   defaultValue?: string | string[];
-  /** Adds a button that empties the selection. */
+  /**
+   * Adds a button that empties the selection. It appears with the first
+   * selection rather than with the prop, because an X on an empty field has
+   * nothing to do. Works alongside `multiple`, where it clears every chip.
+   */
   clearable?: boolean;
   /** Blocks interaction and dims the field. */
   disabled?: boolean;
-  /** Replaces the results with a loading row, for an async source. */
+  /**
+   * Replaces the results with a loading row, for an async source. The fetching
+   * itself is yours; this is only the state.
+   */
   loading?: boolean;
-  /** Fades the popup in and out. */
+  /**
+   * Fades the popup in and out. Turn it off for a static popup, or when the
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
   /** Shown when nothing matches. */
   emptyMessage?: string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

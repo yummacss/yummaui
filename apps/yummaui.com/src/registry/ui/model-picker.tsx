@@ -25,7 +25,7 @@ export interface ModelPickerProps {
   models: Model[];
   /** The model picked at the start. */
   defaultValue?: string;
-  /** Controlled pick. */
+  /** Controlled pick; pair it with `onValueChange`. */
   value?: string;
   /** Called with the picked model's id. */
   onValueChange?: (id: string) => void;
@@ -33,17 +33,33 @@ export interface ModelPickerProps {
   compact?: boolean;
   /** Trigger and list size together. */
   size?: Size;
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame.
+   */
   container?: HTMLElement | null;
-  /** Corner radius of the trigger and the list. */
+  /**
+   * Corner radius of the trigger and the list, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
   /** Blocks picking and dims the trigger. */
   disabled?: boolean;
-  /** Fades and scales the list in and out. */
+  /**
+   * Fades and scales the list in and out. Turn it off for a static list, or
+   * when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

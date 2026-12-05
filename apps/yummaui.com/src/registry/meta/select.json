@@ -23,7 +23,7 @@
           "label": "Kind"
         }
       ],
-      "description": "The choices."
+      "description": "The choices. `value` and `label` are required; `description`, `avatar` and `icon` are optional per option. The shape is fixed rather than generic because you own the file: data that does not fit is an edit to the option body, not an API."
     },
     {
       "name": "label",
@@ -45,7 +45,7 @@
     {
       "name": "defaultValue",
       "type": "string",
-      "description": "The option selected when you are not controlling it.",
+      "description": "The option selected when you are not controlling it. Pair `value` with `onValueChange` instead if you are.",
       "example": "modified"
     },
     {
@@ -57,7 +57,7 @@
       "name": "onValueChange",
       "type": "none",
       "typeName": "(value: string | null) => void",
-      "description": "Called with the newly selected value, or `null` if the selection was cleared."
+      "description": "Called with the newly selected value, or `null` if the selection was cleared; required when controlled."
     },
     {
       "name": "icon",
@@ -65,7 +65,7 @@
       "typeName": "ReactNode",
       "example": null,
       "exampleIcon": "IconArrowsSort",
-      "description": "A single icon fixed on the trigger, not per option."
+      "description": "A single icon fixed on the trigger, not per option. For the per-option kind, give an option an `avatar` instead."
     },
     {
       "name": "iconPosition",
@@ -75,7 +75,7 @@
         "trailing"
       ],
       "default": "leading",
-      "description": "Which side `icon` sits on."
+      "description": "Which side `icon` sits on. Trailing sits just before the chevron."
     },
     {
       "name": "compact",
@@ -97,7 +97,7 @@
         "lg"
       ],
       "default": "md",
-      "description": "Height and width of the trigger."
+      "description": "Height and width of the trigger. The popup follows it."
     },
     {
       "name": "shape",
@@ -108,7 +108,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius, applied to the trigger and the popup together."
+      "description": "Corner radius, applied to the trigger and the popup together, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -126,25 +126,25 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "Fades and scales the popup in and out."
+      "description": "Fades and scales the popup in and out. Turn it off for a static popup, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered."
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
     }
   ],
   "scene": [

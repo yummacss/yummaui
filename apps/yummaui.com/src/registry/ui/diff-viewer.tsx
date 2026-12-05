@@ -27,11 +27,17 @@ export interface DiffViewerProps {
    * Unchanged lines kept around each change; longer runs fold behind a button.
    */
   context?: number;
-  /** Corner radius of the frame. */
+  /** Corner radius of the frame, inherited from the nearest `Provider`. */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

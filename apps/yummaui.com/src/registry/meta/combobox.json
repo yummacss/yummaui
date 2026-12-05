@@ -27,7 +27,7 @@
           "description": "118 files"
         }
       ],
-      "description": "What to choose from."
+      "description": "What to choose from. Same shape as Autocomplete's: `label` is matched and shown, `description` and `avatar` are optional."
     },
     {
       "name": "label",
@@ -50,7 +50,7 @@
       "name": "multiple",
       "type": "boolean",
       "default": false,
-      "description": "Allows more than one selection.",
+      "description": "Allows more than one selection. Choices become removable chips under the input.",
       "example": true
     },
     {
@@ -67,7 +67,7 @@
       "name": "clearable",
       "type": "boolean",
       "default": true,
-      "description": "Adds a button that empties the selection."
+      "description": "Adds a button that empties the selection. It appears with the first selection rather than with the prop, because an X on an empty field has nothing to do. Works alongside `multiple`, where it clears every chip."
     },
     {
       "name": "emptyMessage",
@@ -84,7 +84,7 @@
         "lg"
       ],
       "default": "md",
-      "description": "Height and width of the input."
+      "description": "Height and width of the input. The popup and the trigger column follow it."
     },
     {
       "name": "shape",
@@ -94,7 +94,7 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius, applied to the input and the popup together."
+      "description": "Corner radius, applied to the input and the popup together. Inherits the nearest `Provider`; under one it does not take, `rounded`."
     },
     {
       "name": "disabled",
@@ -106,31 +106,31 @@
       "name": "loading",
       "type": "boolean",
       "default": false,
-      "description": "Replaces the results with a loading row, for an async source."
+      "description": "Replaces the results with a loading row, for an async source. The fetching itself is yours; this is only the state."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "Fades the popup in and out."
+      "description": "Fades the popup in and out. Turn it off for a static popup, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered."
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
     }
   ],
   "scene": [

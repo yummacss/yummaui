@@ -17,7 +17,7 @@
       "type": "none",
       "typeName": "number | number[]",
       "example": 120,
-      "description": "A single number for one thumb, or a two-item array for a range with two."
+      "description": "A single number for one thumb, or a two-item array for a range with two. Whichever shape you start with is the shape the slider keeps. It does not switch thumb count at runtime."
     },
     {
       "name": "value",
@@ -29,7 +29,7 @@
       "name": "onValueChange",
       "type": "none",
       "typeName": "(value: number | number[]) => void",
-      "description": "Called with the new value on every change."
+      "description": "Called with the new value on every change; required when controlled."
     },
     {
       "name": "min",
@@ -55,13 +55,13 @@
       "name": "formatValue",
       "type": "none",
       "typeName": "(value: number | number[]) => ReactNode",
-      "description": "How the value is shown beside the label."
+      "description": "How the value is shown beside the label. Defaults to `50%` for one thumb, `20 - 80` for a range; override for currency, units, or anything else."
     },
     {
       "name": "unit",
       "type": "string",
       "example": "px",
-      "description": "A unit after the value, such as `px`."
+      "description": "A unit after the value, such as `px`. The number reads bold and the unit quiet. Ignored when `formatValue` is set."
     },
     {
       "name": "marks",
@@ -83,7 +83,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius, applied to the track, the indicator and the thumb together."
+      "description": "Corner radius, applied to the track, the indicator and the thumb together, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -100,14 +100,14 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

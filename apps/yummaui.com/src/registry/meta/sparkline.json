@@ -15,7 +15,7 @@
     {
       "name": "width",
       "type": "number",
-      "description": "The drawing's width in pixels."
+      "description": "The drawing's width in pixels. Without it, the line fills its container."
     },
     {
       "name": "height",
@@ -32,7 +32,7 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

@@ -18,13 +18,13 @@
         "none",
         "rounded"
       ],
-      "description": "Corner radius of each keycap.",
+      "description": "Corner radius of each keycap, inherited from the nearest `Provider`.",
       "default": "rounded"
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes on each keycap, merged last so they win."
+      "description": "Extra classes on each keycap, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

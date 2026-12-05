@@ -28,16 +28,27 @@ const ARROW_PLACEMENT: Record<string, CSSProperties> = {
 const ARROW_HEIGHT = 6;
 
 export interface PopoverProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
-  /** The trigger's content, an icon usually. */
+  /**
+   * The trigger's content, an icon usually. Pair it with `triggerLabel` when
+   * there is no text.
+   */
   trigger?: ReactNode;
   /**
    * Your own element as the trigger, such as a link, an avatar or a picture, in
-   * place of the default one.
+   * place of the default one. It takes the trigger's behavior and none of its
+   * look; the focus outline and `className` merge onto its classes. An element
+   * that cannot take focus, like an `<img>`, needs `tabIndex={0}`.
    */
   render?: ReactElement<{ className?: string }>;
-  /** The trigger's `aria-label`. */
+  /**
+   * The trigger's `aria-label`. An icon-only trigger has no accessible name
+   * without it.
+   */
   triggerLabel?: string;
   /**
    * `icon` is a fixed square for a glyph alone; `label` gives the trigger room
@@ -48,34 +59,61 @@ export interface PopoverProps {
   title: string;
   /** The body text, wired up by Base UI's own Popover.Description. */
   description?: ReactNode;
-  /** Extra content below the description: a swatch grid, say. */
+  /**
+   * Extra content below the description: a swatch grid, say. Style it yourself.
+   */
   children?: ReactNode;
-  /** Which side of the trigger the popup opens on. */
+  /**
+   * Which side of the trigger the popup opens on. It flips automatically if
+   * there is no room.
+   */
   side?: Side;
   /** Gap between the trigger and the popup, or its arrow tip, in pixels. */
   sideOffset?: number;
-  /** A pointer notched into the popup's edge, aimed back at the trigger. */
+  /**
+   * A pointer notched into the popup's edge, aimed back at the trigger. It
+   * re-aims itself when `side` changes.
+   */
   arrow?: boolean;
-  /** Opens on hover as well as click. */
+  /**
+   * Opens on hover as well as click. Consider that a popup which opens on hover
+   * is hard to reach on touch.
+   */
   openOnHover?: boolean;
-  /** How long a hover must rest before the popup opens, in ms. */
+  /**
+   * How long a hover must rest before the popup opens, in ms. Ignored unless
+   * `openOnHover` is set.
+   */
   delay?: number;
   /**
    * Controlled open state, for closing the popup from inside `children` - after
-   * a selection, say.
+   * a selection, say. Uncontrolled (the default) if omitted.
    */
   open?: boolean;
   /** Called whenever the popup opens or closes, controlled or not. */
   onOpenChange?: (open: boolean) => void;
-  /** An X beside the title. */
+  /** An X beside the title. Clicking outside dismisses it either way. */
   showClose?: boolean;
-  /** Corner radius on the trigger and the popup. */
+  /**
+   * Corner radius on the trigger and the popup, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** The popup's scale-in. */
+  /**
+   * The popup's scale-in. Turn it off for an instant popup, or when the user
+   * has asked for reduced motion. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

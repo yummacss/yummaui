@@ -6,13 +6,13 @@
       "type": "none",
       "typeName": "ReactNode",
       "example": "Rename file",
-      "description": "The trigger button's label."
+      "description": "The trigger button's label. Leave it out when `open` opens it from code."
     },
     {
       "name": "render",
       "type": "none",
       "typeName": "ReactElement",
-      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one."
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
     },
     {
       "name": "triggerIcon",
@@ -41,7 +41,7 @@
     {
       "name": "open",
       "type": "boolean",
-      "description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row.",
+      "description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row. Uncontrolled (the default) if omitted.",
       "controlled": true,
       "handler": "onOpenChange"
     },
@@ -55,7 +55,7 @@
       "name": "header",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "Content above the title: an avatar and name block, say."
+      "description": "Content above the title: an avatar and name block, say. Centered in its own padded row."
     },
     {
       "name": "title",
@@ -74,7 +74,7 @@
       "name": "children",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "The body, below the description."
+      "description": "The body, below the description. Form fields and anything else go here. Style them yourself."
     },
     {
       "name": "cancelLabel",
@@ -86,13 +86,13 @@
       "name": "confirmLabel",
       "type": "string",
       "example": "Rename",
-      "description": "The confirming button's label."
+      "description": "The confirming button's label. No footer renders without this, so an informational dialog closes by its X alone."
     },
     {
       "name": "onConfirm",
       "type": "none",
       "typeName": "() => void",
-      "description": "Called when the confirm button is pressed."
+      "description": "Called when the confirm button is pressed. The dialog closes either way."
     },
     {
       "name": "showClose",
@@ -140,31 +140,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the popup and its buttons."
+      "description": "Corner radius on the popup and its buttons, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The backdrop's fade and the popup's scale-in."
+      "description": "The backdrop's fade and the popup's scale-in. Turn it off for an instant dialog, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered."
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
     }
   ],
   "scene": [

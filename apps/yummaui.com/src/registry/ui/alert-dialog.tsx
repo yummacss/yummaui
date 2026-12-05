@@ -17,18 +17,25 @@ const INTENT_BADGE: Record<Intent, string> = {
 };
 
 export interface AlertDialogProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
-  /** The trigger button's label. */
+  /**
+   * The trigger button's label. Leave it out when `open` opens it from code.
+   */
   trigger?: ReactNode;
   /**
    * Your own element as the trigger, such as a link, an avatar or a picture, in
-   * place of the default one.
+   * place of the default one. It takes the trigger's behavior and none of its
+   * look; the focus outline and `className` merge onto its classes. An element
+   * that cannot take focus, like an `<img>`, needs `tabIndex={0}`.
    */
   render?: ReactElement<{ className?: string }>;
   /**
    * Controlled open state, for opening it from code: a menu item, a keyboard
-   * shortcut or a list row.
+   * shortcut or a list row. Uncontrolled (the default) if omitted.
    */
   open?: boolean;
   /** Called whenever it opens or closes, controlled or not. */
@@ -42,7 +49,7 @@ export interface AlertDialogProps {
    * button can still open a destructive dialog.
    */
   triggerIntent?: Intent;
-  /** The glyph in the badge above the title. */
+  /** The glyph in the badge above the title. No badge renders without one. */
   icon?: ReactNode;
   /** Colors the badge and the confirm button together. */
   intent?: Intent;
@@ -54,22 +61,41 @@ export interface AlertDialogProps {
   cancelLabel?: string;
   /** The confirming button's label. */
   confirmLabel: string;
-  /** Called when the confirm button is pressed. */
+  /**
+   * Called when the confirm button is pressed. The dialog closes either way.
+   */
   onConfirm?: () => void;
-  /** The X in the corner. */
+  /**
+   * The X in the corner. The Cancel button remains either way, so turning this
+   * off never traps anyone.
+   */
   showClose?: boolean;
   /**
    * Padding and text size of the trigger and the popup's buttons, on the same
    * scale as Button, so a dialog matches the buttons beside it.
    */
   size?: Size;
-  /** Corner radius on the popup, the badge and the buttons. */
+  /**
+   * Corner radius on the popup, the badge and the buttons. `square` squares off
+   * the badge too. Inherits the nearest `Provider`.
+   */
   shape?: Shape;
-  /** The backdrop's fade and the popup's scale-in. */
+  /**
+   * The backdrop's fade and the popup's scale-in. Turn it off for an instant
+   * dialog, or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

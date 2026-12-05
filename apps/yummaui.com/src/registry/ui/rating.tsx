@@ -16,38 +16,71 @@ export interface RatingIcon {
 export interface RatingProps {
   /** Text above the stars. */
   label?: string;
-  /** How many marks to draw, and the top of the scale. */
+  /**
+   * How many marks to draw, and the top of the scale. Ignored when `icons` is
+   * set.
+   */
   max?: number;
-  /** A custom icon set, for a single-choice picker instead of N stars. */
+  /**
+   * A custom icon set, for a single-choice picker instead of N stars. When set,
+   * `value`/`defaultValue` index into it (0-based, `-1` for none) rather than
+   * counting filled stars, and `count` is ignored.
+   */
   icons?: RatingIcon[];
-  /** The rating on first render. */
+  /**
+   * The rating on first render; to control it, use `value` with
+   * `onValueChange`.
+   */
   defaultValue?: number;
   /** Controlled rating. */
   value?: number;
-  /** Called with the new rating. */
+  /**
+   * Called with the new rating. Pressing the current rating again clears it to
+   * 0.
+   */
   onValueChange?: (value: number) => void;
   /** Blocks interaction and dims the stars. */
   disabled?: boolean;
-  /** A rating that only reports one: an average, someone else's score. */
+  /**
+   * A rating that only reports one: an average, someone else's score. It draws
+   * at full strength and stays out of the tab order, announced once as a single
+   * value rather than as five controls. That is the difference from `disabled`,
+   * which dims, because it means "you could, but not now".
+   */
   readOnly?: boolean;
   /**
    * The pop each mark makes as it fills, and the press-scale under the pointer.
+   * Turn it off for static stars, or when the user has asked for reduced
+   * motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
-  /** Shown under the stars while nothing is selected. */
+  /**
+   * Shown under the stars while nothing is selected. Once a rating is set it
+   * reads `3 of 5`.
+   */
   emptyHint?: string;
   /**
    * A figure beside the marks rather than under them: an average, where the
    * marks round it.
    */
   score?: ReactNode;
-  /** Replaces the `3 of 5` readout under the marks. */
+  /**
+   * Replaces the `3 of 5` readout under the marks. A read-only average reports
+   * what it is an average of, which a count of filled stars cannot say.
+   */
   hint?: ReactNode;
   /** Extra content below the hint text, like a feedback field. */
   children?: ReactNode;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

@@ -11,7 +11,7 @@
       "name": "arrow",
       "type": "boolean",
       "default": true,
-      "description": "A pointer notched into the card's edge, aimed back at the trigger."
+      "description": "A pointer notched into the card's edge, aimed back at the trigger. It re-aims itself when the card flips to fit."
     },
     {
       "name": "trigger",
@@ -24,13 +24,13 @@
       "name": "render",
       "type": "none",
       "typeName": "ReactElement",
-      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one."
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
     },
     {
       "name": "defaultOpen",
       "type": "boolean",
       "default": false,
-      "description": "Starting state when you are not controlling it."
+      "description": "Starting state when you are not controlling it. Pair `open` with `onOpenChange` instead if you are."
     },
     {
       "name": "open",
@@ -43,7 +43,7 @@
       "name": "onOpenChange",
       "type": "none",
       "typeName": "(open: boolean) => void",
-      "description": "Called with the new state."
+      "description": "Called with the new state; required when controlled."
     },
     {
       "name": "shape",
@@ -54,31 +54,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the card."
+      "description": "Corner radius on the card, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The card's fade in/out."
+      "description": "The card's fade in/out. Turn it off for an instant appearance, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered."
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
     }
   ],
   "scene": [

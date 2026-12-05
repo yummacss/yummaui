@@ -16,21 +16,31 @@ export interface ToggleGroupProps {
   className?: string;
   /** The toggles. */
   children: ReactNode;
-  /** Corner radius of the container. */
+  /**
+   * Corner radius of the container. The toggles inside carry their own `shape`.
+   * Inherits the nearest `Provider`.
+   */
   shape?: Shape;
   /** Stacks the toggles and switches the arrow keys that move focus. */
   orientation?: Orientation;
-  /** More than one toggle can be pressed at a time. */
+  /**
+   * More than one toggle can be pressed at a time. Off by default, matching
+   * Base UI, so a group is single-choice unless you say otherwise.
+   */
   multiple?: boolean;
   /** Ignores interaction on every toggle in the group. */
   disabled?: boolean;
-  /** The pressed toggles, controlled. */
+  /** The pressed toggles, controlled; pair it with `onValueChange`. */
   value?: readonly string[];
   /** The pressed toggles on first render, uncontrolled. */
   defaultValue?: readonly string[];
   /** Called with the pressed values whenever they change. */
   onValueChange?: (value: string[]) => void;
-  /** The raised key sliding to the pressed toggle. */
+  /**
+   * The raised key sliding to the pressed toggle. Turn it off for an instant
+   * jump; reduced motion does the same. Not with `multiple`, where each pressed
+   * toggle draws its own key. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
 }
 

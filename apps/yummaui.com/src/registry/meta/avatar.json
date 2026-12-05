@@ -11,19 +11,19 @@
       "name": "src",
       "type": "string",
       "example": null,
-      "description": "The image."
+      "description": "The image. Leave it out, or let it fail, and the fallback takes over."
     },
     {
       "name": "name",
       "type": "string",
       "example": "Dut",
-      "description": "Alt text for the image, and the source of the initials when there is no image."
+      "description": "Alt text for the image, and the source of the initials when there is no image. Without it the fallback is a generic person icon."
     },
     {
       "name": "fallback",
       "type": "none",
       "example": "D",
-      "description": "What shows when there is no image, in place of the initials.",
+      "description": "What shows when there is no image, in place of the initials. Leave it empty for the initials, or for the person icon when there is no `name` either.",
       "typeName": "ReactNode"
     },
     {
@@ -37,20 +37,20 @@
       ],
       "default": "none",
       "example": "online",
-      "description": "A presence dot in the bottom right corner."
+      "description": "A presence dot in the bottom right corner. It carries meaning, so it is labelled for screen readers rather than left decorative."
     },
     {
       "name": "badge",
       "type": "boolean",
       "default": false,
-      "description": "A badge in the top right corner."
+      "description": "A badge in the top right corner. `status` takes the bottom right, so the two never collide and both can be on at once."
     },
     {
       "name": "badgeIcon",
       "type": "none",
       "typeName": "ReactNode",
       "example": null,
-      "description": "The badge's icon, in place of the verified check."
+      "description": "The badge's icon, in place of the verified check. Give it `w:100% h:100%` to fill the badge."
     },
     {
       "name": "badgeLabel",
@@ -72,7 +72,7 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

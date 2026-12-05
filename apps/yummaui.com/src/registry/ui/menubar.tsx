@@ -67,21 +67,40 @@ export interface MenubarMenu {
 }
 
 export interface MenubarProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
-  /** Each menu's `label`, its `items`, and an optional `disabled`. */
+  /**
+   * Each menu's `label`, its `items`, and an optional `disabled`. Every menu
+   * owns its own open state, so opening one closes the last.
+   */
   menus: MenubarMenu[];
   /**
-   * Corner radius on the bar, its buttons, the popups and their items together.
+   * Corner radius on the bar, its buttons, the popups and their items together,
+   * inherited from the nearest `Provider`.
    */
   shape?: Shape;
-  /** Draws each item's icon. */
+  /**
+   * Draws each item's icon. `false` drops them, so every row shows its label
+   * alone.
+   */
   showIcons?: boolean;
-  /** Which end of an item its `icon` sits at. */
+  /**
+   * Which end of an item its `icon` sits at. A `shortcut` always trails
+   * regardless.
+   */
   iconPosition?: IconPosition;
-  /** The popups' fade in/out. */
+  /**
+   * The popups' fade in/out. Turn it off for instant menus, or when the user
+   * has asked for reduced motion. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

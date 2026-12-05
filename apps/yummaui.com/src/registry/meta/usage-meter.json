@@ -32,18 +32,18 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the card and the bar."
+      "description": "Corner radius of the card and the bar, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The bar's fill and the value's roll as it changes."
+      "description": "The bar's fill and the value's roll as it changes. Turn it off for a meter that jumps; reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

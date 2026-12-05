@@ -30,10 +30,14 @@ export interface TabItem {
 export interface TabsProps {
   /**
    * Each tab's `value` and `label`, plus optional `icon`, `iconOnly`, `count`,
-   * `disabled` and `panel`.
+   * `disabled` and `panel`. `label` stays the accessible name when `iconOnly`
+   * hides it.
    */
   items: TabItem[];
-  /** The tab selected on first render. */
+  /**
+   * The tab selected on first render. Falls back to the first item. Pair
+   * `value` with `onValueChange` instead if you are controlling it.
+   */
   defaultValue?: string;
   /** Controlled selection. */
   value?: string;
@@ -46,17 +50,36 @@ export interface TabsProps {
   orientation?: Orientation;
   /** Tab padding and label size together. */
   size?: Size;
-  /** Corner radius on the track and the tabs. */
+  /**
+   * Corner radius on the track and the tabs. `pill` steps down to `rounded`
+   * when `orientation` is vertical: a capsule resolves its radius against the
+   * narrow axis, so the track becomes a blob and the selected tab's indicator
+   * is clipped to the curve. Inherits the nearest `Provider`.
+   */
   shape?: Shape;
-  /** Draws each tab's icon. */
+  /**
+   * Draws each tab's icon. `false` drops them, so every tab shows its label,
+   * including one set to `iconOnly`.
+   */
   showIcons?: boolean;
-  /** Which end of a tab its `icon` sits at. */
+  /** Which end of a tab its `icon` sits at. Ignored when `iconOnly` is set. */
   iconPosition?: IconPosition;
-  /** The indicator's slide between tabs. */
+  /**
+   * The indicator's slide between tabs. Turn it off for an instant jump, or
+   * when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
   /**
    * Panels of your own, from Base UI's `Tabs.Panel`, after the list in the same

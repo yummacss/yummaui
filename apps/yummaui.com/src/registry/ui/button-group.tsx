@@ -34,18 +34,28 @@ export interface ButtonGroupProps {
   className?: string;
   /** The buttons, spaced and rounded as one control. */
   children: ReactNode;
-  /** Corner radius of the group. */
+  /** Corner radius of the group, inherited from the nearest `Provider`. */
   shape?: Shape;
-  /** Draws a rule between each pair of buttons. */
+  /**
+   * Draws a rule between each pair of buttons. Turn it off when the buttons
+   * already carry their own edges.
+   */
   separated?: boolean;
   /** Buttons share the full width instead of sizing to their labels. */
   stretch?: boolean;
-  /** Draws each button's icon. */
+  /**
+   * Draws each button's icon. `false` drops them, so every button shows its
+   * label alone.
+   */
   showIcons?: boolean;
-  /** Which end the icon sits at, on every button that has one. */
+  /**
+   * Which end the icon sits at, on every button that has one. Unset, each
+   * button keeps its own.
+   */
   iconPosition?: IconSide;
   /**
-   * Draws each button's icon alone, keeping its label as the accessible name.
+   * Draws each button's icon alone, keeping its label as the accessible name. A
+   * button without an icon keeps its label.
    */
   iconOnly?: boolean;
 }

@@ -7,23 +7,38 @@ import { merge } from "yummacss/merge";
 import { RADIUS, type Shape, useShape, Scroll } from "./style";
 
 export interface ResizablePanelsProps {
-  /** The panels, one per child, with a handle between each pair. */
+  /**
+   * The panels, one per child, with a handle between each pair. A child can be
+   * another `ResizablePanels` to split the other way.
+   */
   children: ReactNode;
   /** Side by side, or stacked top to bottom. */
   orientation?: "horizontal" | "vertical";
-  /** Each panel's starting size in percent, in order. */
+  /**
+   * Each panel's starting size in percent, in order. Shares out evenly without
+   * it.
+   */
   defaultSizes?: number[];
   /** The smallest a panel can get, in percent. */
   minSize?: number;
   /** Draws a small knob on each handle, so it reads as something to drag. */
   grip?: boolean;
-  /** Draws the border and corners. */
+  /**
+   * Draws the border and corners. `false` for a group inside another, which
+   * already has them.
+   */
   bordered?: boolean;
-  /** Corner radius of the frame. */
+  /** Corner radius of the frame, inherited from the nearest `Provider`. */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

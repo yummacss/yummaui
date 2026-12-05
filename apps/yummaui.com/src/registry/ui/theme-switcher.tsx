@@ -50,17 +50,18 @@ function isTheme(value: unknown): value is Theme {
 }
 
 export interface ThemeSwitcherProps {
-  /** The picked theme, controlled. */
+  /** The picked theme, controlled; pair it with `onValueChange`. */
   value?: Theme;
   /** The theme picked on first render, uncontrolled. */
   defaultValue?: Theme;
   /**
    * Called with the theme whenever it changes, and once with a remembered one.
+   * Applying it, a class or an attribute on the page, is yours to do.
    */
   onValueChange?: (value: Theme) => void;
   /**
    * Remembers the choice in `localStorage` under this key and restores it on
-   * the next visit.
+   * the next visit. Leave it out and nothing is stored.
    */
   storageKey?: string;
   /**
@@ -68,19 +69,35 @@ export interface ThemeSwitcherProps {
    * System, Light, Dark on each press, showing the current one.
    */
   variant?: Variant;
-  /** Draws the icons alone, keeping each label as its accessible name. */
+  /**
+   * Draws the icons alone, keeping each label as its accessible name. Ignored
+   * by `cycle`.
+   */
   iconOnly?: boolean;
   /** Height of the track and its options, or of the `cycle` button. */
   size?: Size;
-  /** Corner radius of the track and of the key that slides on it. */
+  /**
+   * Corner radius of the track and of the key that slides on it, inherited from
+   * the nearest `Provider`.
+   */
   shape?: Shape;
   /** Blocks every option and dims the control. */
   disabled?: boolean;
-  /** The raised key sliding to the picked option. */
+  /**
+   * The raised key sliding to the picked option. Turn it off for an instant
+   * jump; reduced motion does the same. On `cycle`, the new icon turning in.
+   * Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

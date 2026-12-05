@@ -27,18 +27,18 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "The corners of each chip & of the icon tile inside it."
+      "description": "The corners of each chip & of the icon tile inside it, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The icons pop in one after another as the heading first renders."
+      "description": "The icons pop in one after another as the heading first renders. Turn it off for a heading that is simply there, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

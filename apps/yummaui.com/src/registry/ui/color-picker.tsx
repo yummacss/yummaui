@@ -102,27 +102,52 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 export interface ColorPickerProps {
   /** Text above the picker. */
   label?: string;
-  /** The color, as a hex like `#5b4bdb`. */
+  /**
+   * The color, as a hex like `#5b4bdb`. Controlled; pair with `onValueChange`.
+   */
   value?: string;
-  /** The color it starts on when uncontrolled. */
+  /**
+   * The color it starts on when uncontrolled. Without one, the middle shade of
+   * a violet.
+   */
   defaultValue?: string;
   /** Called with the new hex whenever the color changes. */
   onValueChange?: (value: string) => void;
-  /** Shown in place, or behind a swatch button that opens it. */
+  /**
+   * `inline` shows a hue slider, nine shades and a hex field in place.
+   * `popover` puts any color behind a swatch button: a saturation and
+   * brightness area, a hue slider, a hex field and `swatches`.
+   */
   variant?: Variant;
-  /** Colors one press away, under the hex field. */
+  /** Colors one press away, under the hex field. Popover only. */
   swatches?: string[];
-  /** An opacity slider under the hue slider. */
+  /**
+   * An opacity slider under the hue slider. Below 100% the value carries two
+   * more hex digits, as in `#5b4bdb80`. Popover only.
+   */
   opacity?: boolean;
   /** Blocks every part of the picker & dims it. */
   disabled?: boolean;
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
-  /** Corner radius of the shades, the field & the swatch. */
+  /**
+   * Corner radius of the shades, the field & the swatch, inherited from the
+   * nearest `Provider`.
+   */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

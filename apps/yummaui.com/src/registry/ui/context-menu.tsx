@@ -59,29 +59,57 @@ export type ContextMenuItem =
   | ContextMenuSubmenu;
 
 export interface ContextMenuProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
   /** The right-clickable tile's label, such as a file name. */
   trigger: ReactNode;
   /** A glyph in a well above the label, such as the file's type. */
   triggerIcon?: ReactNode;
-  /** The rows: actions, separators, groups, checkboxes, radios and submenus. */
+  /**
+   * A discriminated union. `{ label }` is a plain action (plus optional `icon`,
+   * `shortcut`, `destructive`, `disabled`, `onClick`). `{ type: "separator" }`
+   * divides. `{ type: "group", label?, items }` wraps a `role="group"` block
+   * under a heading. `{ type: "checkbox", label, checked, onCheckedChange }`
+   * and `{ type: "radio", value, onValueChange, options }` are the stateful
+   * kinds. `{ type: "submenu", label, items }` nests, recursively.
+   */
   items: ContextMenuItem[];
-  /** Corner radius on the trigger, popup and items together. */
+  /**
+   * Corner radius on the trigger, popup and items together, inherited from the
+   * nearest `Provider`.
+   */
   shape?: Shape;
-  /** Draws each action's icon. */
+  /**
+   * Draws each action's icon. `false` drops them, so every row shows its label
+   * alone.
+   */
   showIcons?: boolean;
-  /** Which end of an item its `icon` sits at. */
+  /**
+   * Which end of an item its `icon` sits at. A `shortcut` always trails
+   * regardless.
+   */
   iconPosition?: IconPosition;
   /** Blocks the menu from opening at all & dims the trigger. */
   disabled?: boolean;
-  /** Controlled state. */
+  /**
+   * Controlled state. There is no `defaultOpen` - a context menu that starts
+   * open before anyone right-clicks was never demonstrated & makes no sense.
+   */
   open?: boolean;
-  /** Called with the new state. */
+  /** Called with the new state; required when controlled. */
   onOpenChange?: (open: boolean) => void;
-  /** The popup's fade in/out. */
+  /**
+   * The popup's fade in/out. Turn it off for an instant appearance, or when the
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

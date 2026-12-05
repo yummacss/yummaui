@@ -5,7 +5,7 @@
       "name": "label",
       "type": "string",
       "example": "Keep deleted files for",
-      "description": "Text above the control."
+      "description": "Text above the control. Also a scrub area: drag left or right on it to change the value."
     },
     {
       "name": "description",
@@ -16,7 +16,7 @@
     {
       "name": "error",
       "type": "string",
-      "description": "Red border & this message in place of `description`."
+      "description": "Red border & this message in place of `description`. Wins over `success` if both are set."
     },
     {
       "name": "success",
@@ -27,17 +27,17 @@
       "name": "defaultValue",
       "type": "number",
       "example": 30,
-      "description": "Starting value when you are not controlling it."
+      "description": "Starting value when you are not controlling it. Pair `value` with `onValueChange` instead if you are."
     },
     {
       "name": "min",
       "type": "number",
-      "description": "Lower bound."
+      "description": "Lower bound. The decrement button disables at it."
     },
     {
       "name": "max",
       "type": "number",
-      "description": "Upper bound."
+      "description": "Upper bound. The increment button disables at it."
     },
     {
       "name": "step",
@@ -54,7 +54,7 @@
         "lg"
       ],
       "default": "md",
-      "description": "Height of the buttons and the input together."
+      "description": "Height of the buttons and the input together. The icon inside the buttons grows only at `lg`."
     },
     {
       "name": "shape",
@@ -65,7 +65,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the group's outer edges."
+      "description": "Corner radius on the group's outer edges, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -83,19 +83,19 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "Rolls the value when a step changes it, only the digits that differ moving."
+      "description": "Rolls the value when a step changes it, only the digits that differ moving. Typing changes it in place, and reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline, drawn around the input and both buttons together."
+      "description": "The focus outline, drawn around the input and both buttons together. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it; write them with `fw:`, since the group draws it while anything inside has focus. Removing it outright and putting nothing back fails WCAG 2.4.7."
     }
   ],
   "scene": [

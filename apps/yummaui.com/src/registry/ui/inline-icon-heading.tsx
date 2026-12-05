@@ -44,11 +44,21 @@ export interface InlineIconHeadingProps {
   parts?: InlineIconHeadingPart[];
   /** Text size of the whole heading; the chips scale with it. */
   size?: Size;
-  /** The corners of each chip & of the icon tile inside it. */
+  /**
+   * The corners of each chip & of the icon tile inside it, inherited from the
+   * nearest `Provider`.
+   */
   shape?: Shape;
-  /** The icons pop in one after another as the heading first renders. */
+  /**
+   * The icons pop in one after another as the heading first renders. Turn it
+   * off for a heading that is simply there, or when the user has asked for
+   * reduced motion. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

@@ -43,11 +43,21 @@ export interface AlertProps {
   onDismiss?: () => void;
   /** What the close button says to a screen reader. */
   dismissLabel?: string;
-  /** Corner radius of the alert & its tile. */
+  /**
+   * Corner radius of the alert & its tile, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

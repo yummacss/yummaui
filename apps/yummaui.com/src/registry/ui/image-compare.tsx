@@ -13,19 +13,25 @@ export interface ImageCompareProps {
   after: string;
   /** What both pictures show, for screen readers. */
   alt: string;
-  /** The label over the left side. */
+  /** The label over the left side. `""` drops it. */
   beforeLabel?: string;
-  /** The label over the right side. */
+  /** The label over the right side. `""` drops it. */
   afterLabel?: string;
   /** Where the divider starts, in percent from the left. */
   defaultPosition?: number;
   /** The frame's width over its height, such as `16 / 10`. */
   aspectRatio?: string;
-  /** Corner radius of the frame. */
+  /** Corner radius of the frame, inherited from the nearest `Provider`. */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

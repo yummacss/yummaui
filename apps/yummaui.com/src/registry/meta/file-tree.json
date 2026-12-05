@@ -15,7 +15,7 @@
         "Videos/holiday.mov",
         "notes.txt"
       ],
-      "description": "Every file by its path, `Documents/budget.xlsx`."
+      "description": "Every file by its path, `Documents/budget.xlsx`. Folders come from the paths; end one with `/` for an empty folder."
     },
     {
       "name": "label",
@@ -37,7 +37,7 @@
       "type": "string",
       "example": "Documents/budget.xlsx",
       "controlled": true,
-      "description": "The row picked on first render, by path."
+      "description": "The row picked on first render, by path. Pair `selected` with `onSelectedChange` instead if you are controlling it."
     },
     {
       "name": "selected",
@@ -61,25 +61,25 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the tree and on each row."
+      "description": "Corner radius on the tree and on each row, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The chevron's turn and the folder's open and close."
+      "description": "The chevron's turn and the folder's open and close. Turn it off for an instant tree, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

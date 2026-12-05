@@ -51,7 +51,7 @@
       "name": "levels",
       "type": "none",
       "typeName": "GaugeLevels",
-      "description": "What each level is called under the gauge, so color is never the only sign of one."
+      "description": "What each level is called under the gauge, so color is never the only sign of one. Shown only with `warning` or `danger`."
     },
     {
       "name": "intent",
@@ -64,7 +64,7 @@
         "danger"
       ],
       "default": "neutral",
-      "description": "What the reading means when no threshold applies."
+      "description": "What the reading means when no threshold applies. A threshold that is reached takes its place."
     },
     {
       "name": "size",
@@ -81,12 +81,12 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The arc sweeping in and the value counting up."
+      "description": "The arc sweeping in and the value counting up when it first shows, then the arc settling and the value rolling when it changes. Turn it off for a gauge that is simply there; reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

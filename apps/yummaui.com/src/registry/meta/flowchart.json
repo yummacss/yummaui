@@ -34,25 +34,25 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the canvas, the steps and the bar."
+      "description": "Corner radius of the canvas, the steps and the bar, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "A dragged step lifting and the running dash flowing."
+      "description": "A dragged step lifting and the running dash flowing. Reduced motion turns both off. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes on the canvas, where its height goes, merged last so they win."
+      "description": "Extra classes on the canvas, where its height goes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

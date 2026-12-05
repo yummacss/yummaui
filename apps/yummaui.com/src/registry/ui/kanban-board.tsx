@@ -40,11 +40,20 @@ export interface KanbanBoardProps {
   onColumnsChange?: (columns: KanbanColumn[]) => void;
   /** Shows how many cards each column holds. */
   counts?: boolean;
-  /** Corner radius of the columns and cards. */
+  /**
+   * Corner radius of the columns and cards, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

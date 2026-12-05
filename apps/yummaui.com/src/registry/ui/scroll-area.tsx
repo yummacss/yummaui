@@ -11,13 +11,27 @@ const SHAPES = ["none", "rounded"] as const;
 export interface ScrollAreaProps {
   /** What scrolls. */
   children?: ReactNode;
-  /** Corner radius on the focus outline. */
+  /**
+   * Corner radius on the focus outline. Inherits the nearest `Provider`; under
+   * `pill`, `rounded`.
+   */
   shape?: (typeof SHAPES)[number];
-  /** The scrollbar fading in while you hover or scroll. */
+  /**
+   * The scrollbar fading in while you hover or scroll. Turn it off for a
+   * scrollbar that is simply there, or when the user has asked for reduced
+   * motion. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes on the area, merged last so they win. */
+  /**
+   * Extra classes on the area, folded in last by `merge`, so they replace the
+   * component's own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

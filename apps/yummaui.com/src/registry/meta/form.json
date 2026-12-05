@@ -11,12 +11,12 @@
       "name": "onSubmit",
       "type": "none",
       "typeName": "( values: Record<string, unknown>, ) => Errors | void | Promise<Errors | void>",
-      "description": "Called with every named field's value once the browser's own checks pass."
+      "description": "Called with every named field's value once the browser's own checks pass. Return errors by field name to show them under those fields."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

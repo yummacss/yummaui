@@ -47,7 +47,10 @@ const ICON_SIZES: Record<Size, string> = {
 
 export interface NumberFieldProps
   extends Omit<ComponentProps<typeof NumberField.Root>, "className" | "id"> {
-  /** Text above the control. */
+  /**
+   * Text above the control. Also a scrub area: drag left or right on it to
+   * change the value.
+   */
   label?: string;
 
   /**
@@ -58,22 +61,41 @@ export interface NumberFieldProps
 
   /** A line under the control, for context on what the number means. */
   description?: string;
-  /** Red border & this message in place of `description`. */
+  /**
+   * Red border & this message in place of `description`. Wins over `success` if
+   * both are set.
+   */
   error?: string;
   /** Green border & this message in place of `description`. */
   success?: string;
-  /** Height of the buttons and the input together. */
+  /**
+   * Height of the buttons and the input together. The icon inside the buttons
+   * grows only at `lg`.
+   */
   size?: Size;
-  /** Corner radius on the group's outer edges. */
+  /**
+   * Corner radius on the group's outer edges, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
 
   /**
    * Rolls the value when a step changes it, only the digits that differ moving.
+   * Typing changes it in place, and reduced motion does the same. Inherits the
+   * nearest `Provider`.
    */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline, drawn around the input and both buttons together. */
+  /**
+   * The focus outline, drawn around the input and both buttons together. `true`
+   * draws it, `false` removes it, and a string of Yumma CSS utilities restyles
+   * it; write them with `fw:`, since the group draws it while anything inside
+   * has focus. Removing it outright and putting nothing back fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

@@ -22,13 +22,13 @@
           "content": "Yes. Files you keep offline open without a connection and sync when you are back."
         }
       ],
-      "description": "Each item's `value`, `title`, `content` and optional `disabled`."
+      "description": "Each item's `value`, `title`, `content` and optional `disabled`. `value` is what `defaultValue`/`value` reference to control which items are open."
     },
     {
       "name": "separated",
       "type": "boolean",
       "default": true,
-      "description": "Draws a rule between each pair of items."
+      "description": "Draws a rule between each pair of items. Only visible on the `default` variant."
     },
     {
       "name": "indicatorPosition",
@@ -44,7 +44,7 @@
       "name": "multiple",
       "type": "boolean",
       "default": false,
-      "description": "Allow more than one item open at once."
+      "description": "Allow more than one item open at once. Off keeps opening one item closed the rest."
     },
     {
       "name": "defaultValue",
@@ -53,7 +53,7 @@
       "example": [
         "trash"
       ],
-      "description": "Which items start open, by `value`."
+      "description": "Which items start open, by `value`; to control it, use `value` with `onValueChange`."
     },
     {
       "name": "value",
@@ -65,7 +65,7 @@
       "name": "onValueChange",
       "type": "none",
       "typeName": "(value: string[]) => void",
-      "description": "Called with the new open items."
+      "description": "Called with the new open items; required when controlled."
     },
     {
       "name": "variant",
@@ -77,7 +77,7 @@
         "subtle"
       ],
       "default": "default",
-      "description": "How the items are set apart: a divided list, boxes, a left rule or a filled open item."
+      "description": "`default` is a plain list divided by `separator`. `bordered` boxes each item. `ghost` marks the open item with a left border. `subtle` fills the open item's background."
     },
     {
       "name": "shape",
@@ -87,25 +87,25 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius on `bordered` items."
+      "description": "Corner radius on `bordered` items. The other variants use a fixed radius, since no shape was ever paired with them. Inherits the nearest `Provider`; under one it does not take, `rounded`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The icon's rotation & the panel's height/opacity animation."
+      "description": "The icon's rotation & the panel's height/opacity animation. Turn it off for an instant expand/collapse, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

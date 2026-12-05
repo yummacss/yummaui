@@ -5,19 +5,19 @@
       "name": "label",
       "type": "none",
       "example": "File name",
-      "description": "Text above the control.",
+      "description": "Text above the control. `Field.Root` and `Field.Label` associate it automatically, so no `id`/`htmlFor` bookkeeping is needed.",
       "typeName": "string"
     },
     {
       "name": "description",
       "type": "string",
-      "description": "A line under the control, for format or context.",
+      "description": "A line under the control, for format or context. Replaced by `error` or `success` when either is set.",
       "example": "Letters, numbers and dashes. No spaces."
     },
     {
       "name": "error",
       "type": "string",
-      "description": "Red border, a warning icon & this message in place of `description`."
+      "description": "Red border, a warning icon & this message in place of `description`. Wins over `success` if both are set."
     },
     {
       "name": "success",
@@ -30,7 +30,7 @@
       "typeName": "ReactNode",
       "example": null,
       "exampleIcon": "IconFile",
-      "description": "A glyph inside the control, before the text."
+      "description": "Any icon. It is positioned over the control, so pass the glyph and nothing else. Hidden once `error` or `success` is set, which claim the trailing slot for their own icon."
     },
     {
       "name": "iconPosition",
@@ -52,7 +52,7 @@
       "name": "prefixNode",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "Static content flush against the control's leading edge, like a URL scheme."
+      "description": "Static content flush against the control's leading edge, like a URL scheme. Mutually exclusive with `icon`/`suffix` in practice: each claims the same row."
     },
     {
       "name": "suffix",
@@ -70,19 +70,19 @@
       "name": "type",
       "type": "string",
       "default": "text",
-      "description": "Native input type."
+      "description": "Native input type. For a password field with a visibility toggle, see the Password recipe rather than `type=\"password\"` here."
     },
     {
       "name": "revealable",
       "type": "boolean",
       "default": false,
-      "description": "Adds a trailing button that shows and hides the value, for password fields."
+      "description": "Adds a trailing button that shows and hides the value, for password fields. Always trailing and always interactive, so it overrides `iconPosition` and `icon`."
     },
     {
       "name": "invalid",
       "type": "boolean",
       "default": false,
-      "description": "A red border with no message, such as while Form marks a failed submit."
+      "description": "A red border with no message, such as while Form marks a failed submit. `error` also shows its text."
     },
     {
       "name": "size",
@@ -104,7 +104,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius."
+      "description": "Corner radius, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -121,14 +121,14 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

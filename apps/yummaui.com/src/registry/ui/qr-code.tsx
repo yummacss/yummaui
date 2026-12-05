@@ -40,22 +40,31 @@ export interface QrCodeProps {
    * scan.
    */
   showValue?: boolean;
-  /** How each module is drawn. */
+  /** How each module is drawn. Square reads at the smallest sizes. */
   modules?: Modules;
   /**
    * How much of the code can be covered and still read: `L` 7%, `M` 15%, `Q`
-   * 25%, `H` 30%.
+   * 25%, `H` 30%. An `icon` raises it to `H`.
    */
   level?: Level;
   /** A glyph in the middle, on a dark key, such as your app's mark. */
   icon?: ReactNode;
   /** The tile's width: 128, 192 or 256 pixels. */
   size?: Size;
-  /** Corner radius of the tile and the three eyes. */
+  /**
+   * Corner radius of the tile and the three eyes, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** The modules popping in from the middle when the value changes. */
+  /**
+   * The modules popping in from the middle when the value changes. Reduced
+   * motion turns it off. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

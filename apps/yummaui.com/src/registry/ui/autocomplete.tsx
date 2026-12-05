@@ -30,11 +30,21 @@ const ICON_PADDING: Record<IconSide, string> = {
 };
 
 export interface AutocompleteProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
-  /** What to search. */
+  /**
+   * What to search. `label` is matched and shown; `description` and `avatar`
+   * are optional. The shape is fixed rather than generic because you own the
+   * file: data that does not fit is an edit to the item body, not an API.
+   */
   items: AutocompleteItem[] | AutocompleteGroup[];
-  /** Field label above the input. */
+  /**
+   * Field label above the input. Leave it out and the input is described by its
+   * placeholder alone.
+   */
   label?: ReactNode;
   /**
    * A line under the input, for what the field expects rather than a
@@ -43,34 +53,56 @@ export interface AutocompleteProps {
   description?: string;
   /** Placeholder text. */
   placeholder?: string;
-  /** Height and width of the input. */
+  /**
+   * Height and width of the input. The popup matches it, or it reads as a
+   * different control.
+   */
   size?: Size;
-  /** Corner radius, applied to the input and the popup together. */
+  /**
+   * Corner radius, applied to the input and the popup together, inherited from
+   * the nearest `Provider`.
+   */
   shape?: Shape;
-  /** A glyph inside the input, before the text. */
+  /**
+   * Any icon. It is positioned over the input and the text is padded around it,
+   * so pass the glyph and nothing else.
+   */
   icon?: ReactNode;
   /** Which end `icon` sits at. */
   iconPosition?: IconSide;
   /** Blocks interaction and dims the field. */
   disabled?: boolean;
-  /** Replaces the results with a loading row, for an async source. */
+  /**
+   * Replaces the results with a loading row, for an async source. The fetching
+   * itself is yours; this is only the state.
+   */
   loading?: boolean;
   /**
    * Highlights the first match as you type, so Enter takes it without an arrow
    * key first.
    */
   autoHighlight?: boolean;
-  /** Cap on how many matches are listed. */
+  /** Cap on how many matches are listed. `0` lists them all. */
   limit?: number;
-  /** Fades the popup in and out. */
+  /**
+   * Fades the popup in and out. Turn it off for a static popup, or when the
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
   /** Shown when nothing matches. */
   emptyMessage?: string;
   /** Called with the text as it is typed. */
   onQueryChange?: (value: string) => void;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

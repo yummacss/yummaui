@@ -28,24 +28,33 @@ export interface SortableListItem {
 export interface SortableListProps {
   /** The rows, top to bottom. */
   defaultItems?: SortableListItem[];
-  /** Controlled order. */
+  /** Controlled order; pair it with `onItemsChange`. */
   items?: SortableListItem[];
   /** Called with the new order after a drop. */
   onItemsChange?: (items: SortableListItem[]) => void;
   /**
    * Drag by the grip alone, which leaves the rest of the row free for buttons
-   * and links.
+   * and links. `false` lets the whole row drag.
    */
   handle?: boolean;
   /** Numbers each row by its place. */
   numbered?: boolean;
   /** Names the list for screen readers. */
   ariaLabel?: string;
-  /** Corner radius of the list and its rows. */
+  /**
+   * Corner radius of the list and its rows, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

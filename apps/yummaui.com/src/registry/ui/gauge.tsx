@@ -54,16 +54,27 @@ export interface GaugeProps {
   danger?: number;
   /**
    * What each level is called under the gauge, so color is never the only sign
-   * of one.
+   * of one. Shown only with `warning` or `danger`.
    */
   levels?: GaugeLevels;
-  /** What the reading means when no threshold applies. */
+  /**
+   * What the reading means when no threshold applies. A threshold that is
+   * reached takes its place.
+   */
   intent?: Intent;
   /** Width of the gauge, with the type scaled to match. */
   size?: Size;
-  /** The arc sweeping in and the value counting up. */
+  /**
+   * The arc sweeping in and the value counting up when it first shows, then the
+   * arc settling and the value rolling when it changes. Turn it off for a gauge
+   * that is simply there; reduced motion does the same. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

@@ -26,19 +26,24 @@ export interface StatProps {
   /** Which way the change went, which picks its arrow. */
   direction?: "up" | "down";
   /**
-   * Whether the change is good news: `positive` reads green, `negative` red.
+   * Whether the change is good news: `positive` reads green, `negative` red. A
+   * rise in churn is `negative` though it goes up.
    */
   intent?: Intent;
   /** A trend line under the number, oldest value first. */
   trend?: number[];
-  /** Corner radius of the card. */
+  /** Corner radius of the card, inherited from the nearest `Provider`. */
   shape?: Shape;
   /**
    * Rolls the value and the change when they change, only the digits that
-   * differ moving.
+   * differ moving. Reduced motion changes them at once. Inherits the nearest
+   * `Provider`.
    */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

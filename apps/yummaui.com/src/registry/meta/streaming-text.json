@@ -4,7 +4,7 @@
     {
       "name": "text",
       "type": "string",
-      "description": "The text so far."
+      "description": "The text so far. Each new word fades in as the text grows."
     },
     {
       "name": "streaming",
@@ -33,12 +33,12 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The words' fade."
+      "description": "The words' fade. Turn it off for text that appears at once, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

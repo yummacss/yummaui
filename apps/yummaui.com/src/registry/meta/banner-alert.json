@@ -43,19 +43,19 @@
         "rounded"
       ],
       "default": "rounded",
-      "description": "Corner radius of the strip and its dismiss button."
+      "description": "Corner radius of the strip and its dismiss button. Inherits the nearest `Provider`; under one it does not take, `rounded`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

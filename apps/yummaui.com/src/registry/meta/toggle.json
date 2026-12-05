@@ -18,13 +18,13 @@
     {
       "name": "label",
       "type": "string",
-      "description": "Text after the icon."
+      "description": "Text after the icon. With it the toggle grows to fit its label instead of staying a square, and the label is its accessible name."
     },
     {
       "name": "defaultPressed",
       "type": "boolean",
       "default": false,
-      "description": "Starting state when you are not controlling it.",
+      "description": "Starting state when you are not controlling it. Pair `pressed` with `onPressedChange` instead if you are.",
       "controlled": true
     },
     {
@@ -38,18 +38,18 @@
       "name": "onPressedChange",
       "type": "none",
       "typeName": "(pressed: boolean) => void",
-      "description": "Called with the new state."
+      "description": "Called with the new state; required when controlled."
     },
     {
       "name": "value",
       "type": "string",
-      "description": "Identifies this toggle inside a `ToggleGroup`."
+      "description": "Identifies this toggle inside a `ToggleGroup`. When set, Base UI derives `pressed` from the group's own value array, and the pressed toggle draws as a raised chip on the group's track."
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "example": "Toggle theme",
-      "description": "The accessible name when there is no `label`."
+      "description": "The accessible name when there is no `label`. An icon-only toggle has no visible text, so set it every time."
     },
     {
       "name": "size",
@@ -70,31 +70,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius."
+      "description": "Corner radius, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "default": false,
-      "description": "Blocks the press and marks the control."
+      "description": "Blocks the press and marks the control. The pressed state stays legible, so a disabled toggle still reports its value."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The press-scale animation."
+      "description": "The press-scale animation. Turn it off for an instant press, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

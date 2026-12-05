@@ -26,11 +26,13 @@ export interface SliderProps {
   description?: string;
   /**
    * A single number for one thumb, or a two-item array for a range with two.
+   * Whichever shape you start with is the shape the slider keeps. It does not
+   * switch thumb count at runtime.
    */
   defaultValue?: Value;
   /** Controlled value, same shape rule as `defaultValue`. */
   value?: Value;
-  /** Called with the new value on every change. */
+  /** Called with the new value on every change; required when controlled. */
   onValueChange?: (value: Value) => void;
   /** Lower bound. */
   min?: number;
@@ -39,22 +41,36 @@ export interface SliderProps {
   /** Amount each keyboard press or drag increment changes the value by. */
   step?: number;
   /**
-   * Corner radius, applied to the track, the indicator and the thumb together.
+   * Corner radius, applied to the track, the indicator and the thumb together,
+   * inherited from the nearest `Provider`.
    */
   shape?: Shape;
   /** Blocks interaction and dims the control. */
   disabled?: boolean;
-  /** How the value is shown beside the label. */
+  /**
+   * How the value is shown beside the label. Defaults to `50%` for one thumb,
+   * `20 - 80` for a range; override for currency, units, or anything else.
+   */
   formatValue?: (value: Value) => ReactNode;
-  /** A unit after the value, such as `px`. */
+  /**
+   * A unit after the value, such as `px`. The number reads bold and the unit
+   * quiet. Ignored when `formatValue` is set.
+   */
   unit?: string;
   /**
    * Labels spread evenly under the track, first at the start, last at the end.
    */
   marks?: string[];
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

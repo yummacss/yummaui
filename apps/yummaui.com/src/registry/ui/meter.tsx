@@ -35,9 +35,12 @@ export interface MeterSegment {
 }
 
 export interface MeterProps {
-  /** Corner radius of the track. */
+  /**
+   * Corner radius of the track. Inherits the nearest `Provider`; under one it
+   * does not take, a pill.
+   */
   shape?: (typeof SHAPES)[number];
-  /** The current value. */
+  /** The current value. With `segments`, their sum takes its place. */
   value?: number;
   /** Defaults to Base UI's own Meter minimum (0). */
   min?: number;
@@ -47,15 +50,27 @@ export interface MeterProps {
    * Text above the track, correctly wired to it via Base UI's own Meter.Label.
    */
   label: ReactNode;
-  /** A line under the label. */
+  /**
+   * A line under the label. Only shown alongside `icon` - without one there is
+   * no header block for it to sit in.
+   */
   description?: string;
-  /** A leading avatar. */
+  /**
+   * A leading avatar. Setting this switches the header to a grouped
+   * icon+label+description block & moves the value display below the track
+   * instead of beside the label. It sits in a fixed 32px tile that colors the
+   * glyph but does not resize it, so pass one sized to fit (`w:4 h:4`).
+   */
   icon?: ReactNode;
-  /** What the reading means, not which hue it is. */
+  /**
+   * What the reading means, not which hue it is. The five map to Yumma families
+   * in the shipped `INTENTS` table; point one somewhere else and the type
+   * follows.
+   */
   intent?: Intent;
   /**
    * Splits the bar into shares, each a lighter step of the intent, with a
-   * legend under the track.
+   * legend under the track. Up to three; a fourth repeats the last color.
    */
   segments?: MeterSegment[];
   /**
@@ -66,9 +81,13 @@ export interface MeterProps {
   rest?: string;
   /**
    * The indicator's width transition and the value's roll as `value` changes.
+   * Reduced motion turns both off. Inherits the nearest `Provider`.
    */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

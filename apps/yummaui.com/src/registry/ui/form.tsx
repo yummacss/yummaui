@@ -12,11 +12,15 @@ export interface FormProps {
   children?: ReactNode;
   /**
    * Called with every named field's value once the browser's own checks pass.
+   * Return errors by field name to show them under those fields.
    */
   onSubmit?: (
     values: Record<string, unknown>,
   ) => Errors | void | Promise<Errors | void>;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

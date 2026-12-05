@@ -73,15 +73,34 @@ export type ToolbarItem =
   | ToolbarNumberItem;
 
 export interface ToolbarProps {
-  /** The controls: buttons, separators, toggle groups, inputs and links. */
+  /**
+   * A discriminated union. `{ label }` is a button (plus optional `icon`,
+   * `iconOnly`, `disabled`, `onClick`). `{ type: "separator" }` divides. `{
+   * type: "toggles", options }` is an icon toggle group. `{ type: "input",
+   * label }` and `{ type: "link", label, href }` are the remaining kinds.
+   */
   items: ToolbarItem[];
-  /** Corner radius on the bar and every control inside it. */
+  /**
+   * Corner radius on the bar and every control inside it. The bar takes one
+   * step more than its controls. Inherits the nearest `Provider`.
+   */
   shape?: Shape;
-  /** The press-scale on buttons and toggles. */
+  /**
+   * The press-scale on buttons and toggles. Turn it off for static controls, or
+   * when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

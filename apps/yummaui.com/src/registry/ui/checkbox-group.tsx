@@ -25,12 +25,16 @@ export interface CheckboxGroupProps {
   label?: ReactNode;
   /**
    * Renders a checkbox above the group that checks and clears all of them, and
-   * is indeterminate while only some are checked.
+   * is indeterminate while only some are checked. Needs `allValues`, and
+   * indents the group under it.
    */
   parentLabel?: ReactNode;
-  /** Every value in the group. */
+  /**
+   * Every value in the group. Without it the parent cannot tell all-checked
+   * from some-checked.
+   */
   allValues?: string[];
-  /** The checked values, controlled. */
+  /** The checked values, controlled; pair it with `onValueChange`. */
   value?: string[];
   /** The checked values on first render, uncontrolled. */
   defaultValue?: string[];
@@ -40,9 +44,15 @@ export interface CheckboxGroupProps {
   disabled?: boolean;
   /** Form field name for the parent checkbox. */
   name?: string;
-  /** Names what is counted under the parent, as in "2 of 3 folders". */
+  /**
+   * Names what is counted under the parent, as in "2 of 3 folders". Needs
+   * `parentLabel` and `allValues`.
+   */
   countLabel?: string;
-  /** Every checkbox's shape, and the well around them. */
+  /**
+   * Every checkbox's shape, and the well around them. One a box sets wins.
+   * Inherits the nearest `Provider`; under `pill`, `rounded`.
+   */
   shape?: (typeof SHAPES)[number];
 }
 

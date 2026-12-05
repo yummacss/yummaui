@@ -30,13 +30,20 @@ export interface TreemapProps {
   unit?: string;
   /** Formats the values and shares. */
   locale?: string;
-  /** Corner radius of the card and the tiles. */
+  /**
+   * Corner radius of the card and the tiles, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** The focus outline on each tile. */
+  /**
+   * The focus outline on each tile. `true` draws it, `false` removes it, and a
+   * string of Yumma CSS utilities restyles it. Removing it outright and putting
+   * nothing back fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
   /**
-   * Extra classes on the map itself, such as its height, merged last so they
-   * win.
+   * Extra classes on the map itself, such as its height, folded in last by
+   * `merge`, so they replace the component's own class for the same utility.
    */
   className?: string;
 }

@@ -28,7 +28,7 @@
     {
       "name": "paused",
       "type": "boolean",
-      "description": "Controlled pause.",
+      "description": "Controlled pause; pair it with `onPausedChange`.",
       "controlled": true,
       "handler": "onPausedChange"
     },
@@ -42,7 +42,7 @@
       "name": "pauseButton",
       "type": "boolean",
       "default": true,
-      "description": "Shows a key at the row's end that pauses and resumes it."
+      "description": "Shows a key at the row's end that pauses and resumes it. Turn it off only when the page has its own control, since moving content needs one."
     },
     {
       "name": "fade",
@@ -64,19 +64,19 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the pause key."
+      "description": "Corner radius of the pause key, inherited from the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     }
   ],
   "scene": [

@@ -14,18 +14,25 @@ type TriggerIntent = "neutral" | "danger";
 type ConfirmVariant = "primary" | "danger";
 
 export interface DialogProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
-  /** The trigger button's label. */
+  /**
+   * The trigger button's label. Leave it out when `open` opens it from code.
+   */
   trigger?: ReactNode;
   /**
    * Your own element as the trigger, such as a link, an avatar or a picture, in
-   * place of the default one.
+   * place of the default one. It takes the trigger's behavior and none of its
+   * look; the focus outline and `className` merge onto its classes. An element
+   * that cannot take focus, like an `<img>`, needs `tabIndex={0}`.
    */
   render?: ReactElement<{ className?: string }>;
   /**
    * Controlled open state, for opening it from code: a menu item, a keyboard
-   * shortcut or a list row.
+   * shortcut or a list row. Uncontrolled (the default) if omitted.
    */
   open?: boolean;
   /** Called whenever it opens or closes, controlled or not. */
@@ -41,19 +48,30 @@ export interface DialogProps {
    * which row triggered it, say, in a dialog reused across a list.
    */
   onTriggerClick?: () => void;
-  /** Content above the title: an avatar and name block, say. */
+  /**
+   * Content above the title: an avatar and name block, say. Centered in its own
+   * padded row.
+   */
   header?: ReactNode;
   /** The dialog's heading, wired up by Base UI's own Dialog.Title. */
   title: string;
   /** The body text, wired up by Base UI's own Dialog.Description. */
   description?: ReactNode;
-  /** The body, below the description. */
+  /**
+   * The body, below the description. Form fields and anything else go here.
+   * Style them yourself.
+   */
   children?: ReactNode;
   /** The dismissing button's label. */
   cancelLabel?: string;
-  /** The confirming button's label. */
+  /**
+   * The confirming button's label. No footer renders without this, so an
+   * informational dialog closes by its X alone.
+   */
   confirmLabel?: string;
-  /** Called when the confirm button is pressed. */
+  /**
+   * Called when the confirm button is pressed. The dialog closes either way.
+   */
   onConfirm?: () => void;
   /**
    * Color of the confirm button: `primary` or `danger`, for a destructive
@@ -67,13 +85,27 @@ export interface DialogProps {
    * scale as Button, so a dialog matches the buttons beside it.
    */
   size?: Size;
-  /** Corner radius on the popup and its buttons. */
+  /**
+   * Corner radius on the popup and its buttons, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** The backdrop's fade and the popup's scale-in. */
+  /**
+   * The backdrop's fade and the popup's scale-in. Turn it off for an instant
+   * dialog, or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

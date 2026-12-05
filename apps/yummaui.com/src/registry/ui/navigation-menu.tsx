@@ -31,22 +31,39 @@ export interface NavigationItem {
 }
 
 export interface NavigationMenuProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
-  /** The bar, left to right. */
+  /**
+   * The bar, left to right. Each item's `label`, plus `links` for a panel (with
+   * `columns`) or `href` for a plain link.
+   */
   items: NavigationItem[];
   /** The navigation's accessible name. */
   label?: string;
-  /** Corner radius on the bar, its items, the panel and its icon tiles. */
+  /**
+   * Corner radius on the bar, its items, the panel and its icon tiles,
+   * inherited from the nearest `Provider`.
+   */
   shape?: Shape;
   /**
    * The panel's scale-in, its resize between items and the slide between
-   * panels.
+   * panels. Turn it off for an instant menu, or when the user has asked for
+   * reduced motion. Inherits the nearest `Provider`.
    */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

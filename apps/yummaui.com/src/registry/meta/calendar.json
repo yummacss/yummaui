@@ -21,7 +21,7 @@
       "name": "value",
       "type": "none",
       "typeName": "Date | DateRange",
-      "description": "The picked day or range, controlled.",
+      "description": "The picked day or range, controlled; pair it with `onValueChange`.",
       "controlled": true,
       "handler": "onValueChange"
     },
@@ -53,7 +53,7 @@
       "name": "sliding",
       "type": "boolean",
       "default": true,
-      "description": "The picked day's key slides from pick to pick."
+      "description": "The picked day's key slides from pick to pick. Off, the picked day fills in place, as suits a popup that closes on the pick."
     },
     {
       "name": "footer",
@@ -76,7 +76,7 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius of the panel and its day keys."
+      "description": "Corner radius of the panel and its day keys, inherited from the nearest `Provider`."
     },
     {
       "name": "disabled",
@@ -88,25 +88,25 @@
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The picked day's key sliding to the next pick."
+      "description": "The picked day's key sliding to the next pick. Turn it off for one that jumps; reduced motion does the same. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the month and year lists are rendered."
+      "description": "Where the month and year lists are rendered: `document.body` unless you pass an element, such as one inside a frame."
     }
   ],
   "scene": [

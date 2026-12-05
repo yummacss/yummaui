@@ -44,28 +44,50 @@ export interface ToggleProps
 
   /** Shown while pressed. */
   pressedIcon?: ReactNode;
-  /** Text after the icon. */
+  /**
+   * Text after the icon. With it the toggle grows to fit its label instead of
+   * staying a square, and the label is its accessible name.
+   */
   label?: string;
-  /** The accessible name when there is no `label`. */
+  /**
+   * The accessible name when there is no `label`. An icon-only toggle has no
+   * visible text, so set it every time.
+   */
   ariaLabel?: string;
-  /** Starting state when you are not controlling it. */
+  /**
+   * Starting state when you are not controlling it. Pair `pressed` with
+   * `onPressedChange` instead if you are.
+   */
   defaultPressed?: boolean;
   /** Controlled state. */
   pressed?: boolean;
-  /** Called with the new state. */
+  /** Called with the new state; required when controlled. */
   onPressedChange?: (pressed: boolean) => void;
-  /** Corner radius. */
+  /** Corner radius, inherited from the nearest `Provider`. */
   shape?: Shape;
   /** The button's footprint. */
   size?: Size;
 
-  /** Blocks the press and marks the control. */
+  /**
+   * Blocks the press and marks the control. The pressed state stays legible, so
+   * a disabled toggle still reports its value.
+   */
   disabled?: boolean;
-  /** The press-scale animation. */
+  /**
+   * The press-scale animation. Turn it off for an instant press, or when the
+   * user has asked for reduced motion. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

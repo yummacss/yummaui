@@ -20,7 +20,10 @@ export interface CodeBlockTab {
 export interface CodeBlockProps {
   /** The text to show, and what Copy puts on the clipboard. */
   code?: string;
-  /** The same text from your highlighter, one node per line. */
+  /**
+   * The same text from your highlighter, one node per line. Without it the
+   * lines show plain.
+   */
   lines?: ReactNode[];
   /** A file name in the header, beside a file icon. */
   title?: string;
@@ -32,23 +35,39 @@ export interface CodeBlockProps {
   highlightLines?: number[];
   /** Numbers down the left. */
   lineNumbers?: boolean;
-  /** How many lines show before the block scrolls. */
+  /**
+   * How many lines show before the block scrolls. Shift and the wheel scroll it
+   * sideways.
+   */
   maxLines?: number;
   /**
    * Takes its container's height and scrolls inside it, in place of `maxLines`.
    */
   fill?: boolean;
-  /** The scrollbars fading in while you scroll or hover. */
+  /**
+   * The scrollbars fading in while you scroll or hover. Turn it off to keep
+   * them shown; reduced motion does the same. Inherits the nearest `Provider`.
+   */
   animated?: boolean;
   /** What the copy button says. */
   copyLabel?: string;
   /** What the copy button says for a moment once it has copied. */
   copiedLabel?: string;
-  /** Corner radius of the block and its buttons. */
+  /**
+   * Corner radius of the block and its buttons, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

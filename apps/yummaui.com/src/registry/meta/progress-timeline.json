@@ -11,7 +11,7 @@
       "name": "currentStep",
       "type": "number",
       "example": 2,
-      "description": "The index of the step in progress."
+      "description": "The index of the step in progress. Every step before it is done."
     },
     {
       "name": "states",
@@ -28,7 +28,7 @@
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     }
   ],
   "scene": [

@@ -13,7 +13,10 @@ export interface FieldsetProps {
   children?: ReactNode;
   /** Blocks every field in the group & dims it. */
   disabled?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

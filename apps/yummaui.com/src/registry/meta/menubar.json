@@ -126,13 +126,13 @@
           ]
         }
       ],
-      "description": "Each menu's `label`, its `items`, and an optional `disabled`."
+      "description": "Each menu's `label`, its `items`, and an optional `disabled`. Every menu owns its own open state, so opening one closes the last."
     },
     {
       "name": "showIcons",
       "type": "boolean",
       "default": true,
-      "description": "Draws each item's icon."
+      "description": "Draws each item's icon. `false` drops them, so every row shows its label alone."
     },
     {
       "name": "iconPosition",
@@ -142,7 +142,7 @@
         "trailing"
       ],
       "default": "leading",
-      "description": "Which end of an item its `icon` sits at."
+      "description": "Which end of an item its `icon` sits at. A `shortcut` always trails regardless."
     },
     {
       "name": "shape",
@@ -153,24 +153,24 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the bar, its buttons, the popups and their items together."
+      "description": "Corner radius on the bar, its buttons, the popups and their items together, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The popups' fade in/out."
+      "description": "The popups' fade in/out. Turn it off for instant menus, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the popup is rendered."
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
     }
   ],
   "scene": [

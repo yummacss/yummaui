@@ -23,25 +23,45 @@ export interface SwitchProps {
   label?: string;
   /** A line under the label, for the consequence of turning it on. */
   description?: string;
-  /** Starting state when you are not controlling it. */
+  /**
+   * Starting state when you are not controlling it. Pair `checked` with
+   * `onCheckedChange` instead if you are.
+   */
   defaultChecked?: boolean;
   /** Controlled state. */
   checked?: boolean;
-  /** Called with the new state. */
+  /** Called with the new state; required when controlled. */
   onCheckedChange?: (checked: boolean) => void;
-  /** Shown on the track, revealed as the thumb slides past it once checked. */
+  /**
+   * Shown on the track, revealed as the thumb slides past it once checked.
+   * Absent from the DOM while unchecked, not just hidden.
+   */
   icon?: ReactNode;
   /** Track and thumb together. */
   size?: Size;
-  /** Corner radius, applied to the track and the thumb together. */
+  /**
+   * Corner radius, applied to the track and the thumb together, inherited from
+   * the nearest `Provider`.
+   */
   shape?: Shape;
   /** Blocks interaction and dims the whole control, label included. */
   disabled?: boolean;
-  /** The thumb's slide when the state changes. */
+  /**
+   * The thumb's slide when the state changes. Turn it off for an instant jump,
+   * or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
   /** The accessible name, for a switch with no visible label. */
   ariaLabel?: string;

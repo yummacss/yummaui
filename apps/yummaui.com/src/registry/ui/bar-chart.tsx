@@ -20,7 +20,10 @@ export interface BarChartProps {
   format?: (value: number) => string;
   /** The plot's height in pixels. */
   height?: number;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

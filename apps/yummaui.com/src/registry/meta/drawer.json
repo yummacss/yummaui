@@ -6,13 +6,13 @@
       "type": "none",
       "typeName": "ReactNode",
       "example": "File details",
-      "description": "The trigger button's label."
+      "description": "The trigger button's label. An element, such as a list row, is the trigger itself and keeps its own look. Leave it out when `open` opens it from code."
     },
     {
       "name": "render",
       "type": "none",
       "typeName": "ReactElement",
-      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one."
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
     },
     {
       "name": "triggerIcon",
@@ -34,7 +34,7 @@
     {
       "name": "open",
       "type": "boolean",
-      "description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row.",
+      "description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row. Uncontrolled (the default) if omitted.",
       "controlled": true,
       "handler": "onOpenChange"
     },
@@ -59,7 +59,7 @@
       "name": "defaultSnapPoint",
       "type": "none",
       "typeName": "number | string",
-      "description": "The snap point it opens at."
+      "description": "The snap point it opens at. The first one when omitted."
     },
     {
       "name": "snapPoint",
@@ -108,13 +108,13 @@
       "name": "children",
       "type": "none",
       "typeName": "ReactNode",
-      "description": "The body, below the description."
+      "description": "The body, below the description. Style it yourself. A Drawer placed here opens on top of this one; a `bottom` or `top` drawer then steps back behind it, which needs the `nested` state."
     },
     {
       "name": "closeLabel",
       "type": "string",
       "example": "Done",
-      "description": "A full-width button at the end that closes the drawer."
+      "description": "A full-width button at the end that closes the drawer. None renders without it."
     },
     {
       "name": "side",
@@ -138,7 +138,7 @@
       "name": "showClose",
       "type": "boolean",
       "default": false,
-      "description": "An X in the corner."
+      "description": "An X in the corner. A swipe, a click outside and Esc close it either way."
     },
     {
       "name": "variant",
@@ -170,31 +170,31 @@
         "pill"
       ],
       "default": "rounded",
-      "description": "Corner radius on the edge that faces the page, and on the buttons."
+      "description": "Corner radius on the edge that faces the page, and on the buttons, inherited from the nearest `Provider`."
     },
     {
       "name": "animated",
       "type": "boolean",
       "default": true,
-      "description": "The slide in and out and the backdrop's fade."
+      "description": "The slide in and out and the backdrop's fade. A swipe follows the finger either way. Inherits the nearest `Provider`."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "Extra classes, merged last so they win."
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
     },
     {
       "name": "focus",
       "type": "boolean",
       "typeName": "boolean | string",
       "default": true,
-      "description": "The focus outline: on, off or restyled with Yumma CSS utilities."
+      "description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
     },
     {
       "name": "container",
       "type": "none",
       "typeName": "HTMLElement | null",
-      "description": "Where the drawer is rendered."
+      "description": "Where the drawer is rendered: `document.body` unless you pass an element, such as one inside a frame."
     }
   ],
   "scene": [

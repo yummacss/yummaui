@@ -21,19 +21,34 @@ export interface BreadcrumbItem {
 }
 
 export interface BreadcrumbProps {
-  /** Each item's `label`, `href`, optional `icon` and `iconOnly`. */
+  /**
+   * Each item's `label`, `href`, optional `icon` and `iconOnly`. The last item
+   * is always rendered as the current page: a plain span with
+   * `aria-current="page"`, never a link, regardless of whether it has an
+   * `href`.
+   */
   items: BreadcrumbItem[];
   /** Wraps the trail in a bordered card. */
   bordered?: boolean;
-  /** Corner radius. */
+  /**
+   * Corner radius. Only visible when `bordered` is set. Inherits the nearest
+   * `Provider`.
+   */
   shape?: Shape;
   /** Text size of every item. */
   size?: Size;
   /** The mark between items. */
   separator?: Separator;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

@@ -89,36 +89,76 @@ export type MenuItem =
   | MenuSubmenu;
 
 export interface MenuProps {
-  /** Where the popup is rendered. */
+  /**
+   * Where the popup is rendered: `document.body` unless you pass an element,
+   * such as one inside a frame or with its own stacking context.
+   */
   container?: HTMLElement | null;
-  /** The button's content. */
+  /**
+   * The button's content. Pass a chevron yourself if you want one. It is not
+   * added for you, so an avatar, a name and an icon compose as freely as a
+   * plain string. An element, such as a `Button`, is the trigger itself and
+   * keeps its own look, with `className` merged onto it.
+   */
   trigger?: ReactNode;
   /**
    * Your own element as the trigger, such as a link, an avatar or a picture, in
-   * place of the default one.
+   * place of the default one. It takes the trigger's behavior and none of its
+   * look; the focus outline and `className` merge onto its classes. An element
+   * that cannot take focus, like an `<img>`, needs `tabIndex={0}`.
    */
   render?: ReactElement<{ className?: string }>;
-  /** The rows: actions, separators, groups, checkboxes, radios and submenus. */
+  /**
+   * A discriminated union. `{ label }` is a plain action (plus optional `icon`,
+   * `shortcut`, `destructive`, `disabled`, `onClick`). `{ type: "separator" }`
+   * divides. `{ type: "group", label?, items }` wraps a `role="group"` block
+   * under a heading. `{ type: "checkbox", label, checked, onCheckedChange }`
+   * and `{ type: "radio", value, onValueChange, options }` are the stateful
+   * kinds. `{ type: "submenu", label, icon?, items }` nests, recursively.
+   */
   items: MenuItem[];
   /** Trigger padding, popup width, item padding and item text size together. */
   size?: Size;
-  /** Corner radius on the trigger, popup and items together. */
+  /**
+   * Corner radius on the trigger, popup and items together, inherited from the
+   * nearest `Provider`.
+   */
   shape?: Shape;
-  /** Draws each item's icon. */
+  /**
+   * Draws each item's icon. `false` drops them, so every row shows its label
+   * alone.
+   */
   showIcons?: boolean;
-  /** Which end of an item its `icon` sits at. */
+  /**
+   * Which end of an item its `icon` sits at. A `shortcut` always trails
+   * regardless.
+   */
   iconPosition?: IconPosition;
   /** Blocks the menu from opening at all & dims the trigger. */
   disabled?: boolean;
-  /** Controlled state. */
+  /**
+   * Controlled state. There is no `defaultOpen` - a dropdown that starts open
+   * before anyone presses its trigger was never demonstrated.
+   */
   open?: boolean;
-  /** Called with the new state. */
+  /** Called with the new state; required when controlled. */
   onOpenChange?: (open: boolean) => void;
-  /** The popup's fade and the trigger's hover transition. */
+  /**
+   * The popup's fade and the trigger's hover transition. Turn it off for an
+   * instant menu, or when the user has asked for reduced motion. Inherits the
+   * nearest `Provider`.
+   */
   animated?: boolean;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
 }
 

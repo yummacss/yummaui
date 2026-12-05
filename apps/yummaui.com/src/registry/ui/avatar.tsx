@@ -40,28 +40,43 @@ const STATUSES: Record<Exclude<Status, "none">, string> = {
 };
 
 export interface AvatarProps {
-  /** The image. */
+  /** The image. Leave it out, or let it fail, and the fallback takes over. */
   src?: string;
   /**
    * Alt text for the image, and the source of the initials when there is no
-   * image.
+   * image. Without it the fallback is a generic person icon.
    */
   name?: string;
   /** Diameter, and the size of the initials or icon inside it. */
   size?: Size;
-  /** A presence dot in the bottom right corner. */
+  /**
+   * A presence dot in the bottom right corner. It carries meaning, so it is
+   * labelled for screen readers rather than left decorative.
+   */
   status?: Status;
-  /** A badge in the top right corner. */
+  /**
+   * A badge in the top right corner. `status` takes the bottom right, so the
+   * two never collide and both can be on at once.
+   */
   badge?: boolean;
-  /** The badge's icon, in place of the verified check. */
+  /**
+   * The badge's icon, in place of the verified check. Give it `w:100% h:100%`
+   * to fill the badge.
+   */
   badgeIcon?: ReactNode;
   /** The badge's accessible name. */
   badgeLabel?: string;
-  /** What shows when there is no image, in place of the initials. */
+  /**
+   * What shows when there is no image, in place of the initials. Leave it empty
+   * for the initials, or for the person icon when there is no `name` either.
+   */
   fallback?: ReactNode;
   /** Drawn inside the avatar, in place of an image or initials. */
   children?: ReactNode;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

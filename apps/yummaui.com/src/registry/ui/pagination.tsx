@@ -9,7 +9,9 @@ import { FOCUS, RADIUS, Roll, type Shape, useAnimated, useIndicator, useShape } 
 export interface PaginationProps {
   /** How many pages there are. */
   total: number;
-  /** The current page, counting from 1. */
+  /**
+   * The current page, counting from 1. Controlled; pair with `onPageChange`.
+   */
   page?: number;
   /** The page it starts on when uncontrolled. */
   defaultPage?: number;
@@ -23,13 +25,24 @@ export interface PaginationProps {
   nextLabel?: string;
   /** What the landmark is called for screen readers. */
   ariaLabel?: string;
-  /** Corner radius of the buttons. */
+  /** Corner radius of the buttons, inherited from the nearest `Provider`. */
   shape?: Shape;
-  /** Slides the current page's key to the next. */
+  /**
+   * Slides the current page's key to the next. Turn it off for one that jumps,
+   * or when the user has asked for reduced motion. Inherits the nearest
+   * `Provider`.
+   */
   animated?: boolean;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it and the danger,
+   * error & success tints, and Yumma CSS utilities restyle it on every
+   * focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes, merged last so they win. */
+  /**
+   * Extra classes, folded in last by `merge`, so they replace the component's
+   * own class for the same utility.
+   */
   className?: string;
 }
 

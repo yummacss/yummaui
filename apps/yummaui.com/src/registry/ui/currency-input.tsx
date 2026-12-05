@@ -84,19 +84,21 @@ export interface CurrencyInputProps {
    * Marks the field invalid and shows this under it in place of `description`.
    */
   error?: string;
-  /** The amount, controlled. */
+  /** The amount, controlled; pair it with `onValueChange`. */
   value?: number | null;
   /** The amount on first render, uncontrolled. */
   defaultValue?: number | null;
   /** Called with the amount, or `null` when the field is cleared. */
   onValueChange?: (value: number | null) => void;
-  /** The currency, as an ISO code, controlled. */
+  /**
+   * The currency, as an ISO code, controlled; pair it with `onCurrencyChange`.
+   */
   currency?: string;
   /** The currency on first render, uncontrolled. */
   defaultCurrency?: string;
   /** Called with the ISO code when another currency is picked. */
   onCurrencyChange?: (currency: string) => void;
-  /** The ISO codes the picker offers. */
+  /** The ISO codes the picker offers. One code hides the picker. */
   currencies?: string[];
   /** Formats the grouping, the decimal mark and the currency names. */
   locale?: string;
@@ -106,16 +108,25 @@ export interface CurrencyInputProps {
   disabled?: boolean;
   /** Height & width of the field. */
   size?: Size;
-  /** Corner radius of the field and its popup. */
+  /**
+   * Corner radius of the field and its popup, inherited from the nearest
+   * `Provider`.
+   */
   shape?: Shape;
   /**
    * The picker list rendering inside this element instead of the page, for a
    * frame or a container that owns its own stacking context.
    */
   container?: HTMLElement | null;
-  /** The focus outline: on, off or restyled with Yumma CSS utilities. */
+  /**
+   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS
+   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.
+   */
   focus?: boolean | string;
-  /** Extra classes on the field, merged last so they win. */
+  /**
+   * Extra classes on the field, folded in last by `merge`, so they replace the
+   * component's own class for the same utility.
+   */
   className?: string;
 }
 

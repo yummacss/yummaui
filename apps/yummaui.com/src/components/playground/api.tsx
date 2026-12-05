@@ -1,6 +1,7 @@
 "use client";
 
-import { Fragment } from "react";
+import { Collapsible } from "@base-ui/react/collapsible";
+import { Fragment, useState } from "react";
 import { usePlayground } from "@/components/playground/context";
 import {
 	EnumSelect,
@@ -9,10 +10,39 @@ import {
 	SwatchSelect,
 } from "@/components/playground/control";
 import PropDescription from "@/components/prop-description";
+import { NavArrowDown } from "@/icons";
 import { ACCENTS, accentBars } from "@/utils/accent";
 import { findOwn, sceneIds } from "@/utils/demo";
 import { inTableOrder, isSwitch, lookProps, typeOf } from "@/utils/props";
 import { SHAPES } from "@/utils/shapes.mjs";
+
+/** A description's first sentence, opening on a press to the rest. */
+function Summary({ text }: { text?: string }) {
+	const [open, setOpen] = useState(false);
+	if (!text) return null;
+	const [lead, ...rest] = text.split(/(?<=\.)\s+(?=[A-Z`])/);
+	const more = rest.join(" ");
+	if (!more) return <PropDescription text={lead} />;
+
+	return (
+		<Collapsible.Root open={open} onOpenChange={setOpen}>
+			<Collapsible.Trigger className="d:f ai:fs jc:sb g:3 w:100% p:0 bw:0 bg:transparent c:ink/80 ta:l c:p fv:os:s fv:ow:2 fv:oo:2 fv:oc:accent">
+				<span>
+					<PropDescription text={lead} />
+				</span>
+				<NavArrowDown
+					aria-hidden
+					className={`fs:0 w:3 h:3 mt:1 tp:t tdu:150 @prm:tp:none ${open ? "ro:36 c:accent" : "c:ink/40"}`}
+				/>
+			</Collapsible.Trigger>
+			<Collapsible.Panel className="h:var(--collapsible-panel-height) o:h tp:a tdu:250 ttf:out-quart opening:h:0 opening:o:0 closing:h:0 closing:o:0 closing:tdu:150 closing:ttf:in-out-cubic @prm:tp:none">
+				<p className="m:0 pt:1">
+					<PropDescription text={more} />
+				</p>
+			</Collapsible.Panel>
+		</Collapsible.Root>
+	);
+}
 
 /** A component's whole Component API, as a table below its preview. */
 export function ApiTable() {
@@ -71,17 +101,13 @@ export function ApiTable() {
 										)}
 									</td>
 									<td className={`${td} d:none @md:d:tc`}>
-										{prop.description && (
-											<PropDescription text={prop.description} />
-										)}
+										<Summary text={prop.description} />
 									</td>
 								</tr>
 								{/* below @md the description takes a row of its own */}
 								<tr className="@md:d:none">
 									<td colSpan={3} className={td}>
-										{prop.description && (
-											<PropDescription text={prop.description} />
-										)}
+										<Summary text={prop.description} />
 									</td>
 								</tr>
 							</Fragment>
