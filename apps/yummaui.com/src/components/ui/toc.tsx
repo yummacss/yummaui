@@ -59,7 +59,7 @@ export default function TableOfContents() {
 							<li key={heading.id}>
 								<Link
 									href={`#${heading.id}`}
-									className={`c:ink/70 h:c:ink fv:oc:ink fv:ow:2 ${INDENT[heading.level] ?? ""}`}
+									className={`c:ink/70 h:c:ink fv:oc:accent fv:ow:2 ${INDENT[heading.level] ?? ""}`}
 								>
 									{heading.parts.map((part, index) =>
 										part.code ? (

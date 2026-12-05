@@ -27,7 +27,7 @@ export default function SiteThemeSwitcher({
 			type="button"
 			onClick={() => setSiteTheme(next)}
 			aria-label={`Theme: ${label}. Switch to ${THEMES[next].label}`}
-			className={`d:f ai:c jc:c ${size} br:9999 bc:border bg:surface bs-o:key h:bg:hover a:bg:press c:ink bw:1 bf-b:sm fv:oc:ink fv:ow:2`}
+			className={`d:f ai:c jc:c ${size} br:9999 bc:border bg:surface bs-o:key h:bg:hover a:bg:press c:ink bw:1 bf-b:sm fv:oc:accent fv:ow:2`}
 		>
 			{/* re-keyed, so each theme's icon eases in */}
 			<Icon

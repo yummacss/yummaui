@@ -62,7 +62,7 @@ export default function Home() {
 						download and use in your project.
 					</p>
 					<div className="d:f fd:c g:2 @sm:fd:r">
-						<HotkeyLink href="/components/accordion" hotkey="B" primary>
+						<HotkeyLink href="/components/accordion" hotkey="B" primary accent>
 							Browse components
 						</HotkeyLink>
 						<CopyCommand command="pnpm dlx yummaui init" hotkey="C" />

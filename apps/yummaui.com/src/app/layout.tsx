@@ -7,7 +7,9 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import JsonLd from "@/components/json-ld";
 import "@/fonts";
 import { UI_ORIGIN } from "@/utils/hosts";
+import { ACCENT_SCRIPT } from "@/utils/accent-colors";
 import { THEME_SCRIPT } from "@/utils/theme-script";
+import SiteAccent from "@/components/ui/site-accent";
 
 const description =
 	"A collection of UI components styled with Yumma CSS and Base UI.";
@@ -64,10 +66,13 @@ export default function RootLayout({
 		>
 			<head>
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, run before the first paint */}
-				<script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+				<script
+					dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ACCENT_SCRIPT }}
+				/>
 			</head>
 			<body className="bg:page ff:body">
 				<NuqsAdapter>{children}</NuqsAdapter>
+				<SiteAccent />
 				<Analytics />
 				<SpeedInsights />
 				<JsonLd

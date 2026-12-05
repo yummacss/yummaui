@@ -92,7 +92,7 @@ export default async function Page({
 								href={`https://base-ui.com/react/components/${primitive}`}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="d:if ai:c g:2 c:ink/70 fs:sm td:none h:c:ink fv:oc:ink fv:ow:2"
+								className="d:if ai:c g:2 c:ink/70 fs:sm td:none h:c:ink fv:oc:accent fv:ow:2"
 							>
 								<BaseUI aria-hidden className="w:4 h:4" />
 								Built on Base UI

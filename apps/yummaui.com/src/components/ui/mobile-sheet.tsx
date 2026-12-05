@@ -84,7 +84,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 								aria-hidden
 								className="p:a t:2 l:0 r:0 w:14 h:1 mx:auto br:9999 bg:border"
 							/>
-							<div className="d:f ai:c g:3 h:10 px:4 br:9999 bg:press c:ink/60 fw:oc:ink fw:ow:2">
+							<div className="d:f ai:c g:3 h:10 px:4 br:9999 bg:press c:ink/60 fw:oc:accent fw:ow:2">
 								<Search className="fs:0 w:4 h:4" />
 								<Input
 									type="text"
@@ -106,7 +106,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 								{!typed && (
 									<ProductLinks
 										heading="mb:2 px:7 c:ink/60 fs:sm fw:400"
-										link="p:r d:f ai:c g:2 h:10 fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2"
+										link="p:r d:f ai:c g:2 h:10 fs:md us:none a:bg:surface fv:oc:accent fv:oo:-2 fv:ow:2"
 										idle="px:7 c:ink/80 h:td:u"
 										active="mx:3 px:4 br:9999 bg:press c:ink fw:500"
 										onNavigate={onClose}
@@ -133,7 +133,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 														<Drawer.Close
 															nativeButton={false}
 															render={<Link href={item.href} />}
-															className={`p:r d:f ai:c g:2 h:10 fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2 ${
+															className={`p:r d:f ai:c g:2 h:10 fs:md us:none a:bg:surface fv:oc:accent fv:oo:-2 fv:ow:2 ${
 																isActive
 																	? "mx:3 px:4 br:9999 bg:press c:ink fw:500"
 																	: "px:7 c:ink/80 h:td:u"

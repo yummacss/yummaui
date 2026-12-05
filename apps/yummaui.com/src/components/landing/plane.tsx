@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useAccentFamily } from "@/components/ui/site-accent";
+import { ROLE_CLASSES } from "@/registry/role-classes";
 import Avatar from "@/registry/ui/avatar";
 import Badge from "@/registry/ui/badge";
 import BarChart from "@/registry/ui/bar-chart";
@@ -15,6 +17,7 @@ import PromptInput from "@/registry/ui/prompt-input";
 import Switch from "@/registry/ui/switch";
 import Toggle from "@/registry/ui/toggle";
 import ToggleGroup from "@/registry/ui/toggle-group";
+import { accentCss } from "@/utils/accent";
 
 const PEOPLE = [
 	["Dut", "Owner"],
@@ -260,6 +263,7 @@ const SPEED = 14;
  */
 export default function Plane() {
 	const plane = useRef<HTMLDivElement>(null);
+	const accent = accentCss(useAccentFamily(), ROLE_CLASSES, "[data-plane]");
 
 	useEffect(() => {
 		const root = plane.current;
@@ -311,6 +315,7 @@ export default function Plane() {
 				maskComposite: "intersect",
 			}}
 		>
+			{accent && <style>{accent}</style>}
 			<div data-plane className="p:a l:50% t:50% d:f ai:fs g:5">
 				{COLUMNS.map((cards, column) => (
 					<div key={column} data-plane-lane className="w:75 fs:0">

@@ -165,7 +165,7 @@ const components: MDXComponents = {
 			<a {...props}>{children}</a>
 		) : (
 			<a
-				className="c:accent td:u tdc:accent-dim tuo:2 h:c:ink fv:oc:ink fv:ow:2"
+				className="c:accent td:u tdc:accent-dim tuo:2 h:c:ink fv:oc:accent fv:ow:2"
 				{...props}
 			>
 				{children}

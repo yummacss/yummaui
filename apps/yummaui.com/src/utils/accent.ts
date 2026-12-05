@@ -2,18 +2,10 @@
 
 import { colorTheme, generateShades } from "@yummacss/core";
 import { ROLE_CLASSES } from "@/registry/role-classes";
-import {
-	formatCss,
-	modeLrgb,
-	modeOklch,
-	modeRgb,
-	parse,
-	useMode,
-	wcagContrast,
-} from "culori/fn";
+import { formatCss, parse } from "culori/fn";
+import { accentShade, DEFAULT_ACCENT } from "./accent-colors";
 
-// the shades are oklch(); contrast needs linear RGB
-for (const mode of [modeRgb, modeLrgb, modeOklch]) useMode(mode);
+export { accentShade, DEFAULT_ACCENT };
 
 // the property each color utility sets
 const PROPERTIES: Record<string, string> = {
@@ -46,16 +38,15 @@ function roleColor(role: string, shades: string[], base: number): string {
 
 export const ACCENTS = Object.keys(colorTheme);
 
-export const DEFAULT_ACCENT = "slate";
-
 export function isAccent(value: unknown): value is string {
 	return typeof value === "string" && ACCENTS.includes(value);
 }
 
-/** CSS that repaints every role class in `classes` in the accent `family`. */
+/** CSS that repaints every role class in `classes` in the accent `family`, inside `scope` when given. */
 export function accentCss(
 	family: string,
 	classes: string[] = ROLE_CLASSES,
+	scope = "",
 ): string {
 	if (family === DEFAULT_ACCENT || !isAccent(family)) return "";
 
@@ -70,7 +61,7 @@ export function accentCss(
 			if (!property) return "";
 			const color = roleColor(role, shades, base);
 			const value = alpha ? withAlpha(color, Number(alpha) / 100) : color;
-			return `${selectorOf(name)} { ${property}: ${value}; }`;
+			return `${scope && `${scope} `}${selectorOf(name)} { ${property}: ${value}; }`;
 		})
 		.filter(Boolean)
 		.join("\n");
@@ -80,17 +71,6 @@ export function accentCss(
 export function accentBars(family: string): string[] {
 	const shades = generateShades(colorTheme[family as keyof typeof colorTheme]);
 	return [shades[3], shades[6], shades[9]];
-}
-
-// The lightest shade from 6 up that keeps white text at 4.5:1.
-export function accentShade(shades: string[]): number {
-	let shade = 6;
-	while (shade < 11 && contrastOnWhite(shades[shade]) < 4.5) shade += 1;
-	return shade;
-}
-
-function contrastOnWhite(color: string): number {
-	return wcagContrast(color, "white");
 }
 
 function withAlpha(color: string, alpha: number): string {

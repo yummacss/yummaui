@@ -34,7 +34,7 @@ interface SearchDialogProps {
 }
 
 const KBD =
-	"d:if ai:c jc:c h:5 px:2 br:9999 bc:border bw:1 bg:surface bs-o:key c:ink/60 fs:xs c:p h:bg:hover h:c:ink a:bg:press fv:oc:ink fv:ow:2";
+	"d:if ai:c jc:c h:5 px:2 br:9999 bc:border bw:1 bg:surface bs-o:key c:ink/60 fs:xs c:p h:bg:hover h:c:ink a:bg:press fv:oc:accent fv:ow:2";
 const LABEL = "px:3 py:1 c:ink/60 fs:xs ls:2 tt:u";
 
 /** The highlighted page's details, shown once, on the right. */
@@ -284,7 +284,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 									type="button"
 									onClick={leave}
 									aria-label={`Back from ${category.title}`}
-									className="d:if fs:0 ai:c g:1 h:6 px:3 br:9999 bc:border bg:transparent h:bg:hover c:ink/80 bw:1 fs:sm fv:oc:ink fv:ow:2"
+									className="d:if fs:0 ai:c g:1 h:6 px:3 br:9999 bc:border bg:transparent h:bg:hover c:ink/80 bw:1 fs:sm fv:oc:accent fv:ow:2"
 								>
 									<NavArrowLeft className="w:3 h:3" />
 									{category.title}
@@ -309,7 +309,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
 							/>
 							<Dialog.Close
 								aria-label="Close search"
-								className="d:if fs:0 ai:c jc:c h:6 px:3 br:9999 bc:border bg:surface bs-o:key c:ink/60 bw:1 fs:xs c:p h:bg:hover h:c:ink a:bg:press fv:oc:ink fv:ow:2"
+								className="d:if fs:0 ai:c jc:c h:6 px:3 br:9999 bc:border bg:surface bs-o:key c:ink/60 bw:1 fs:xs c:p h:bg:hover h:c:ink a:bg:press fv:oc:accent fv:ow:2"
 							>
 								Esc
 							</Dialog.Close>

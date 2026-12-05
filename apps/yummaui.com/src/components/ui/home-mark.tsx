@@ -14,7 +14,7 @@ export default function HomeMark({ className }: { className: string }) {
 				event.preventDefault();
 				window.location.assign(`${CSS_ORIGIN}/docs/brand`);
 			}}
-			className="d:b w:fc fv:oc:ink fv:ow:2"
+			className="d:b w:fc fv:oc:accent fv:ow:2"
 		>
 			<YummaUILogo className={className} />
 		</Link>

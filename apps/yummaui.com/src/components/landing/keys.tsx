@@ -7,8 +7,10 @@ import { useRouter } from "next/navigation";
 import { type ReactNode, useState } from "react";
 
 const BUTTON =
-	"d:if ai:c jc:c g:3 h:11 pl:5 pr:3 br:9999 fs:sm td:none bw:1 fv:oc:ink fv:ow:2";
+	"d:if ai:c jc:c g:3 h:11 pl:5 pr:3 br:9999 fs:sm td:none bw:1 fv:oc:accent fv:ow:2";
 const PRIMARY = "bg:brand bc:brand bs-o:key-fill c:page h:bg:brand/90";
+// the landing's one call to action follows the accent picked in the Playground panel
+const ACCENT = "bg:accent bc:accent bs-o:key-fill c:page h:bg:accent/90";
 const SECONDARY = "bg:surface bc:border bs-o:key c:ink h:bg:hover a:bg:press";
 
 /** The key that triggers a button, drawn inside it. */
@@ -27,6 +29,8 @@ interface HotkeyLinkProps {
 	href: string;
 	hotkey: LetterKey;
 	primary?: boolean;
+	/** Draws a primary link in the accent. */
+	accent?: boolean;
 	className?: string;
 	children: ReactNode;
 }
@@ -36,6 +40,7 @@ export function HotkeyLink({
 	href,
 	hotkey,
 	primary,
+	accent,
 	className = BUTTON,
 	children,
 }: HotkeyLinkProps) {
@@ -46,7 +51,7 @@ export function HotkeyLink({
 		<Link
 			href={href}
 			aria-keyshortcuts={hotkey}
-			className={`${className} ${primary ? PRIMARY : SECONDARY}`}
+			className={`${className} ${primary ? (accent ? ACCENT : PRIMARY) : SECONDARY}`}
 		>
 			{children}
 			<Key hotkey={hotkey} primary={primary} />

@@ -24,7 +24,7 @@ export default function Pagination({ previous, next }: Props) {
 					nativeButton={false}
 					render={<Link href={pagePath(previous.slug)} />}
 					aria-label={`Previous: ${previous.title}`}
-					className={`d:f ai:c jc:c ${previous && next ? "w:9" : "w:100%"} h:100% h:bg:hover a:bg:press c:ink fv:oc:ink fv:oo:-2 fv:ow:2`}
+					className={`d:f ai:c jc:c ${previous && next ? "w:9" : "w:100%"} h:100% h:bg:hover a:bg:press c:ink fv:oc:accent fv:oo:-2 fv:ow:2`}
 				>
 					<NavArrowLeft className="w:4 h:4" />
 				</Button>
@@ -37,7 +37,7 @@ export default function Pagination({ previous, next }: Props) {
 					nativeButton={false}
 					render={<Link href={pagePath(next.slug)} />}
 					aria-label={`Next: ${next.title}`}
-					className={`d:f ai:c jc:c ${previous && next ? "w:9" : "w:100%"} h:100% h:bg:hover a:bg:press c:ink fv:oc:ink fv:oo:-2 fv:ow:2`}
+					className={`d:f ai:c jc:c ${previous && next ? "w:9" : "w:100%"} h:100% h:bg:hover a:bg:press c:ink fv:oc:accent fv:oo:-2 fv:ow:2`}
 				>
 					<NavArrowRight className="w:4 h:4" />
 				</Button>

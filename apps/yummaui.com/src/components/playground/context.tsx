@@ -14,6 +14,7 @@ import {
 import { sidebarConfig } from "@/config/sidebar";
 import { getRegistryMeta, type RegistryMeta } from "@/registry";
 import { DEFAULT_ACCENT, isAccent } from "@/utils/accent";
+import { ACCENT_KEY } from "@/utils/accent-colors";
 import { prefetchRegistry } from "@/utils/prefetch-registry";
 import type { Scheme } from "@/utils/scheme";
 import { DEFAULT_SHAPE, readShape, SHAPES } from "@/utils/shapes.mjs";
@@ -77,7 +78,7 @@ export function PlaygroundProvider({
 	// synchronous, so the server renders the Component API and a switch never empties it
 	const meta = useMemo(() => getRegistryMeta(id), [id]);
 	const [storedAccent, setAccent] = useLocalStorage(
-		"yui:accent",
+		ACCENT_KEY,
 		DEFAULT_ACCENT,
 		STORED,
 	);

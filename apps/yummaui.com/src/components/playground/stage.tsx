@@ -195,7 +195,7 @@ export default function ComponentPlayground({
 								setRun((count) => count + 1);
 							}}
 							aria-label="Restart preview"
-							className="d:f ai:c jc:c w:7 h:100% br:lg bw:0 bg:transparent c:ink/60 c:p h:bg:hover h:c:ink fv:oc:ink fv:ow:2"
+							className="d:f ai:c jc:c w:7 h:100% br:lg bw:0 bg:transparent c:ink/60 c:p h:bg:hover h:c:ink fv:oc:accent fv:ow:2"
 						>
 							<Refresh aria-hidden className="w:4 h:4" />
 						</Button>
