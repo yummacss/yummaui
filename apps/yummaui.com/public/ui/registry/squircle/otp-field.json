@@ -1,0 +1,123 @@
+{
+	"id": "otp-field",
+	"component": "otp-field",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A one-time code input, one slot per character, in three sizes and three shapes.",
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"example": "Verification code",
+			"description": "Text above the slots, wired to the first one through Base UI's `Field.Label`."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"example": "Sent to your phone, ending in 42.",
+			"description": "A line under the slots, for where the code comes from."
+		},
+		{
+			"name": "error",
+			"type": "string",
+			"description": "The code was wrong: the slots shake, the digits clear, and this message takes the place of `description`."
+		},
+		{
+			"name": "success",
+			"type": "string",
+			"description": "The code was right: the slots turn green, then fold into a key with this text."
+		},
+		{
+			"name": "length",
+			"type": "number",
+			"default": 6,
+			"description": "How many characters the code has, one slot each."
+		},
+		{
+			"name": "groupSize",
+			"type": "number",
+			"default": 3,
+			"description": "Slots per group, with a dash between groups. `0` draws one unbroken row."
+		},
+		{
+			"name": "validationType",
+			"type": "enum",
+			"values": ["numeric", "alpha", "alphanumeric"],
+			"default": "numeric",
+			"description": "Which characters a slot accepts. Anything else is dropped as it is typed or pasted, and the mobile keyboard follows it."
+		},
+		{
+			"name": "mask",
+			"type": "boolean",
+			"default": false,
+			"description": "Draws each character as a dot, as a password field does."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "Width, height and type size of every slot."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius on each slot, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Blocks input and dims the whole field, label included."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"default": false,
+			"description": "Appends a red asterisk to the label and makes the code required when a form submits."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline on the slot being typed in. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it. Removing it outright and putting nothing back fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "OtpFieldVerify",
+			"props": {}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "otp-field.tsx",
+			"target": "components/ui/otp-field.tsx",
+			"content": "\"use client\";\n\nimport { Field } from \"@base-ui/react/field\";\nimport { OTPField } from \"@base-ui/react/otp-field\";\nimport { IconCheck } from \"@tabler/icons-react\";\nimport type { ComponentProps } from \"react\";\nimport { Fragment, useEffect, useRef, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, MESSAGE_IN, RADIUS, type Shape, type Size, useShape, useShake } from \"./style\";\n\ntype ValidationType = \"numeric\" | \"alpha\" | \"alphanumeric\";\n\nconst SLOT =\n  \"p:0 bw:1 bs-o:key ta:c fw:500\";\n\nconst SLOT_SIZES: Record<Size, string> = {\n  sm: \"w:9 h:9 fs:md\",\n  md: \"w:11 h:11 fs:lg\",\n  lg: \"w:12 h:12 fs:xl\",\n};\n\nexport interface OTPFieldProps\n  extends Omit<\n    ComponentProps<typeof OTPField.Root>,\n    \"className\" | \"length\" | \"validationType\"\n  > {\n  /**\n   * Text above the slots, wired to the first one through Base UI's\n   * `Field.Label`.\n   */\n  label?: string;\n  /** A line under the slots, for where the code comes from. */\n  description?: string;\n  /**\n   * The code was wrong: the slots shake, the digits clear, and this message\n   * takes the place of `description`.\n   */\n  error?: string;\n  /**\n   * The code was right: the slots turn green, then fold into a key with this\n   * text.\n   */\n  success?: string;\n  /** How many characters the code has, one slot each. */\n  length?: number;\n  /**\n   * Slots per group, with a dash between groups. `0` draws one unbroken row.\n   */\n  groupSize?: number;\n  /**\n   * Which characters a slot accepts. Anything else is dropped as it is typed or\n   * pasted, and the mobile keyboard follows it.\n   */\n  validationType?: ValidationType;\n  /** Draws each character as a dot, as a password field does. */\n  mask?: boolean;\n  /** Width, height and type size of every slot. */\n  size?: Size;\n  /** Corner radius on each slot, inherited from the nearest `Provider`. */\n  shape?: Shape;\n  /** Blocks input and dims the whole field, label included. */\n  disabled?: boolean;\n  /**\n   * Appends a red asterisk to the label and makes the code required when a form\n   * submits.\n   */\n  required?: boolean;\n  /**\n   * The focus outline on the slot being typed in. `true` draws it, `false`\n   * removes it, and a string of Yumma CSS utilities restyles it. Removing it\n   * outright and putting nothing back fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * A one-time code input, one slot per character, in three sizes and three\n * shapes.\n */\nexport default function OTPFieldBase({\n  label,\n  description,\n  error,\n  success,\n  length = 6,\n  groupSize = 3,\n  validationType = \"numeric\",\n  mask = false,\n  size = \"md\",\n  shape: shapeProp,\n  disabled = false,\n  required = false,\n  focus = true,\n  className,\n  ...props\n}: OTPFieldProps) {\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const slots = Array.from({ length }, (_, index) => index);\n  const { value, defaultValue, onValueChange, ...rest } = props;\n  const [own, setOwn] = useState(defaultValue ?? \"\");\n  // a new error: the slots tint and shake, then the digits blur away and clear\n  const [wrong, setWrong] = useState(false);\n  const [fading, setFading] = useState(false);\n  const [folded, setFolded] = useState(false);\n  const row = useShake<HTMLDivElement>(error, 18, \"input\");\n  const last = useRef(error);\n\n  useEffect(() => {\n    if (!error || error === last.current) {\n      last.current = error;\n      return;\n    }\n    last.current = error;\n    setWrong(true);\n    const timers = [\n      setTimeout(() => setFading(true), 560),\n      setTimeout(() => {\n        setOwn(\"\");\n        onValueChange?.(\"\", undefined as never);\n        setFading(false);\n        row.current?.querySelector(\"input\")?.focus();\n      }, 800),\n      setTimeout(() => setWrong(false), 1100),\n    ];\n    return () => timers.forEach(clearTimeout);\n  }, [error, onValueChange, row]);\n\n  useEffect(() => {\n    setFolded(false);\n    if (!success) return;\n    const timer = setTimeout(() => setFolded(true), 1400);\n    return () => clearTimeout(timer);\n  }, [success]);\n\n  // each color picked once by state, never overridden\n  const tone = success\n    ? \"bc:green-5 bg:green-5/10 c:green-6\"\n    : wrong\n      ? \"bc:red-5 bg:red-5/10 c:red-5\"\n      : error\n        ? \"bc:red-5 bg:field c:label\"\n        : \"bc:rim bg:field c:label\";\n\n  return (\n    <Field.Root\n      disabled={disabled}\n      className={`d:f fd:c ai:c g:2 ${disabled ? \"o:60 c:na\" : \"\"}`}\n    >\n      {label && (\n        <Field.Label className=\"c:label fs:sm fw:500\">\n          {label}\n          {required && <span className=\"c:red-5\"> *</span>}\n        </Field.Label>\n      )}\n\n      <div className=\"p:r d:f jc:c\">\n      <OTPField.Root\n        ref={row}\n        data-shake\n        length={length}\n        validationType={validationType}\n        mask={mask}\n        required={required}\n        value={value ?? own}\n        onValueChange={(next, details) => {\n          setOwn(next);\n          onValueChange?.(next, details);\n        }}\n        aria-invalid={error ? true : undefined}\n        // opacity and blur together, which no single transition-property names\n        className={`d:f ai:c g:2 tp:a tdu:200 ttf:out-quart @prm:tp:none ${folded ? \"o:0 fb:4 pe:none\" : \"\"}`}\n        {...rest}\n      >\n        {slots.map((index) => (\n          <Fragment key={index}>\n            {index > 0 && groupSize > 0 && index % groupSize === 0 && (\n              <OTPField.Separator className=\"w:2 h:px bg:hint\" />\n            )}\n            <OTPField.Input\n              className={merge(\n                outline,\n                SLOT,\n                SLOT_SIZES[size],\n                RADIUS.control[shape],\n                className,\n                tone,\n              )}\n              // the digit alone blurs away: its shadow spreads as its color fades\n              style={{\n                // on success the digits turn one after another\n                transition: ([\"color 220ms\", \"text-shadow 220ms\", \"background-color 400ms\", \"border-color 400ms\"] as const)\n                  .map((part) => `${part} ${success ? index * 40 : 0}ms`)\n                  .join(\", \"),\n                ...(fading\n                  ? { color: \"transparent\", textShadow: \"0 0 10px transparent\" }\n                  : wrong\n                    ? { textShadow: \"0 0 0 currentColor\" }\n                    : {}),\n              }}\n            />\n          </Fragment>\n        ))}\n      </OTPField.Root>\n        {success && (\n          <span\n            aria-hidden={!folded}\n            className={merge(\n              \"p:a t:50% tty:-half d:if ai:c g:2 h:10 px:4 bg:green-7 c:white fw:500 fs:sm bs-o:key-fill pe:none\",\n              \"tp:ot tdu:250 ttf:out-quart @prm:tp:none\",\n              RADIUS.control[shape],\n              folded ? \"o:100 s:100\" : \"o:0 s:97\",\n            )}\n          >\n            <IconCheck aria-hidden className=\"w:4 h:4\" />\n            {success}\n          </span>\n        )}\n      </div>\n\n      {(error ?? description) && (\n        <Field.Description\n          key={error ?? description}\n          className={`m:0 tw:p fs:xs ${error ? `c:red-5 ${MESSAGE_IN}` : \"c:hint\"}`}\n        >\n          {error ?? description}\n        </Field.Description>\n      )}\n    </Field.Root>\n  );\n}\n"
+		}
+	]
+}

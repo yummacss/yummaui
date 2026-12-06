@@ -1,0 +1,156 @@
+{
+	"id": "field",
+	"component": "field",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A labelled input, in three sizes and three shapes, with an optional icon and error or success states.",
+	"props": [
+		{
+			"name": "label",
+			"type": "none",
+			"example": "File name",
+			"description": "Text above the control. `Field.Root` and `Field.Label` associate it automatically, so no `id`/`htmlFor` bookkeeping is needed.",
+			"typeName": "string"
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"description": "A line under the control, for format or context. Replaced by `error` or `success` when either is set.",
+			"example": "Letters, numbers and dashes. No spaces."
+		},
+		{
+			"name": "error",
+			"type": "string",
+			"description": "Red border, a warning icon & this message in place of `description`. Wins over `success` if both are set."
+		},
+		{
+			"name": "success",
+			"type": "string",
+			"description": "Green border, a check icon & this message in place of `description`."
+		},
+		{
+			"name": "icon",
+			"type": "none",
+			"typeName": "ReactNode",
+			"example": null,
+			"exampleIcon": "IconFile",
+			"description": "Any icon. It is positioned over the control, so pass the glyph and nothing else. Hidden once `error` or `success` is set, which claim the trailing slot for their own icon."
+		},
+		{
+			"name": "iconPosition",
+			"type": "enum",
+			"values": ["leading", "trailing"],
+			"default": "leading",
+			"description": "Which end `icon` sits at."
+		},
+		{
+			"name": "iconInteractive",
+			"type": "boolean",
+			"default": false,
+			"description": "Lets `icon` receive pointer events, for an inline button, a clear or reveal toggle, instead of a decorative glyph."
+		},
+		{
+			"name": "prefixNode",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "Static content flush against the control's leading edge, like a URL scheme. Mutually exclusive with `icon`/`suffix` in practice: each claims the same row."
+		},
+		{
+			"name": "suffix",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "Static content flush against the control's trailing edge, like a domain suffix."
+		},
+		{
+			"name": "placeholder",
+			"type": "string",
+			"example": "quarterly-report.pdf",
+			"description": "Placeholder text."
+		},
+		{
+			"name": "type",
+			"type": "string",
+			"default": "text",
+			"description": "Native input type. For a password field with a visibility toggle, see the Password recipe rather than `type=\"password\"` here."
+		},
+		{
+			"name": "revealable",
+			"type": "boolean",
+			"default": false,
+			"description": "Adds a trailing button that shows and hides the value, for password fields. Always trailing and always interactive, so it overrides `iconPosition` and `icon`."
+		},
+		{
+			"name": "invalid",
+			"type": "boolean",
+			"default": false,
+			"description": "A red border with no message, such as while Form marks a failed submit. `error` also shows its text."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "Height and width of the control."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Blocks interaction and dims the whole field, label included."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"default": false,
+			"description": "Appends a red asterisk to the label & sets the control's native `required` attribute."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "FieldInvite",
+			"props": {}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "field.tsx",
+			"target": "components/ui/field.tsx",
+			"content": "\"use client\";\n\nimport { Field } from \"@base-ui/react/field\";\nimport { Toggle } from \"@base-ui/react/toggle\";\nimport { IconAlertTriangle, IconCheck, IconEye, IconEyeOff } from \"@tabler/icons-react\";\nimport { type ComponentProps, type ReactNode, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, FOCUS_WITHIN, INPUT_TEXT, MESSAGE_IN, RADIUS, type Shape, type Size, SIZE, useShape, useShake } from \"./style\";\n\ntype IconSide = \"leading\" | \"trailing\";\ntype Status = \"default\" | \"error\" | \"success\";\n\nconst ICON_PADDING: Record<IconSide, string> = {\n  leading: \"pl:9 pr:3\",\n  trailing: \"pl:3 pr:9\",\n};\n\nconst STATUS_BORDER: Record<Status, string> = {\n  default: \"bc:rim\",\n  error: \"bc:red-5\",\n  success: \"bc:green-5\",\n};\n\nconst STATUS_OUTLINE: Record<Status, string> = {\n  default: \"\",\n  error: \"oc:red-2/60 fv:bc:red-3\",\n  success: \"oc:green-2/60 fv:bc:green-3\",\n};\n\nconst STATUS_OUTLINE_WITHIN: Record<Status, string> = {\n  default: \"\",\n  error: \"fw:oc:red-2/60 fw:bc:red-3\",\n  success: \"fw:oc:green-2/60 fw:bc:green-3\",\n};\n\nconst STATUS_ICON: Record<Status, string> = {\n  default: \"\",\n  error: \"c:red-5\",\n  success: \"c:green-5\",\n};\n\nconst STATUS_MESSAGE: Record<Status, string> = {\n  default: \"c:hint\",\n  error: \"c:red-5\",\n  success: \"c:green-6\",\n};\n\nexport interface FieldProps\n  extends Omit<ComponentProps<typeof Field.Control>, \"size\"> {\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n  /**\n   * The focus outline: `true` draws it, `false` removes it and the danger,\n   * error & success tints, and Yumma CSS utilities restyle it on every\n   * focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Text above the control. `Field.Root` and `Field.Label` associate it\n   * automatically, so no `id`/`htmlFor` bookkeeping is needed.\n   */\n  label?: string;\n\n  /**\n   * A line under the control, for format or context. Replaced by `error` or\n   * `success` when either is set.\n   */\n  description?: string;\n\n  /**\n   * Red border, a warning icon & this message in place of `description`. Wins\n   * over `success` if both are set.\n   */\n  error?: string;\n\n  /**\n   * A red border with no message, such as while Form marks a failed submit.\n   * `error` also shows its text.\n   */\n  invalid?: boolean;\n\n  /** Green border, a check icon & this message in place of `description`. */\n  success?: string;\n  /** Height and width of the control. */\n  size?: Size;\n  /** Corner radius, inherited from the nearest `Provider`. */\n  shape?: Shape;\n\n  /**\n   * Any icon. It is positioned over the control, so pass the glyph and nothing\n   * else. Hidden once `error` or `success` is set, which claim the trailing\n   * slot for their own icon.\n   */\n  icon?: ReactNode;\n  /** Which end `icon` sits at. */\n  iconPosition?: IconSide;\n\n  /**\n   * Lets `icon` receive pointer events, for an inline button, a clear or reveal\n   * toggle, instead of a decorative glyph.\n   */\n  iconInteractive?: boolean;\n\n  /**\n   * Static content flush against the control's leading edge, like a URL scheme.\n   * Mutually exclusive with `icon`/`suffix` in practice: each claims the same\n   * row.\n   */\n  prefixNode?: ReactNode;\n\n  /**\n   * Static content flush against the control's trailing edge, like a domain\n   * suffix.\n   */\n  suffix?: ReactNode;\n\n  /**\n   * Adds a trailing button that shows and hides the value, for password fields.\n   * Always trailing and always interactive, so it overrides `iconPosition` and\n   * `icon`.\n   */\n  revealable?: boolean;\n}\n\n/**\n * A labelled input, in three sizes and three shapes, with an optional icon and\n * error or success states.\n */\nexport default function FieldBase({\n  label,\n  description,\n  error,\n  invalid = false,\n  success,\n  size = \"md\",\n  shape: shapeProp,\n  icon,\n  iconPosition = \"leading\",\n  iconInteractive = false,\n  prefixNode,\n  suffix,\n  revealable = false,\n  disabled,\n  required,\n  className,\n  focus = true,\n  type,\n  ...props\n}: FieldProps) {\n  const shape = useShape(shapeProp);\n  const [revealed, setRevealed] = useState(false);\n  // what the border says, and what the icon & message say: invalid only colors\n  const marked: Status = error ? \"error\" : success ? \"success\" : \"default\";\n  const status: Status = invalid && marked === \"default\" ? \"error\" : marked;\n  const outline = focus\n    ? merge(FOCUS, STATUS_OUTLINE[status], focus === true ? \"\" : focus)\n    : \"\";\n  const message = error ?? success ?? description;\n  const box = useShake<HTMLDivElement>(error);\n  const reveal = revealable;\n  const controlType = reveal && revealed ? \"text\" : type;\n  const trailingIcon = reveal ? (\n    <Toggle\n      aria-label={revealed ? \"Hide\" : \"Show\"}\n      pressed={revealed}\n      onPressedChange={setRevealed}\n      disabled={disabled}\n      className={merge(\n        outline,\n        \"d:f ai:c jc:c w:6 h:6 m:-1 p:0 bg:transparent bw:0 c:hint c:p us:none\",\n        RADIUS.item[shape],\n      )}\n    >\n      {revealed ? (\n        <IconEye className=\"w:4 h:4\" />\n      ) : (\n        <IconEyeOff className=\"w:4 h:4\" />\n      )}\n    </Toggle>\n  ) : (\n    icon\n  );\n  const activeIcon = reveal ? trailingIcon : icon;\n  const showDecorativeIcon = Boolean(activeIcon) && marked === \"default\";\n  const activeSide: IconSide =\n    reveal || marked !== \"default\" ? \"trailing\" : iconPosition;\n  const hasAffix = Boolean(prefixNode) || Boolean(suffix);\n\n  const controlClasses = merge(\n    outline,\n    \"bg:field bs-o:key c:label bw:1\",\n    INPUT_TEXT,\n    SIZE.height[size],\n    SIZE.width[size],\n    RADIUS.control[shape],\n    STATUS_BORDER[status],\n    showDecorativeIcon || marked !== \"default\"\n      ? ICON_PADDING[activeSide]\n      : \"px:3\",\n    className,\n  );\n\n  // the affixes sit inside the box, so the box takes the focus outline\n  // the box around a plain input takes the width, so the status icon sits inside the input's edge\n  const widths = (className ?? \"\").split(/\\s+/).filter((token) => /(^|:)(min-|max-)?w:/.test(token));\n  const plainBoxClasses = merge(\"d:f p:r ai:c\", SIZE.width[size], ...widths);\n  const affixBoxClasses = merge(\n    focus\n      ? merge(\n          FOCUS_WITHIN,\n          STATUS_OUTLINE_WITHIN[status],\n          focus === true ? \"\" : focus.replace(/\\bfv:/g, \"fw:\"),\n        )\n      : \"\",\n    \"d:f ai:c g:2 px:3 bg:field bs-o:key bw:1\",\n    INPUT_TEXT,\n    SIZE.height[size],\n    SIZE.width[size],\n    RADIUS.control[shape],\n    STATUS_BORDER[status],\n    className,\n  );\n\n  return (\n    <Field.Root\n      name={props.name}\n      disabled={disabled}\n      className={`d:f fd:c g:2 c:label fs:sm ${disabled ? \"o:60 c:na\" : \"\"}`}\n    >\n      {label && (\n        <Field.Label className=\"fw:500\">\n          {label}\n          {required && <span className=\"c:red-5\"> *</span>}\n        </Field.Label>\n      )}\n\n      {hasAffix ? (\n        <div ref={box} data-shake className={affixBoxClasses}>\n          {showDecorativeIcon && activeSide === \"leading\" && (\n            <span\n              className={merge(\n                \"d:f ai:c fs:0 c:hint\",\n                !(iconInteractive || reveal) && \"pe:none\",\n              )}\n            >\n              {activeIcon}\n            </span>\n          )}\n          {prefixNode && (\n            <span className=\"d:f ai:c fs:0 c:hint\">{prefixNode}</span>\n          )}\n          <Field.Control\n            required={required}\n            type={controlType}\n            className={`f:1 min-w:0 h:100% p:0 bw:0 bg:transparent c:label os:none ${INPUT_TEXT}`}\n            {...props}\n          />\n          {suffix && <span className=\"d:f ai:c fs:0 c:hint\">{suffix}</span>}\n          {showDecorativeIcon && activeSide === \"trailing\" && (\n            <span\n              className={merge(\n                \"d:f ai:c fs:0 c:hint\",\n                !(iconInteractive || reveal) && \"pe:none\",\n              )}\n            >\n              {activeIcon}\n            </span>\n          )}\n          {marked !== \"default\" && (\n            <span className={`d:f ai:c fs:0 pe:none ${STATUS_ICON[marked]}`}>\n              {marked === \"error\" ? (\n                <IconAlertTriangle className=\"w:4 h:4\" />\n              ) : (\n                <IconCheck className=\"w:4 h:4\" />\n              )}\n            </span>\n          )}\n        </div>\n      ) : (\n        <div ref={box} data-shake className={plainBoxClasses}>\n          {showDecorativeIcon && (\n            <span\n              className={merge(\n                \"d:f p:a ai:c c:hint\",\n                !(iconInteractive || reveal) && \"pe:none\",\n                activeSide === \"leading\" ? \"l:3\" : \"r:3\",\n              )}\n            >\n              {activeIcon}\n            </span>\n          )}\n          <Field.Control\n            required={required}\n            type={controlType}\n            className={(state) =>\n              // invalid stays red while focused, where Form leaves it after a failed submit\n              merge(\n                controlClasses,\n                \"w:100%\",\n                state.valid === false &&\n                  merge(STATUS_BORDER.error, focus ? STATUS_OUTLINE.error : \"\"),\n              )\n            }\n            {...props}\n          />\n          {marked !== \"default\" && (\n            <span className={`d:f p:a r:3 ai:c pe:none ${STATUS_ICON[marked]}`}>\n              {marked === \"error\" ? (\n                <IconAlertTriangle className=\"w:4 h:4\" />\n              ) : (\n                <IconCheck className=\"w:4 h:4\" />\n              )}\n            </span>\n          )}\n        </div>\n      )}\n\n      {message && (\n        <Field.Description\n          key={message}\n          // a Form's error takes the description's place\n          className={(state) =>\n            `fs:xs ${STATUS_MESSAGE[marked]} ${marked === \"default\" ? \"\" : MESSAGE_IN} ${state.valid === false && marked === \"default\" ? \"d:none\" : \"\"}`\n          }\n        >\n          {message}\n        </Field.Description>\n      )}\n      {/* what a surrounding Form reports, by this field's name */}\n      <Field.Error className={`fs:xs c:red-5 ${MESSAGE_IN}`} />\n    </Field.Root>\n  );\n}\n"
+		}
+	]
+}

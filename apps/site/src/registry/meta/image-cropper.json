@@ -1,0 +1,70 @@
+{
+  "summary": "A picture panned and zoomed inside a round or square frame, for an avatar or a cover; it reports the crop as a PNG.",
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "description": "The picture to crop."
+    },
+    {
+      "name": "onChange",
+      "type": "none",
+      "typeName": "(png: string) => void",
+      "description": "Called with the cropped picture as a PNG, after each pan or zoom settles."
+    },
+    {
+      "name": "crop",
+      "type": "enum",
+      "values": [
+        "circle",
+        "square"
+      ],
+      "default": "circle",
+      "description": "A round crop for avatars, or a square one."
+    },
+    {
+      "name": "maxZoom",
+      "type": "number",
+      "default": 3,
+      "description": "How far the slider zooms in."
+    },
+    {
+      "name": "outputSize",
+      "type": "number",
+      "default": 256,
+      "description": "The cropped picture's width and height in pixels."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": [
+        "none",
+        "rounded",
+        "pill"
+      ],
+      "default": "rounded",
+      "description": "Corner radius of the frame, inherited from the nearest `Provider`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+    },
+    {
+      "name": "focus",
+      "type": "boolean",
+      "typeName": "boolean | string",
+      "default": true,
+      "description": "The focus outline: `true` draws it, `false` removes it, and Stylecent utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+    }
+  ],
+  "scene": [
+    {
+      "component": "ImageCropper",
+      "className": "w:80 max-w:100%",
+      "props": {
+        "src": "/demo/landscape-3.svg"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+	"id": "card",
+	"component": "card",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A raised panel with a heading and anything under it.",
+	"props": [
+		{
+			"name": "title",
+			"type": "string",
+			"example": "Monthly revenue",
+			"description": "The heading at the top."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"example": "Across every plan, after refunds.",
+			"description": "A line under the title."
+		},
+		{
+			"name": "children",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "What the card holds under the heading, buttons included."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the card, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		}
+	],
+	"scene": [
+		{
+			"component": "Card",
+			"className": "w:88 max-w:100%",
+			"props": {
+				"title": "Monthly revenue",
+				"description": "Across every plan, after refunds."
+			},
+			"children": [
+				{
+					"tag": "div",
+					"className": "d:f ai:b g:2",
+					"children": [
+						{
+							"text": "$48,210",
+							"className": "fs:3xl fw:600 fvn:tn"
+						},
+						{
+							"text": "+12.4%",
+							"className": "c:green-6 fs:sm fw:500"
+						}
+					]
+				},
+				{
+					"tag": "div",
+					"className": "d:f fw:w jc:fe g:2",
+					"children": [
+						{
+							"component": "Button",
+							"props": {
+								"variant": "secondary",
+								"size": "sm"
+							},
+							"children": "Export"
+						},
+						{
+							"component": "Button",
+							"props": {
+								"size": "sm"
+							},
+							"children": "View report"
+						}
+					]
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "card.tsx",
+			"target": "components/ui/card.tsx",
+			"content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { RADIUS, type Shape, useShape } from \"./style\";\n\nexport interface CardProps {\n  /** The heading at the top. */\n  title?: string;\n  /** A line under the title. */\n  description?: string;\n  /** What the card holds under the heading, buttons included. */\n  children?: ReactNode;\n  /** Corner radius of the card, inherited from the nearest `Provider`. */\n  shape?: Shape;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/** A raised panel with a heading and anything under it. */\nexport default function Card({\n  title,\n  description,\n  children,\n  shape: shapeProp,\n  className,\n}: CardProps) {\n  const shape = useShape(shapeProp);\n\n  return (\n    <div\n      className={merge(\n        \"d:f fd:c g:4 p:5 bw:1 bc:rim bg:raised bs-o:key c:label\",\n        RADIUS.popup[shape],\n        className,\n      )}\n    >\n      {(title || description) && (\n        <div className=\"d:f fd:c g:1\">\n          {title && <span className=\"fw:600\">{title}</span>}\n          {description && <span className=\"c:hint fs:sm\">{description}</span>}\n        </div>\n      )}\n      {children}\n    </div>\n  );\n}\n"
+		}
+	]
+}

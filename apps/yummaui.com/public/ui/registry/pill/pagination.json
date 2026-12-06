@@ -1,0 +1,114 @@
+{
+	"id": "pagination",
+	"component": "pagination",
+	"variant": "base",
+	"kind": "component",
+	"summary": "Previous and Next keys around the page numbers, folding to \"Page 3 of 10\" on a phone.",
+	"props": [
+		{
+			"name": "total",
+			"type": "number",
+			"description": "How many pages there are."
+		},
+		{
+			"name": "page",
+			"type": "number",
+			"description": "The current page, counting from 1. Controlled; pair with `onPageChange`.",
+			"controlled": true,
+			"handler": "onPageChange"
+		},
+		{
+			"name": "defaultPage",
+			"type": "number",
+			"default": 1,
+			"description": "The page it starts on when uncontrolled."
+		},
+		{
+			"name": "onPageChange",
+			"type": "none",
+			"typeName": "(page: number) => void",
+			"description": "Called with the new page whenever it changes."
+		},
+		{
+			"name": "siblings",
+			"type": "number",
+			"default": 1,
+			"description": "Pages shown on each side of the current one before a gap."
+		},
+		{
+			"name": "previousLabel",
+			"type": "string",
+			"default": "Previous",
+			"description": "What the button before the pages says."
+		},
+		{
+			"name": "nextLabel",
+			"type": "string",
+			"default": "Next",
+			"description": "What the button after the pages says."
+		},
+		{
+			"name": "ariaLabel",
+			"type": "string",
+			"default": "Pagination",
+			"description": "What the landmark is called for screen readers."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the buttons, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "Slides the current page's key to the next. Turn it off for one that jumps, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "Pagination",
+			"props": {
+				"total": 10,
+				"defaultPage": 3
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "pagination.tsx",
+			"target": "components/ui/pagination.tsx",
+			"content": "\"use client\";\n\nimport { Button } from \"@base-ui/react/button\";\nimport { IconChevronLeft, IconChevronRight } from \"@tabler/icons-react\";\nimport { useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, Roll, type Shape, useAnimated, useIndicator, useShape } from \"./style\";\n\nexport interface PaginationProps {\n  /** How many pages there are. */\n  total: number;\n  /**\n   * The current page, counting from 1. Controlled; pair with `onPageChange`.\n   */\n  page?: number;\n  /** The page it starts on when uncontrolled. */\n  defaultPage?: number;\n  /** Called with the new page whenever it changes. */\n  onPageChange?: (page: number) => void;\n  /** Pages shown on each side of the current one before a gap. */\n  siblings?: number;\n  /** What the button before the pages says. */\n  previousLabel?: string;\n  /** What the button after the pages says. */\n  nextLabel?: string;\n  /** What the landmark is called for screen readers. */\n  ariaLabel?: string;\n  /** Corner radius of the buttons, inherited from the nearest `Provider`. */\n  shape?: Shape;\n  /**\n   * Slides the current page's key to the next. Turn it off for one that jumps,\n   * or when the user has asked for reduced motion. Inherits the nearest\n   * `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * The focus outline: `true` draws it, `false` removes it and the danger,\n   * error & success tints, and Yumma CSS utilities restyle it on every\n   * focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/** The pages to show: numbers, and `null` where a run is left out. */\nfunction pagesOf(page: number, total: number, siblings: number) {\n  const shown = new Set([1, total]);\n  for (let at = page - siblings; at <= page + siblings; at++)\n    if (at >= 1 && at <= total) shown.add(at);\n  const sorted = [...shown].sort((a, b) => a - b);\n  const out: (number | null)[] = [];\n  sorted.forEach((at, index) => {\n    const before = sorted[index - 1];\n    if (before !== undefined && at - before === 2) out.push(at - 1);\n    else if (before !== undefined && at - before > 2) out.push(null);\n    out.push(at);\n  });\n  return out;\n}\n\n/**\n * Previous and Next keys around the page numbers, folding to \"Page 3 of 10\" on\n * a phone.\n */\nexport default function Pagination({\n  total,\n  page: controlled,\n  defaultPage = 1,\n  onPageChange,\n  siblings = 1,\n  previousLabel = \"Previous\",\n  nextLabel = \"Next\",\n  ariaLabel = \"Pagination\",\n  shape: shapeProp,\n  animated: animatedProp,\n  focus = true,\n  className,\n}: PaginationProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const indicator = useIndicator<HTMLUListElement>();\n  const [own, setOwn] = useState(defaultPage);\n  const page = Math.min(Math.max(controlled ?? own, 1), Math.max(total, 1));\n  const go = (next: number) => {\n    if (controlled === undefined) setOwn(next);\n    onPageChange?.(next);\n  };\n\n  const key = (off: boolean) =>\n    merge(\n      outline,\n      \"d:if ai:c jc:c g:1 h:9 min-w:9 px:2 @sm:px:3 bw:1 bg:raised bs-o:key bc:rim c:label fs:sm fw:500 us:none\",\n      off ? \"o:50 c:na\" : \"c:p h:bg:well\",\n      RADIUS.control[shape],\n    );\n  const number = (current: boolean) =>\n    merge(\n      outline,\n      \"p:r zi:10 d:if ai:c jc:c h:9 min-w:9 px:2 bw:0 fs:sm fw:500 fvn:tn us:none c:p\",\n      current ? \"bg:transparent c:on-fill\" : \"bg:transparent c:hint h:c:label h:bg:well\",\n      RADIUS.control[shape],\n    );\n\n  return (\n    <nav aria-label={ariaLabel} className={merge(\"d:f ai:c g:2\", className)}>\n      <Button\n        className={key(page <= 1)}\n        disabled={page <= 1}\n        onClick={() => go(page - 1)}\n        aria-label={previousLabel}\n      >\n        <IconChevronLeft aria-hidden className=\"w:4 h:4\" />\n        <span aria-hidden className=\"d:none @sm:d:i\">\n          {previousLabel}\n        </span>\n      </Button>\n      <ul ref={indicator.ref} className=\"p:r d:none @sm:d:f ai:c g:1 m:0 p:0 lst:none\">\n        <li\n          aria-hidden\n          style={indicator.style}\n          className={merge(\n            \"p:a l:0 t:0 zi:0 bg:fill bs-o:key-fill\",\n            RADIUS.control[shape],\n            animated && indicator.ready && \"tp:a tdu:250 ttf:out-quart @prm:tp:none\",\n          )}\n        />\n        {pagesOf(page, total, siblings).map((at, index) => (\n          // keyed by place, so a slot rolls from one number to the next as the window moves\n          // biome-ignore lint/suspicious/noArrayIndexKey: the slots are positional\n          <li key={index}>\n            {at === null ? (\n              <span aria-hidden className=\"d:if ai:c jc:c h:9 min-w:9 c:hint fs:sm\">\n                …\n              </span>\n            ) : (\n              <Button\n                className={number(at === page)}\n                aria-current={at === page ? \"page\" : undefined}\n                data-pressed={at === page ? \"\" : undefined}\n                aria-label={`Page ${at}`}\n                onClick={() => go(at)}\n              >\n                <Roll value={at} text={String(at)} still={!animated} />\n              </Button>\n            )}\n          </li>\n        ))}\n      </ul>\n      <span aria-live=\"polite\" className=\"@sm:d:none c:hint fs:sm fvn:tn\">\n        Page {page} of {total}\n      </span>\n      <Button\n        className={key(page >= total)}\n        disabled={page >= total}\n        onClick={() => go(page + 1)}\n        aria-label={nextLabel}\n      >\n        <span aria-hidden className=\"d:none @sm:d:i\">\n          {nextLabel}\n        </span>\n        <IconChevronRight aria-hidden className=\"w:4 h:4\" />\n      </Button>\n    </nav>\n  );\n}\n"
+		}
+	]
+}

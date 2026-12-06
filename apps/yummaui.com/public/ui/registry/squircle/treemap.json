@@ -1,0 +1,123 @@
+{
+	"id": "treemap",
+	"component": "treemap",
+	"variant": "base",
+	"kind": "component",
+	"summary": "Shares of a whole as tiles sized by value, shaded in steps of the fill so the accent recolors them. Each tile is a button; arrow keys move between them.",
+	"props": [
+		{
+			"name": "data",
+			"type": "none",
+			"typeName": "TreemapItem[]",
+			"example": [
+				{
+					"label": "Videos",
+					"value": 84
+				},
+				{
+					"label": "Photos",
+					"value": 52
+				},
+				{
+					"label": "Apps",
+					"value": 40
+				}
+			],
+			"description": "The shares, in any order; the map sorts them biggest first."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"default": "Total",
+			"description": "The heading over the map, and its accessible name."
+		},
+		{
+			"name": "unit",
+			"type": "string",
+			"description": "The unit every value is read in."
+		},
+		{
+			"name": "locale",
+			"type": "string",
+			"default": "en-US",
+			"description": "Formats the values and shares."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the card and the tiles, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes on the map itself, such as its height, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline on each tile. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it. Removing it outright and putting nothing back fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "Treemap",
+			"props": {
+				"data": [
+					{
+						"label": "Videos",
+						"value": 84
+					},
+					{
+						"label": "Photos",
+						"value": 52
+					},
+					{
+						"label": "Apps",
+						"value": 40
+					},
+					{
+						"label": "Documents",
+						"value": 28
+					},
+					{
+						"label": "Music",
+						"value": 18
+					},
+					{
+						"label": "System",
+						"value": 14
+					},
+					{
+						"label": "Archives",
+						"value": 12
+					},
+					{
+						"label": "Other",
+						"value": 8
+					}
+				],
+				"label": "Disk usage",
+				"unit": "GB"
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "treemap.tsx",
+			"target": "components/ui/treemap.tsx",
+			"content": "\"use client\";\n\nimport { type KeyboardEvent, useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, type Shape, useShape } from \"./style\";\n\n// one step of the fill per rank, so the accent recolors the map; the lightest repeats\nconst TONES = [\n  \"bg:fill c:on-fill\",\n  \"bg:fill/80 c:on-fill\",\n  \"bg:fill/60 c:on-fill\",\n  \"bg:fill/40 c:label\",\n  \"bg:fill/25 c:label\",\n  \"bg:fill/15 c:label\",\n];\n\nexport interface TreemapItem {\n  /** Its name on the tile and in its label. */\n  label: string;\n  /** Its size, in `unit`. */\n  value: number;\n}\n\nexport interface TreemapProps {\n  /** The shares, in any order; the map sorts them biggest first. */\n  data: TreemapItem[];\n  /** The heading over the map, and its accessible name. */\n  label?: string;\n  /** The unit every value is read in. */\n  unit?: string;\n  /** Formats the values and shares. */\n  locale?: string;\n  /**\n   * Corner radius of the card and the tiles, inherited from the nearest\n   * `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The focus outline on each tile. `true` draws it, `false` removes it, and a\n   * string of Yumma CSS utilities restyles it. Removing it outright and putting\n   * nothing back fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes on the map itself, such as its height, folded in last by\n   * `merge`, so they replace the component's own class for the same utility.\n   */\n  className?: string;\n}\n\ninterface Tile extends TreemapItem {\n  x: number;\n  y: number;\n  w: number;\n  h: number;\n}\n\n// lays the values out in rows that keep each tile as close to square as it can\nfunction squarify(items: TreemapItem[], width: number, height: number): Tile[] {\n  const total = items.reduce((sum, item) => sum + item.value, 0) || 1;\n  const scale = (width * height) / total;\n  const tiles: Tile[] = [];\n  let rest = items.map((item) => ({ ...item, area: item.value * scale }));\n  let box = { x: 0, y: 0, w: width, h: height };\n\n  const worst = (row: { area: number }[], side: number) => {\n    const sum = row.reduce((acc, item) => acc + item.area, 0);\n    const max = Math.max(...row.map((item) => item.area));\n    const min = Math.min(...row.map((item) => item.area));\n    return Math.max((side * side * max) / (sum * sum), (sum * sum) / (side * side * min));\n  };\n\n  while (rest.length) {\n    const side = Math.min(box.w, box.h);\n    const row = [rest[0]];\n    let i = 1;\n    while (i < rest.length && worst([...row, rest[i]], side) <= worst(row, side)) {\n      row.push(rest[i]);\n      i++;\n    }\n    rest = rest.slice(i);\n    const sum = row.reduce((acc, item) => acc + item.area, 0);\n    const across = box.w >= box.h;\n    const thick = sum / side;\n    let offset = 0;\n    for (const item of row) {\n      const length = item.area / thick;\n      tiles.push(\n        across\n          ? { ...item, x: box.x, y: box.y + offset, w: thick, h: length }\n          : { ...item, x: box.x + offset, y: box.y, w: length, h: thick },\n      );\n      offset += length;\n    }\n    box = across\n      ? { x: box.x + thick, y: box.y, w: box.w - thick, h: box.h }\n      : { x: box.x, y: box.y + thick, w: box.w, h: box.h - thick };\n  }\n\n  return tiles;\n}\n\n/**\n * Shares of a whole as tiles sized by value, shaded in steps of the fill so the\n * accent recolors them. Each tile is a button; arrow keys move between them.\n */\nexport default function Treemap({\n  data,\n  label = \"Total\",\n  unit = \"\",\n  locale = \"en-US\",\n  shape: shapeProp,\n  focus = true,\n  className,\n}: TreemapProps) {\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const map = useRef<HTMLDivElement>(null);\n  const tiles = useRef<(HTMLButtonElement | null)[]>([]);\n  const [size, setSize] = useState({ w: 0, h: 0 });\n  const [active, setActive] = useState(0);\n  const [hovered, setHovered] = useState<number | null>(null);\n\n  useEffect(() => {\n    const node = map.current;\n    if (!node) return;\n    const measure = () => setSize({ w: node.clientWidth, h: node.clientHeight });\n    measure();\n    const observer = new ResizeObserver(measure);\n    observer.observe(node);\n    return () => observer.disconnect();\n  }, []);\n\n  const sorted = [...data].sort((a, b) => b.value - a.value);\n  const total = sorted.reduce((sum, item) => sum + item.value, 0);\n  const laid = size.w ? squarify(sorted, size.w, size.h) : [];\n  const number = new Intl.NumberFormat(locale);\n  const percent = new Intl.NumberFormat(locale, { style: \"percent\", maximumFractionDigits: 1 });\n  const amount = (value: number) => `${number.format(value)}${unit ? ` ${unit}` : \"\"}`;\n  const describe = (item: TreemapItem) =>\n    `${item.label}, ${amount(item.value)}, ${percent.format(item.value / (total || 1))}`;\n\n  const move = (event: KeyboardEvent) => {\n    const step: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };\n    let next = active;\n    if (event.key in step) next = active + step[event.key];\n    else if (event.key === \"Home\") next = 0;\n    else if (event.key === \"End\") next = sorted.length - 1;\n    else return;\n    event.preventDefault();\n    next = Math.min(Math.max(next, 0), sorted.length - 1);\n    setActive(next);\n    tiles.current[next]?.focus();\n  };\n\n  const shown = sorted[hovered ?? active];\n\n  return (\n    <div\n      className={merge(\n        \"d:f fd:c g:3 w:120 max-w:100% p:5 bg:raised bs-o:key c:label fvn:tn bw:1 bc:rim\",\n        RADIUS.popup[shape],\n      )}\n    >\n      <div className=\"d:f ai:b jc:sb g:2\">\n        <span className=\"fs:sm fw:600\">{label}</span>\n        <span className=\"c:hint fs:xs\">{amount(total)}</span>\n      </div>\n      <div\n        ref={map}\n        role=\"group\"\n        aria-label={label}\n        onKeyDown={move}\n        onPointerLeave={() => setHovered(null)}\n        className={merge(\"p:r h:72\", className)}\n      >\n        {laid.map((tile, index) => {\n          // the padding and a name need 44px, the size under it 20px more\n          const roomy = tile.w >= 56 && tile.h >= 44;\n          const tall = tile.h >= 64;\n          return (\n            <button\n              key={tile.label}\n              ref={(node) => {\n                tiles.current[index] = node;\n              }}\n              type=\"button\"\n              tabIndex={index === active ? 0 : -1}\n              aria-label={describe(tile)}\n              onFocus={() => setActive(index)}\n              onPointerEnter={() => setHovered(index)}\n              style={{\n                \"--x\": `${tile.x + 2}px`,\n                \"--y\": `${tile.y + 2}px`,\n                \"--w\": `${Math.max(tile.w - 4, 0)}px`,\n                \"--h\": `${Math.max(tile.h - 4, 0)}px`,\n              } as CSSProperties}\n              className={merge(\n                outline,\n                \"p:a l:var(--x) t:var(--y) w:var(--w) h:var(--h) d:f fd:c ai:fs jc:fe p:3 bw:0 o:h ta:l c:p\",\n                TONES[Math.min(index, TONES.length - 1)],\n                RADIUS.block[shape],\n              )}\n            >\n              {roomy && (\n                <>\n                  <span className=\"max-w:100% fs:sm fw:600 ws:nw o:h to:e\">{tile.label}</span>\n                  {tall && <span className=\"max-w:100% fs:xs o:80 ws:nw o:h to:e\">{amount(tile.value)}</span>}\n                </>\n              )}\n            </button>\n          );\n        })}\n      </div>\n      {shown && (\n        <span aria-hidden className=\"fs:xs c:hint\">\n          <span className=\"c:label fw:500\">{shown.label}</span> ·{\" \"}\n          {amount(shown.value)} · {percent.format(shown.value / (total || 1))}\n        </span>\n      )}\n    </div>\n  );\n}\n"
+		}
+	]
+}

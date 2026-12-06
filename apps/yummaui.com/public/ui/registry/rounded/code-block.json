@@ -1,0 +1,138 @@
+{
+	"id": "code-block",
+	"component": "code-block",
+	"variant": "base",
+	"kind": "component",
+	"summary": "Code in a raised card with a file name or tabs, a copy button and marked lines; your highlighter fills the lines.",
+	"props": [
+		{
+			"name": "code",
+			"type": "string",
+			"example": "import { Button } from \"@/components/ui/button\";\n\nexport default function Save() {\n  return (\n    <Button variant=\"primary\" countdown>\n      Save changes\n    </Button>\n  );\n}",
+			"description": "The text to show, and what Copy puts on the clipboard."
+		},
+		{
+			"name": "lines",
+			"type": "none",
+			"typeName": "ReactNode[]",
+			"description": "The same text from your highlighter, one node per line. Without it the lines show plain."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"description": "A file name in the header, beside a file icon."
+		},
+		{
+			"name": "icon",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "A glyph before `title`, in place of the file icon."
+		},
+		{
+			"name": "tabs",
+			"type": "none",
+			"typeName": "CodeBlockTab[]",
+			"description": "Versions of the same snippet, one per tab, such as package managers."
+		},
+		{
+			"name": "highlightLines",
+			"type": "none",
+			"typeName": "number[]",
+			"description": "Lines to mark, counting from 1."
+		},
+		{
+			"name": "lineNumbers",
+			"type": "boolean",
+			"default": true,
+			"description": "Numbers down the left."
+		},
+		{
+			"name": "maxLines",
+			"type": "number",
+			"default": 20,
+			"description": "How many lines show before the block scrolls. Shift and the wheel scroll it sideways."
+		},
+		{
+			"name": "fill",
+			"type": "boolean",
+			"default": false,
+			"description": "Takes its container's height and scrolls inside it, in place of `maxLines`."
+		},
+		{
+			"name": "copyLabel",
+			"type": "string",
+			"default": "Copy",
+			"description": "What the copy button says."
+		},
+		{
+			"name": "copiedLabel",
+			"type": "string",
+			"default": "Copied",
+			"description": "What the copy button says for a moment once it has copied."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the block and its buttons, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The scrollbars fading in while you scroll or hover. Turn it off to keep them shown; reduced motion does the same. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"tag": "div",
+			"className": "d:f fd:c w:120 max-w:100%",
+			"children": [
+				{
+					"component": "CodeBlock",
+					"props": {
+						"title": "save.tsx",
+						"code": "import { Button } from \"@/components/ui/button\";\n\nexport default function Save() {\n  return (\n    <Button variant=\"primary\" countdown>\n      Save changes\n    </Button>\n  );\n}",
+						"highlightLines": [5, 6]
+					}
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "code-block.tsx",
+			"target": "components/ui/code-block.tsx",
+			"content": "\"use client\";\n\nimport { Button } from \"@base-ui/react/button\";\nimport { ScrollArea } from \"@base-ui/react/scroll-area\";\nimport { Tabs } from \"@base-ui/react/tabs\";\nimport { IconCheck, IconCopy, IconFile } from \"@tabler/icons-react\";\nimport { type ReactNode, useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, type Shape, Swap, useAnimated, useShape } from \"./style\";\n\nexport interface CodeBlockTab {\n  /** The tab's name, such as a package manager or a file. */\n  label: string;\n  /** The tab's text, as Copy puts it on the clipboard. */\n  code: string;\n  /** The tab's lines from your highlighter, one node per line. */\n  lines?: ReactNode[];\n}\n\nexport interface CodeBlockProps {\n  /** The text to show, and what Copy puts on the clipboard. */\n  code?: string;\n  /**\n   * The same text from your highlighter, one node per line. Without it the\n   * lines show plain.\n   */\n  lines?: ReactNode[];\n  /** A file name in the header, beside a file icon. */\n  title?: string;\n  /** A glyph before `title`, in place of the file icon. */\n  icon?: ReactNode;\n  /** Versions of the same snippet, one per tab, such as package managers. */\n  tabs?: CodeBlockTab[];\n  /** Lines to mark, counting from 1. */\n  highlightLines?: number[];\n  /** Numbers down the left. */\n  lineNumbers?: boolean;\n  /**\n   * How many lines show before the block scrolls. Shift and the wheel scroll it\n   * sideways.\n   */\n  maxLines?: number;\n  /**\n   * Takes its container's height and scrolls inside it, in place of `maxLines`.\n   */\n  fill?: boolean;\n  /**\n   * The scrollbars fading in while you scroll or hover. Turn it off to keep\n   * them shown; reduced motion does the same. Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /** What the copy button says. */\n  copyLabel?: string;\n  /** What the copy button says for a moment once it has copied. */\n  copiedLabel?: string;\n  /**\n   * Corner radius of the block and its buttons, inherited from the nearest\n   * `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The focus outline: `true` draws it, `false` removes it and the danger,\n   * error & success tints, and Yumma CSS utilities restyle it on every\n   * focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\nfunction Lines({\n  code,\n  lines,\n  highlightLines = [],\n  lineNumbers,\n  maxLines,\n  fill,\n  animated,\n  outline,\n}: {\n  code: string;\n  lines?: ReactNode[];\n  highlightLines?: number[];\n  lineNumbers: boolean;\n  maxLines: number;\n  fill: boolean;\n  animated: boolean;\n  outline: string;\n}) {\n  const rows = lines ?? code.split(\"\\n\");\n\n  const fade = animated\n    ? \"o:0 tp:o tdu:200 ttf:io hovering:o:100 scrolling:o:100 scrolling:tdu:0 @prm:tp:none\"\n    : \"o:100\";\n\n  return (\n    <ScrollArea.Root className={fill ? \"p:r d:f fd:c f:1 min-h:0\" : \"p:r\"}>\n      {/* iOS enlarges text in wide scrolling blocks unless told not to; tabs indent two columns */}\n      <ScrollArea.Viewport\n        tabIndex={0}\n        // each line is 1.25rem, plus the block's 1.5rem of padding\n        className={merge(outline, \"ob:c\", fill ? \"f:1 min-h:0\" : \"max-h:calc(var(--lines)*1.25rem+1.5rem)\")}\n        style={{\n          \"--lines\": maxLines,\n          WebkitTextSizeAdjust: \"100%\",\n          textSizeAdjust: \"100%\",\n          tabSize: 2,\n        } as CSSProperties}\n      >\n        <pre className=\"m:0 py:3\">\n          <code className=\"d:b w:fc min-w:100% ff:m fs:xs lh:5\">\n            {rows.map((line, index) => {\n              const marked = highlightLines.includes(index + 1);\n              return (\n                <span\n                  key={index}\n                  className={`d:b pl:4 pr:6 blw:2 ${marked ? \"bc:label bg:well\" : \"bc:transparent\"}`}\n                >\n                  {lineNumbers && (\n                    <span aria-hidden className=\"d:ib w:6 mr:3 c:hint ta:r us:none\">\n                      {index + 1}\n                    </span>\n                  )}\n                  {line === \"\" ? \"​\" : line}\n                </span>\n              );\n            })}\n          </code>\n        </pre>\n      </ScrollArea.Viewport>\n      <ScrollArea.Scrollbar\n        orientation=\"vertical\"\n        className={merge(\"d:f jc:c w:2 py:1\", fade)}\n      >\n        <ScrollArea.Thumb className=\"w:1 br:9999 bg:hint/50\" />\n      </ScrollArea.Scrollbar>\n      <ScrollArea.Scrollbar\n        orientation=\"horizontal\"\n        className={merge(\"d:f fd:c jc:c h:2 px:1\", fade)}\n      >\n        <ScrollArea.Thumb className=\"h:1 br:9999 bg:hint/50\" />\n      </ScrollArea.Scrollbar>\n    </ScrollArea.Root>\n  );\n}\n\n/**\n * Code in a raised card with a file name or tabs, a copy button and marked\n * lines; your highlighter fills the lines.\n */\nexport default function CodeBlock({\n  code = \"\",\n  lines,\n  title,\n  icon,\n  tabs,\n  highlightLines,\n  lineNumbers = true,\n  maxLines = 20,\n  fill = false,\n  animated: animatedProp,\n  copyLabel = \"Copy\",\n  copiedLabel = \"Copied\",\n  shape: shapeProp,\n  focus = true,\n  className,\n}: CodeBlockProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const [tab, setTab] = useState(tabs?.[0]?.label ?? \"\");\n  const [copied, setCopied] = useState(false);\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);\n\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  const current = tabs?.find((item) => item.label === tab) ?? tabs?.[0];\n  const text = current ? current.code : code;\n\n  const copy = async () => {\n    await navigator.clipboard.writeText(text);\n    setCopied(true);\n    clearTimeout(timer.current);\n    timer.current = setTimeout(() => setCopied(false), 2000);\n  };\n\n  const copyButton = (\n    <Button\n      onClick={copy}\n      className={merge(\n        outline,\n        \"d:f fs:0 ai:c g:1 h:7 px:2 bw:1 bg:raised bs-o:key bc:rim fw:500 us:none c:p h:bg:well\",\n        copied ? \"c:green-7\" : \"c:label\",\n        RADIUS.item[shape],\n      )}\n    >\n      <Swap swapped={copied} from={<IconCopy className=\"w:4 h:4\" />} to={<IconCheck className=\"w:4 h:4\" />} />\n      <span className=\"fs:xs\">{copied ? copiedLabel : copyLabel}</span>\n    </Button>\n  );\n\n  const status = (\n    <span aria-live=\"polite\" className=\"p:a w:px h:px o:h\">\n      {copied ? copiedLabel : \"\"}\n    </span>\n  );\n\n  const frame = merge(\n    \"p:r min-w:0 o:h bw:1 bc:rim bg:raised bs-o:key c:label\",\n    fill && \"d:f fd:c f:1 min-h:0\",\n    RADIUS.popup[shape],\n    className,\n  );\n  const header = \"d:f ai:c jc:sb g:2 h:10 pr:2 bbw:1 bc:line\";\n\n  if (tabs?.length) {\n    return (\n      <Tabs.Root value={tab} onValueChange={(next) => setTab(String(next))} className={frame}>\n        <div className={`${header} pl:2`}>\n          {/* the same well and sliding key as Tabs */}\n          <Tabs.List\n            className={merge(\"d:f p:r min-w:0 bg:well bs-o:sunk\", RADIUS.bar[shape])}\n          >\n            {tabs.map((item) => (\n              <Tabs.Tab\n                key={item.label}\n                value={item.label}\n                className={(state) =>\n                  merge(\n                    outline,\n                    \"p:r zi:10 d:f ai:c fs:0 py:1 px:2 bw:0 bg:transparent fw:500 us:none c:p\",\n                    state.active ? \"c:label\" : \"c:hint h:c:label\",\n                    RADIUS.control[shape],\n                  )\n                }\n              >\n                <span className=\"fs:xs\">{item.label}</span>\n              </Tabs.Tab>\n            ))}\n            <Tabs.Indicator\n              className={merge(\n                \"p:a l:var(--active-tab-left) t:var(--active-tab-top) w:var(--active-tab-width) h:var(--active-tab-height) zi:0 bg:raised bs-o:key bw:1 bc:rim tp:a tdu:300 ttf:out-quart @prm:tp:none\",\n                RADIUS.control[shape],\n              )}\n            />\n          </Tabs.List>\n          {copyButton}\n        </div>\n        {tabs.map((item) => (\n          <Tabs.Panel key={item.label} value={item.label}>\n            <Lines\n              code={item.code}\n              lines={item.lines}\n              highlightLines={highlightLines}\n              lineNumbers={lineNumbers}\n              maxLines={maxLines}\n              fill={fill}\n              animated={animated}\n              outline={outline}\n            />\n          </Tabs.Panel>\n        ))}\n        {status}\n      </Tabs.Root>\n    );\n  }\n\n  return (\n    <div className={frame}>\n      {title ? (\n        <div className={`${header} pl:4`}>\n          <span className=\"d:f ai:c g:2 min-w:0 fs:sm fw:500\">\n            {icon ?? <IconFile aria-hidden className=\"w:4 h:4 c:hint\" />}\n            <span className=\"o:h to:e ws:nw\">{title}</span>\n          </span>\n          {copyButton}\n        </div>\n      ) : null}\n      {title ? (\n        <Lines\n          code={code}\n          lines={lines}\n          highlightLines={highlightLines}\n          lineNumbers={lineNumbers}\n          maxLines={maxLines}\n          fill={fill}\n          animated={animated}\n          outline={outline}\n        />\n      ) : (\n        // without a header, copy sits beside the code rather than over it\n        <div className={fill ? \"d:f f:1 min-h:0\" : \"d:f ai:fs\"}>\n          <div className={fill ? \"d:f fd:c f:1 min-w:0\" : \"f:1 min-w:0\"}>\n            <Lines\n              code={code}\n              lines={lines}\n              highlightLines={highlightLines}\n              lineNumbers={lineNumbers}\n              maxLines={maxLines}\n              fill={fill}\n              animated={animated}\n              outline={outline}\n            />\n          </div>\n          <div className=\"fs:0 pt:2 pr:2\">{copyButton}</div>\n        </div>\n      )}\n      {status}\n    </div>\n  );\n}\n"
+		}
+	]
+}

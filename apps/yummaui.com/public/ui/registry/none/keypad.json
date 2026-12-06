@@ -1,0 +1,111 @@
+{
+	"id": "keypad",
+	"component": "keypad",
+	"variant": "base",
+	"kind": "component",
+	"summary": "Digits as raised keys, for a PIN shown as dots or an amount in its currency. Every key is a button in the Tab order, and the keyboard types digits while any key has focus.",
+	"props": [
+		{
+			"name": "value",
+			"type": "string",
+			"description": "The typed digits, controlled; pair it with `onValueChange`."
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"description": "The typed digits on first render, uncontrolled."
+		},
+		{
+			"name": "onValueChange",
+			"type": "none",
+			"typeName": "(value: string) => void",
+			"description": "Called with the digits whenever they change."
+		},
+		{
+			"name": "length",
+			"type": "number",
+			"default": 4,
+			"description": "How many digits a PIN takes."
+		},
+		{
+			"name": "onComplete",
+			"type": "none",
+			"typeName": "(value: string) => void",
+			"description": "Called once a PIN reaches `length`."
+		},
+		{
+			"name": "currency",
+			"type": "string",
+			"default": "USD",
+			"description": "The currency an amount is in, as an ISO code."
+		},
+		{
+			"name": "locale",
+			"type": "string",
+			"default": "en-US",
+			"description": "Formats the amount's grouping, decimal mark and currency sign."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"description": "The line over the display, and the keypad's accessible name."
+		},
+		{
+			"name": "variant",
+			"type": "enum",
+			"values": ["pin", "amount"],
+			"default": "amount",
+			"description": "A PIN of a fixed length, shown as dots, or an amount with its currency."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the keys, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "Keypad",
+			"props": {
+				"defaultValue": "48"
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "keypad.tsx",
+			"target": "components/ui/keypad.tsx",
+			"content": "\"use client\";\n\nimport { Button } from \"@base-ui/react/button\";\nimport { IconBackspace } from \"@tabler/icons-react\";\nimport { type KeyboardEvent, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, type Shape, useShape } from \"./style\";\n\ntype Variant = \"pin\" | \"amount\";\n\nconst KEY =\n  \"d:f ai:c jc:c h:14 bw:1 bc:rim bg:raised bs-o:key c:label fs:xxl fw:500 fvn:tn us:none c:p tp:t tdu:150 ttf:out-quart a:s:98 a:bg:well @prm:tp:none @prm:a:s:100\";\nconst QUIET =\n  \"d:f ai:c jc:c h:14 bg:transparent c:hint h:c:label us:none c:p tp:t tdu:150 ttf:out-quart a:s:98 @prm:tp:none @prm:a:s:100\";\n\nexport interface KeypadProps {\n  /** A PIN of a fixed length, shown as dots, or an amount with its currency. */\n  variant?: Variant;\n  /** The typed digits, controlled; pair it with `onValueChange`. */\n  value?: string;\n  /** The typed digits on first render, uncontrolled. */\n  defaultValue?: string;\n  /** Called with the digits whenever they change. */\n  onValueChange?: (value: string) => void;\n  /** How many digits a PIN takes. */\n  length?: number;\n  /** Called once a PIN reaches `length`. */\n  onComplete?: (value: string) => void;\n  /** The currency an amount is in, as an ISO code. */\n  currency?: string;\n  /** Formats the amount's grouping, decimal mark and currency sign. */\n  locale?: string;\n  /** The line over the display, and the keypad's accessible name. */\n  label?: string;\n  /** Corner radius of the keys, inherited from the nearest `Provider`. */\n  shape?: Shape;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * Digits as raised keys, for a PIN shown as dots or an amount in its currency.\n * Every key is a button in the Tab order, and the keyboard types digits while\n * any key has focus.\n */\nexport default function Keypad({\n  variant = \"amount\",\n  value: controlled,\n  defaultValue = \"\",\n  onValueChange,\n  length = 4,\n  onComplete,\n  currency = \"USD\",\n  locale = \"en-US\",\n  label = variant === \"pin\" ? \"Enter your PIN\" : \"Amount\",\n  shape: shapeProp,\n  focus = true,\n  className,\n}: KeypadProps) {\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const [internal, setInternal] = useState(defaultValue);\n  const value = controlled ?? internal;\n  const pin = variant === \"pin\";\n\n  const set = (next: string) => {\n    setInternal(next);\n    onValueChange?.(next);\n    if (pin && next.length === length) onComplete?.(next);\n  };\n\n  const type = (key: string) => {\n    if (key === \"back\") return set(value.slice(0, -1));\n    if (pin) return value.length < length && set(value + key);\n    const [whole, cents] = value.split(\".\");\n    if (key === \".\") return cents === undefined && set((whole || \"0\") + \".\");\n    if (cents !== undefined && cents.length >= 2) return;\n    if (whole === \"0\" && cents === undefined) return set(key);\n    if (whole.length >= 9 && cents === undefined) return;\n    set(value + key);\n  };\n\n  const onKeyDown = (event: KeyboardEvent) => {\n    if (/^[0-9]$/.test(event.key)) type(event.key);\n    else if (event.key === \"Backspace\") type(\"back\");\n    else if (!pin && (event.key === \".\" || event.key === \",\")) type(\".\");\n    else return;\n    event.preventDefault();\n  };\n\n  const parts = new Intl.NumberFormat(locale, {\n    style: \"currency\",\n    currency,\n  }).formatToParts(0);\n  const sign = parts.find((part) => part.type === \"currency\")?.value ?? \"\";\n  const mark = parts.find((part) => part.type === \"decimal\")?.value ?? \".\";\n  const signFirst = parts.findIndex((part) => part.type === \"currency\") === 0;\n  const [whole = \"\", cents] = value.split(\".\");\n  const grouped = new Intl.NumberFormat(locale).format(Number(whole || \"0\"));\n  const typedCents = cents ?? \"\";\n  const ghost = (cents === undefined ? mark : \"\") + \"00\".slice(typedCents.length);\n  const spoken = pin\n    ? `${value.length} of ${length} digits entered`\n    : new Intl.NumberFormat(locale, { style: \"currency\", currency }).format(\n        Number(value || \"0\"),\n      );\n\n  const keys = [\n    ...\"123456789\".split(\"\"),\n    pin ? \"\" : \".\",\n    \"0\",\n    \"back\",\n  ];\n\n  return (\n    // typed digits bubble up from whichever key has focus\n    <div\n      role=\"group\"\n      aria-label={label}\n      onKeyDown={onKeyDown}\n      className={merge(\"d:f fd:c ai:c g:5 w:64 c:label\", className)}\n    >\n      <div className=\"d:f fd:c ai:c jc:c g:2 h:16\">\n        <span className=\"fs:xs c:hint\">{label}</span>\n        {pin ? (\n          <div className=\"d:f g:3\">\n            {Array.from({ length }, (_, index) => (\n              <span\n                key={index}\n                className={`w:3 h:3 br:9999 ${index < value.length ? \"bg:fill\" : \"bw:1 bc:hint\"}`}\n              />\n            ))}\n          </div>\n        ) : (\n          <span className=\"fs:4xl fw:600 ls:2 lh:1 fvn:tn ws:nw\">\n            {signFirst && sign}\n            {grouped}\n            {cents !== undefined && mark}\n            {typedCents}\n            <span className=\"c:hint\">{ghost}</span>\n            {!signFirst && ` ${sign}`}\n          </span>\n        )}\n        <span aria-live=\"polite\" className=\"p:a w:px h:px o:h\">\n          {spoken}\n        </span>\n      </div>\n      <div className=\"d:g gtc:3 g:2 w:100%\">\n        {keys.map((key, index) =>\n          key === \"\" ? (\n            <span key={index} />\n          ) : (\n            <Button\n              key={key}\n              aria-label={key === \"back\" ? \"Delete\" : key === \".\" ? \"Decimal point\" : key}\n              onClick={() => type(key)}\n              className={merge(outline, key === \"back\" ? QUIET : KEY, RADIUS.control[shape])}\n            >\n              {key === \"back\" ? (\n                <IconBackspace aria-hidden className=\"w:6 h:6\" />\n              ) : key === \".\" ? (\n                mark\n              ) : (\n                key\n              )}\n            </Button>\n          ),\n        )}\n      </div>\n    </div>\n  );\n}\n"
+		}
+	]
+}

@@ -1,0 +1,101 @@
+{
+	"id": "activity-heatmap",
+	"component": "activity-heatmap",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A year of daily counts as a grid of days, a column per week from Monday, shaded by how much happened. Arrow keys move between days.",
+	"props": [
+		{
+			"name": "data",
+			"type": "none",
+			"typeName": "ActivityDay[]",
+			"example": [
+				{
+					"date": "2026-11-04",
+					"count": 6
+				},
+				{
+					"date": "2026-11-05",
+					"count": 3
+				}
+			],
+			"description": "One entry per day with activity. Days left out count as zero."
+		},
+		{
+			"name": "end",
+			"type": "string",
+			"example": "2026-11-05",
+			"description": "The last day shown, as `YYYY-MM-DD`. Defaults to today."
+		},
+		{
+			"name": "weeks",
+			"type": "number",
+			"default": 53,
+			"description": "How many weeks back from `end`, each a column starting on Monday."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"default": "Activity",
+			"description": "The heading over the grid, and its accessible name."
+		},
+		{
+			"name": "unit",
+			"type": "string",
+			"default": "contributions",
+			"description": "What a count counts, in the plural, for the total & each day's label."
+		},
+		{
+			"name": "locale",
+			"type": "string",
+			"default": "en-US",
+			"description": "Formats the month and day names."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md"],
+			"default": "md",
+			"description": "Size of each day."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded"],
+			"description": "Corner radius on the card and the days. Inherits the nearest `Provider`; under a pill it is rounded, so the days stay squares.",
+			"default": "rounded"
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline on each day. `true` draws it, `false` removes it, and a string of Yumma CSS utilities restyles it. Removing it outright and putting nothing back fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "ActivityHeatmapDeploys"
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "activity-heatmap.tsx",
+			"target": "components/ui/activity-heatmap.tsx",
+			"content": "\"use client\";\n\nimport type { KeyboardEvent } from \"react\";\nimport { useRef, useState, type CSSProperties } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, useShape, Scroll } from \"./style\";\n\n// empty, then four steps of the fill, so the accent recolors every step\nconst LEVELS = [\"bg:line\", \"bg:fill/25\", \"bg:fill/50\", \"bg:fill/75\", \"bg:fill\"];\n\nconst SIZES = {\n  sm: { cell: \"w:2 h:2\", row: \"h:2\" },\n  md: { cell: \"w:3 h:3\", row: \"h:3\" },\n};\n\nconst DAY = 86_400_000;\n\n// days stay squares: a pill would turn them into dots\nconst SHAPES = [\"none\", \"rounded\"] as const;\n\n// a chip's radius would round an 8px day into a dot\nconst DAY_RADIUS = { none: \"\", rounded: \"br:xs\" };\n\nexport interface ActivityDay {\n  /** The day, as `YYYY-MM-DD`. */\n  date: string;\n  /** How much happened that day. */\n  count: number;\n}\n\nexport interface ActivityHeatmapProps {\n  /** One entry per day with activity. Days left out count as zero. */\n  data: ActivityDay[];\n  /** The last day shown, as `YYYY-MM-DD`. Defaults to today. */\n  end?: string;\n  /** How many weeks back from `end`, each a column starting on Monday. */\n  weeks?: number;\n  /** The heading over the grid, and its accessible name. */\n  label?: string;\n  /** What a count counts, in the plural, for the total & each day's label. */\n  unit?: string;\n  /** Formats the month and day names. */\n  locale?: string;\n  /** Size of each day. */\n  size?: keyof typeof SIZES;\n  /**\n   * Corner radius on the card and the days. Inherits the nearest `Provider`;\n   * under a pill it is rounded, so the days stay squares.\n   */\n  shape?: (typeof SHAPES)[number];\n  /**\n   * The focus outline on each day. `true` draws it, `false` removes it, and a\n   * string of Yumma CSS utilities restyles it. Removing it outright and putting\n   * nothing back fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\nconst iso = (time: number) => new Date(time).toISOString().slice(0, 10);\n\n/**\n * A year of daily counts as a grid of days, a column per week from Monday,\n * shaded by how much happened. Arrow keys move between days.\n */\nexport default function ActivityHeatmap({\n  data,\n  end,\n  weeks = 53,\n  label = \"Activity\",\n  unit = \"contributions\",\n  locale = \"en-US\",\n  size = \"md\",\n  shape: shapeProp,\n  focus = true,\n  className,\n}: ActivityHeatmapProps) {\n  const shape = useShape(shapeProp, SHAPES);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const counts = new Map(data.map((day) => [day.date, day.count]));\n  const last = Date.parse(end ?? iso(Date.now()));\n  // monday of the last week, then back to the first column\n  const weekday = (new Date(last).getUTCDay() + 6) % 7;\n  const first = last - weekday * DAY - (weeks - 1) * 7 * DAY;\n  const days = Array.from({ length: weeks * 7 }, (_, index) => {\n    const time = first + index * DAY;\n    const date = iso(time);\n    return { index, time, date, count: counts.get(date) ?? 0, future: time > last };\n  });\n  const shown = days.filter((day) => !day.future);\n  const peak = Math.max(...shown.map((day) => day.count), 1);\n  const total = shown.reduce((sum, day) => sum + day.count, 0);\n  const level = (count: number) => (count ? Math.ceil((count / peak) * 4) : 0);\n\n  const month = new Intl.DateTimeFormat(locale, { month: \"short\", timeZone: \"UTC\" });\n  const long = new Intl.DateTimeFormat(locale, {\n    weekday: \"short\",\n    month: \"short\",\n    day: \"numeric\",\n    timeZone: \"UTC\",\n  });\n  const describe = (day: (typeof days)[number]) =>\n    `${day.count.toLocaleString(locale)} ${unit} on ${long.format(day.time)}`;\n\n  const months = Array.from({ length: weeks }, (_, column) => {\n    const time = first + column * 7 * DAY;\n    const previous = new Date(time - 7 * DAY).getUTCMonth();\n    // a name in the last two columns would run past the grid\n    return column > 0 && column < weeks - 2 && new Date(time).getUTCMonth() !== previous\n      ? { column, name: month.format(time) }\n      : null;\n  }).filter((entry) => entry !== null);\n\n  const [active, setActive] = useState(shown.length - 1);\n  const [hovered, setHovered] = useState<number | null>(null);\n  const cells = useRef<(HTMLButtonElement | null)[]>([]);\n\n  const move = (event: KeyboardEvent) => {\n    const step: Record<string, number> = {\n      ArrowUp: -1,\n      ArrowDown: 1,\n      ArrowLeft: -7,\n      ArrowRight: 7,\n    };\n    let next = active;\n    if (event.key in step) next = active + step[event.key];\n    else if (event.key === \"Home\") next = 0;\n    else if (event.key === \"End\") next = shown.length - 1;\n    else return;\n    event.preventDefault();\n    next = Math.min(Math.max(next, 0), shown.length - 1);\n    setActive(next);\n    cells.current[next]?.focus();\n  };\n\n  const caption = hovered ?? active;\n\n  return (\n    <div\n      className={merge(\n        \"d:f fd:c g:3 max-w:100% p:5 bg:raised bs-o:key c:label fvn:tn bw:1 bc:rim\",\n        RADIUS.popup[shape],\n        className,\n      )}\n    >\n      <div className=\"d:f fw:w ai:b jc:sb g:2\">\n        <span className=\"fs:sm fw:600\">{label}</span>\n        <span className=\"c:hint fs:xs\">\n          {total.toLocaleString(locale)} {unit}\n        </span>\n      </div>\n\n      <Scroll axis=\"x\" viewport=\"pb:3\"><div className=\"d:f g:2\">\n        <div aria-hidden className=\"d:g gtr:7 g:1 pt:5 fs:0 c:hint lh:1\">\n          {[\"Mon\", \"\", \"Wed\", \"\", \"Fri\", \"\", \"\"].map((name, row) => (\n            <span key={row} className={`d:f ai:c fs:xs ${SIZES[size].row}`}>\n              {name}\n            </span>\n          ))}\n        </div>\n        <div className=\"d:f fd:c g:1 fs:0\">\n          <div aria-hidden className=\"p:r h:4 fs:xs c:hint\">\n            {months.map(({ column, name }) => (\n              <span\n                key={column}\n                className=\"p:a l:var(--at)\"\n                style={{ \"--at\": `calc(${column} * (100% / ${weeks}))` } as CSSProperties}\n              >\n                {name}\n              </span>\n            ))}\n          </div>\n          <div\n            role=\"group\"\n            aria-label={label}\n            onKeyDown={move}\n            onPointerLeave={() => setHovered(null)}\n            className=\"d:g gtr:7 gaf:c g:1\"\n          >\n            {days.map((day) =>\n              day.future ? (\n                <span key={day.date} className={SIZES[size].cell} />\n              ) : (\n                <button\n                  key={day.date}\n                  ref={(node) => {\n                    cells.current[day.index] = node;\n                  }}\n                  type=\"button\"\n                  tabIndex={day.index === active ? 0 : -1}\n                  aria-label={describe(day)}\n                  onFocus={() => setActive(day.index)}\n                  onPointerEnter={() => setHovered(day.index)}\n                  className={merge(\n                    outline,\n                    SIZES[size].cell,\n                    \"d:b p:0 bw:0\",\n                    LEVELS[level(day.count)],\n                    DAY_RADIUS[shape],\n                  )}\n                />\n              ),\n            )}\n          </div>\n        </div>\n      </div></Scroll>\n\n      <div className=\"d:f fw:w ai:c jc:sb g:2 fs:xs c:hint\">\n        <span aria-hidden className=\"c:label\">\n          {describe(shown[caption] ?? shown[shown.length - 1])}\n        </span>\n        <div aria-hidden className=\"d:f ai:c g:1\">\n          <span className=\"mr:1\">Less</span>\n          {LEVELS.map((shade) => (\n            <span\n              key={shade}\n              className={merge(SIZES[size].cell, shade, DAY_RADIUS[shape])}\n            />\n          ))}\n          <span className=\"ml:1\">More</span>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+		}
+	]
+}

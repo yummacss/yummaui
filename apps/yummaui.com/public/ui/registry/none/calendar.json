@@ -1,0 +1,142 @@
+{
+	"id": "calendar",
+	"component": "calendar",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A month of day keys to pick one day or a range: the picked day is one dark key that slides to the next pick, and a range sinks the days between.",
+	"props": [
+		{
+			"name": "mode",
+			"type": "enum",
+			"values": ["single", "range"],
+			"default": "single",
+			"description": "Picks one day, or a range from its first day to its last."
+		},
+		{
+			"name": "defaultValue",
+			"type": "none",
+			"typeName": "Date | DateRange",
+			"description": "The picked day or range on first render, uncontrolled."
+		},
+		{
+			"name": "value",
+			"type": "none",
+			"typeName": "Date | DateRange",
+			"description": "The picked day or range, controlled; pair it with `onValueChange`.",
+			"controlled": true,
+			"handler": "onValueChange"
+		},
+		{
+			"name": "onValueChange",
+			"type": "none",
+			"typeName": "(value: Date | DateRange | undefined, day?: Date) => void",
+			"description": "Called with the new day or range whenever it changes, and the day that was clicked."
+		},
+		{
+			"name": "weekStartsOn",
+			"type": "number",
+			"default": 0,
+			"description": "The first day of the week, from 0 for Sunday to 6 for Saturday."
+		},
+		{
+			"name": "startMonth",
+			"type": "none",
+			"typeName": "Date",
+			"description": "The earliest month to show, and the first year in the list. 100 years back by default."
+		},
+		{
+			"name": "endMonth",
+			"type": "none",
+			"typeName": "Date",
+			"description": "The latest month to show, and the last year in the list. 10 years ahead by default."
+		},
+		{
+			"name": "sliding",
+			"type": "boolean",
+			"default": true,
+			"description": "The picked day's key slides from pick to pick. Off, the picked day fills in place, as suits a popup that closes on the pick."
+		},
+		{
+			"name": "footer",
+			"type": "boolean",
+			"default": true,
+			"description": "The line under the grid: the picked day and a Today key, or the range and its nights."
+		},
+		{
+			"name": "disabledDays",
+			"type": "none",
+			"typeName": "Matcher | Matcher[]",
+			"description": "Days that cannot be picked: a date, a list of them, a range, or a function of the date."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the panel and its day keys, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Blocks picking and dims every day."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The picked day's key sliding to the next pick. Turn it off for one that jumps; reduced motion does the same. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		},
+		{
+			"name": "container",
+			"type": "none",
+			"typeName": "HTMLElement | null",
+			"description": "Where the month and year lists are rendered: `document.body` unless you pass an element, such as one inside a frame."
+		}
+	],
+	"scene": [
+		{
+			"component": "Calendar",
+			"props": {}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "react-day-picker",
+			"version": "10.0.2"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "calendar.tsx",
+			"target": "components/ui/calendar.tsx",
+			"content": "\"use client\";\n\nimport { Button } from \"@base-ui/react/button\";\nimport { Select } from \"@base-ui/react/select\";\nimport { IconCheck, IconChevronDown, IconChevronLeft, IconChevronRight } from \"@tabler/icons-react\";\nimport {\n  type ChangeEvent,\n  type ComponentProps,\n  createContext,\n  useContext,\n  useEffect,\n  useRef,\n  useState,\n} from \"react\";\nimport {\n  type ChevronProps,\n  type DateRange,\n  DayPicker,\n  type DayButtonProps,\n  type DayProps,\n  type DropdownProps,\n  type Matcher,\n} from \"react-day-picker\";\nimport { merge } from \"yummacss/merge\";\nimport { Fit, FOCUS, RADIUS, Scroll, type Shape, useAnimated, useIndicator, useShape } from \"./style\";\n\ntype Mode = \"single\" | \"range\";\ntype Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;\n\n/** What a calendar holds: one day, or the two ends of a range. */\nexport type CalendarValue<M extends Mode = \"single\"> = M extends \"range\" ? DateRange : Date;\n\nexport type { DateRange };\n\ninterface LookValue {\n  mode: Mode;\n  shape: Shape;\n  outline: string;\n  weekStartsOn: Weekday;\n  animated: boolean;\n  sliding: boolean;\n  container?: HTMLElement | null;\n  shown: string;\n  turn: number;\n  indicator: ReturnType<typeof useIndicator<HTMLDivElement>> | null;\n}\n\nconst Look = createContext<LookValue>({\n  mode: \"single\",\n  shape: \"rounded\",\n  outline: \"\",\n  weekStartsOn: 0,\n  animated: true,\n  sliding: true,\n  shown: \"\",\n  turn: 0,\n  indicator: null,\n});\n\nconst sameDay = (a?: Date, b?: Date) => !!a && !!b && a.toDateString() === b.toDateString();\nconst short = (date: Date) => date.toLocaleDateString(\"en-US\", { month: \"short\", day: \"numeric\" });\n\n// a new month slides in from the side the reader moved toward\nconst enter = (turn: number) =>\n  turn > 0\n    ? \"tp:ot tdu:250 ttf:out-quart @st:o:0 @st:ttx:10 @prm:tp:none\"\n    : turn < 0\n      ? \"tp:ot tdu:250 ttf:out-quart @st:o:0 @st:ttx:-10 @prm:tp:none\"\n      : \"\";\n\n// the key under the picked day lives beside the table, which cannot hold it\nfunction Grid(props: ComponentProps<\"table\">) {\n  const { mode, shape, animated, sliding, shown, turn, indicator } = useContext(Look);\n  return (\n    <Fit animated={animated} className=\"w:100%\">\n      <div ref={indicator?.ref} className=\"p:r\">\n        {/* a new month mounts a new key, so it never slides in from the corner */}\n        <div key={shown} className={animated ? enter(turn) : \"\"}>\n          {mode === \"single\" && sliding && indicator && (\n            <span\n              aria-hidden\n              style={indicator.style}\n              className={merge(\n                \"p:a l:0 t:0 zi:0 bg:fill bs-o:key-fill\",\n                RADIUS.control[shape],\n                animated && indicator.ready && \"tp:a tdu:250 ttf:out-quart @prm:tp:none\",\n              )}\n            />\n          )}\n          <table {...props} />\n        </div>\n      </div>\n    </Fit>\n  );\n}\n\n// the month and the year, each a list to jump to rather than many steps of the arrows\nfunction Dropdown({ options = [], value, onChange, disabled, \"aria-label\": ariaLabel }: DropdownProps) {\n  const { shape, outline, animated, container } = useContext(Look);\n  const current = Number(value);\n  return (\n    <Select.Root\n      value={current}\n      disabled={disabled}\n      onValueChange={(next) =>\n        onChange?.({ target: { value: String(next) } } as unknown as ChangeEvent<HTMLSelectElement>)\n      }\n    >\n      <Select.Trigger\n        aria-label={ariaLabel}\n        className={(state) =>\n          merge(\n            outline,\n            \"d:f ai:c g:1 h:7 pl:2 pr:1 bw:1 bc:transparent fs:sm fw:600 fvn:tn c:label c:p us:none h:bg:well\",\n            state.open ? \"bg:well\" : \"bg:transparent\",\n            RADIUS.controlInset[shape],\n          )\n        }\n      >\n        <Select.Value>{() => options.find((option) => option.value === current)?.label}</Select.Value>\n        <Select.Icon className=\"d:f c:hint\">\n          <IconChevronDown aria-hidden className=\"w:4 h:4\" />\n        </Select.Icon>\n      </Select.Trigger>\n      <Select.Portal container={container}>\n        <Select.Positioner sideOffset={4} alignItemWithTrigger={false} className=\"zi:20 ow:0\">\n          <Select.Popup\n            className={merge(\n              \"d:f fd:c o:h max-h:min(var(--available-height),14rem) min-w:32 py:1 bg:raised bc:line bs-o:pop bw:1 os:none\",\n              RADIUS.popup[shape],\n              animated &&\n                \"tor:var(--transform-origin) tp:ot tdu:200 ttf:out-quart opening:o:0 wc:s opening:s:97 closing:o:0 closing:s:97 closing:tdu:100 closing:ttf:eo @prm:tp:none\",\n            )}\n          >\n            <Scroll className=\"f:1\" viewport=\"ob:c\">\n              <Select.List className=\"p:r\">\n                {options.map((option) => (\n                  <Select.Item\n                    key={option.value}\n                    value={option.value}\n                    disabled={option.disabled}\n                    className={(state) =>\n                      merge(\n                        \"d:f ai:c g:2 h:8 px:2 mx:1 bw:1 bc:transparent fs:sm fvn:tn us:none c:label\",\n                        state.highlighted ? \"bg:well\" : \"bg:transparent\",\n                        option.disabled ? \"o:60 c:na\" : \"c:p\",\n                        RADIUS.item[shape],\n                      )\n                    }\n                  >\n                    <span className=\"d:f w:4 h:4 fs:0\">\n                      <Select.ItemIndicator className=\"d:f\">\n                        <IconCheck aria-hidden className=\"w:4 h:4\" />\n                      </Select.ItemIndicator>\n                    </span>\n                    <Select.ItemText>{option.label}</Select.ItemText>\n                  </Select.Item>\n                ))}\n              </Select.List>\n            </Scroll>\n          </Select.Popup>\n        </Select.Positioner>\n      </Select.Portal>\n    </Select.Root>\n  );\n}\n\nfunction Chevron({ orientation }: ChevronProps) {\n  const Icon = orientation === \"left\" ? IconChevronLeft : IconChevronRight;\n  return <Icon aria-hidden className=\"w:4 h:4\" />;\n}\n\nfunction NavButton({ className: _className, ...props }: ComponentProps<\"button\">) {\n  const { shape, outline } = useContext(Look);\n  return (\n    <Button\n      {...props}\n      className={merge(\n        outline,\n        \"d:f ai:c jc:c w:7 h:7 bw:1 bc:transparent bg:transparent c:label h:bg:raised h:bs-o:key\",\n        props[\"aria-disabled\"] ? \"o:60 c:na\" : \"c:p\",\n        RADIUS.controlInset[shape],\n      )}\n    />\n  );\n}\n\n// a range sinks the days between its ends into one well; each end sits on half of it\nfunction Day({ day, modifiers, className: _className, children, ...props }: DayProps) {\n  const { mode, shape, weekStartsOn, sliding } = useContext(Look);\n  const column = (day.date.getDay() - weekStartsOn + 7) % 7;\n  const { range_start: start, range_middle: middle, range_end: end } = modifiers;\n  const band =\n    mode !== \"range\" || (start && end)\n      ? \"\"\n      : middle\n        ? merge(\"l:0 r:0\", column === 0 && RADIUS.controlStart[shape], column === 6 && RADIUS.controlEnd[shape])\n        : start && column < 6\n          ? \"l:50% r:0\"\n          : end && column > 0\n            ? \"l:0 r:50%\"\n            : \"\";\n  return (\n    <td\n      {...props}\n      data-pressed={mode === \"single\" && sliding && modifiers.selected ? \"\" : undefined}\n      className=\"p:r p:0\"\n    >\n      {band && <span aria-hidden className={merge(\"p:a t:calc(1px) b:calc(1px) bg:well bs-o:sunk\", band)} />}\n      {children}\n    </td>\n  );\n}\n\nfunction DayButton({ day: _day, modifiers, className: _className, children, ...props }: DayButtonProps) {\n  const { mode, shape, outline, animated, sliding } = useContext(Look);\n  const ref = useRef<HTMLButtonElement>(null);\n  // the grid moves focus by marking a day, so the day has to take it\n  useEffect(() => {\n    if (modifiers.focused) ref.current?.focus();\n  }, [modifiers.focused]);\n\n  // a day fills itself where no key slides under it\n  const end = (mode === \"range\" && (modifiers.range_start || modifiers.range_end)) || (mode === \"single\" && !sliding && modifiers.selected);\n  const picked = mode === \"single\" && modifiers.selected;\n  // each state names its own colors, so no class here overrides another\n  const look = modifiers.disabled\n    ? \"bc:transparent bg:transparent c:hint o:60 c:na tdl:lt\"\n    : end\n      ? \"bc:fill bg:fill c:on-fill fw:600 bs-o:key-fill c:p\"\n      : picked\n        ? \"bc:transparent bg:transparent c:on-fill fw:600 c:p\"\n        : modifiers.range_middle\n          ? \"bc:transparent bg:transparent c:label c:p\"\n          : `bc:transparent bg:transparent h:bg:well c:p ${modifiers.outside ? \"c:hint\" : \"c:label\"}`;\n\n  return (\n    <Button\n      {...props}\n      ref={ref}\n      className={merge(\n        outline,\n        `p:r zi:10 d:f ai:c jc:c w:100% h:9 bw:1 fs:sm fvn:tn us:none ${RADIUS.control[shape]} ${look}`,\n        animated && !modifiers.disabled && \"tp:t tdu:150 ttf:out-quart a:s:98 @prm:tp:none @prm:a:s:100\",\n      )}\n    >\n      {children}\n      {modifiers.today && (\n        <span aria-hidden className=\"p:a b:1 l:0 r:0 d:f jc:c\">\n          <span className=\"w:1 h:1 br:9999 bg:current\" />\n        </span>\n      )}\n    </Button>\n  );\n}\n\nexport interface CalendarProps<M extends Mode = \"single\"> {\n  /** Picks one day, or a range from its first day to its last. */\n  mode?: M;\n  /** The picked day or range on first render, uncontrolled. */\n  defaultValue?: CalendarValue<M>;\n  /** The picked day or range, controlled; pair it with `onValueChange`. */\n  value?: CalendarValue<M>;\n  /**\n   * Called with the new day or range whenever it changes, and the day that was\n   * clicked.\n   */\n  onValueChange?: (value: CalendarValue<M> | undefined, day?: Date) => void;\n  /**\n   * Days that cannot be picked: a date, a list of them, a range, or a function\n   * of the date.\n   */\n  disabledDays?: Matcher | Matcher[];\n  /** The first day of the week, from 0 for Sunday to 6 for Saturday. */\n  weekStartsOn?: Weekday;\n  /**\n   * The earliest month to show, and the first year in the list. 100 years back\n   * by default.\n   */\n  startMonth?: Date;\n  /**\n   * The latest month to show, and the last year in the list. 10 years ahead by\n   * default.\n   */\n  endMonth?: Date;\n  /**\n   * The picked day's key slides from pick to pick. Off, the picked day fills in\n   * place, as suits a popup that closes on the pick.\n   */\n  sliding?: boolean;\n  /**\n   * Where the month and year lists are rendered: `document.body` unless you\n   * pass an element, such as one inside a frame.\n   */\n  container?: HTMLElement | null;\n  /**\n   * The line under the grid: the picked day and a Today key, or the range and\n   * its nights.\n   */\n  footer?: boolean;\n  /**\n   * Corner radius of the panel and its day keys, inherited from the nearest\n   * `Provider`.\n   */\n  shape?: Shape;\n  /** Blocks picking and dims every day. */\n  disabled?: boolean;\n  /**\n   * The picked day's key sliding to the next pick. Turn it off for one that\n   * jumps; reduced motion does the same. Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * A month of day keys to pick one day or a range: the picked day is one dark\n * key that slides to the next pick, and a range sinks the days between.\n */\nexport default function Calendar<M extends Mode = \"single\">({\n  mode: modeProp,\n  defaultValue,\n  value: controlled,\n  onValueChange,\n  disabledDays,\n  disabled = false,\n  weekStartsOn = 0,\n  startMonth,\n  endMonth,\n  sliding = true,\n  container,\n  footer = true,\n  shape: shapeProp,\n  animated: animatedProp,\n  focus = true,\n  className,\n}: CalendarProps<M>) {\n  const animated = useAnimated(animatedProp);\n  const mode: Mode = modeProp ?? \"single\";\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const [own, setOwn] = useState(defaultValue);\n  const value = controlled ?? own;\n  const pick = (next: CalendarValue<M> | undefined, day?: Date) => {\n    if (controlled === undefined) setOwn(next);\n    onValueChange?.(next, day);\n  };\n\n  const single = mode === \"single\" ? (value as Date | undefined) : undefined;\n  const range = mode === \"range\" ? (value as DateRange | undefined) : undefined;\n  const [month, setShown] = useState(() => single ?? range?.from ?? new Date());\n  const [turn, setTurn] = useState(0);\n  const setMonth = (next: Date) => {\n    const months = (date: Date) => date.getFullYear() * 12 + date.getMonth();\n    setTurn(Math.sign(months(next) - months(month)));\n    setShown(next);\n  };\n  const indicator = useIndicator<HTMLDivElement>(mode === \"single\" && sliding);\n\n  const today = new Date();\n  const nights = range?.from && range.to ? Math.round((range.to.getTime() - range.from.getTime()) / 864e5) : 0;\n\n  const line =\n    mode === \"single\" ? (\n      <>\n        <span className=\"as:c\">\n          {single ? (\n            <>\n              Picked{\" \"}\n              <b className=\"c:label fw:500\">\n                {single.toLocaleDateString(\"en-US\", { weekday: \"short\", month: \"short\", day: \"numeric\" })}\n              </b>\n            </>\n          ) : (\n            \"Pick a day\"\n          )}\n        </span>\n        <Button\n          disabled={disabled}\n          onClick={() => {\n            pick(today as CalendarValue<M>, today);\n            setMonth(today);\n          }}\n          className={merge(\n            outline,\n            \"d:f ai:c h:7 px:3 bw:1 bc:rim bg:raised bs-o:key fs:xs fw:500 c:label h:bg:well\",\n            disabled ? \"o:60 c:na\" : \"c:p\",\n            RADIUS.control[shape],\n          )}\n        >\n          Today\n        </Button>\n      </>\n    ) : range?.from && range.to && !sameDay(range.from, range.to) ? (\n      <>\n        <b className=\"c:label fw:500\">\n          {short(range.from)} – {short(range.to)}\n        </b>\n        <span>\n          {nights} {nights === 1 ? \"night\" : \"nights\"}\n        </span>\n      </>\n    ) : (\n      <span>{range?.from ? \"Pick the last day\" : \"Pick the first day\"}</span>\n    );\n\n  const common = {\n    month,\n    onMonthChange: setMonth,\n    disabled: disabled || disabledDays,\n    weekStartsOn,\n    showOutsideDays: true,\n    navLayout: \"after\" as const,\n    captionLayout: \"dropdown\" as const,\n    startMonth: startMonth ?? new Date(today.getFullYear() - 100, 0, 1),\n    endMonth: endMonth ?? new Date(today.getFullYear() + 10, 11, 31),\n    footer: footer ? line : undefined,\n    components: { Chevron, Dropdown, Day, DayButton, MonthGrid: Grid, PreviousMonthButton: NavButton, NextMonthButton: NavButton },\n    styles: { month_grid: { borderCollapse: \"collapse\" as const } },\n    classNames: {\n      root: merge(\"d:f fd:c g:3 w:76 max-w:100% p:3 bg:raised bw:1 bc:rim c:label\", RADIUS.popup[shape], className),\n      months: \"d:f fd:c\",\n      month: \"d:f fw:w ai:c jc:sb rg:2\",\n      month_caption: \"d:f ai:c h:9\",\n      dropdowns: \"d:f ai:c g:px\",\n      nav: merge(\"d:f ai:s g:px p:1 bw:1 bc:line bg:well bs-o:sunk\", RADIUS.control[shape]),\n      month_grid: \"w:100% tl:f\",\n      weekday: \"pb:2 fs:xs fw:500 c:hint ta:c\",\n      footer: \"d:f ai:s jc:sb g:2 pt:3 btw:1 bc:line fs:sm c:hint fvn:tn\",\n    },\n  };\n\n  return (\n    <Look\n      value={{ mode, shape, outline, weekStartsOn, animated, sliding, container, indicator, turn, shown: `${month.getFullYear()}-${month.getMonth()}` }}\n    >\n      {mode === \"range\" ? (\n        <DayPicker\n          {...common}\n          mode=\"range\"\n          selected={range}\n          onSelect={(next, day) => pick(next as CalendarValue<M> | undefined, day)}\n        />\n      ) : (\n        <DayPicker\n          {...common}\n          mode=\"single\"\n          selected={single}\n          onSelect={(next, day) => pick(next as CalendarValue<M> | undefined, day)}\n        />\n      )}\n    </Look>\n  );\n}\n"
+		}
+	]
+}

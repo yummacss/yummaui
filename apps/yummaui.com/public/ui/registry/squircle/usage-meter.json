@@ -1,0 +1,89 @@
+{
+	"id": "usage-meter",
+	"component": "usage-meter",
+	"variant": "base",
+	"kind": "component",
+	"summary": "How much of an allowance is used and when it starts over; it warns near the end and says when it is full.",
+	"props": [
+		{
+			"name": "value",
+			"type": "number",
+			"description": "How much of the allowance is used, in percent."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"default": "This week",
+			"description": "What the allowance covers."
+		},
+		{
+			"name": "resets",
+			"type": "string",
+			"description": "When it starts over, such as `Resets Monday at 9:00`."
+		},
+		{
+			"name": "warnAt",
+			"type": "number",
+			"default": 80,
+			"description": "The percent from which it warns."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the card and the bar, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The bar's fill and the value's roll as it changes. Turn it off for a meter that jumps; reduced motion does the same. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		}
+	],
+	"scene": [
+		{
+			"tag": "div",
+			"className": "d:g gtc:1 @sm:gtc:3 g:3 w:180 max-w:100%",
+			"children": [
+				{
+					"component": "UsageMeterLive"
+				},
+				{
+					"component": "UsageMeter",
+					"props": {
+						"value": 86,
+						"resets": "Resets Monday at 9:00"
+					}
+				},
+				{
+					"component": "UsageMeter",
+					"props": {
+						"value": 100,
+						"resets": "Resets in 2 hours"
+					}
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["meter", "style"],
+	"files": [
+		{
+			"path": "usage-meter.tsx",
+			"target": "components/ui/usage-meter.tsx",
+			"content": "\"use client\";\n\nimport { merge } from \"yummacss/merge\";\nimport Meter from \"./meter\";\nimport { RADIUS, type Shape, useAnimated, useShape } from \"./style\";\n\nexport interface UsageMeterProps {\n  /** How much of the allowance is used, in percent. */\n  value: number;\n  /** What the allowance covers. */\n  label?: string;\n  /** When it starts over, such as `Resets Monday at 9:00`. */\n  resets?: string;\n  /** The percent from which it warns. */\n  warnAt?: number;\n  /**\n   * Corner radius of the card and the bar, inherited from the nearest\n   * `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The bar's fill and the value's roll as it changes. Turn it off for a meter\n   * that jumps; reduced motion does the same. Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * How much of an allowance is used and when it starts over; it warns near the\n * end and says when it is full.\n */\nexport default function UsageMeter({\n  value,\n  label = \"This week\",\n  resets,\n  warnAt = 80,\n  shape: shapeProp,\n  animated: animatedProp,\n  className,\n}: UsageMeterProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  const full = value >= 100;\n\n  return (\n    <div className={merge(\"w:100% p:4 bw:1 bc:rim bg:raised bs-o:key\", RADIUS.popup[shape], className)}>\n      <Meter\n        value={Math.min(value, 100)}\n        label={label}\n        intent={full ? \"danger\" : value >= warnAt ? \"warning\" : \"neutral\"}\n        shape={shape === \"none\" ? \"none\" : \"pill\"}\n        animated={animated}\n        className=\"w:100%\"\n      />\n      {(full || resets) && (\n        <p className=\"m:0 mt:2 c:hint fs:xs\">\n          {full ? `Limit reached.${resets ? ` ${resets}.` : \"\"}` : resets}\n        </p>\n      )}\n    </div>\n  );\n}\n"
+		}
+	]
+}

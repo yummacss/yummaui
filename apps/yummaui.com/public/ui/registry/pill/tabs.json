@@ -1,0 +1,165 @@
+{
+	"id": "tabs",
+	"component": "tabs",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A tab list with a sliding indicator, horizontal or vertical, in three sizes and four shapes, with optional icons, counters and panels.",
+	"props": [
+		{
+			"name": "items",
+			"type": "none",
+			"typeName": "TabItem[]",
+			"example": [
+				{
+					"value": "general",
+					"label": "General",
+					"panel": "New windows open in Documents, with hidden files shown."
+				},
+				{
+					"value": "storage",
+					"label": "Storage",
+					"panel": "Trash holds 1.8 GB in 214 files and empties itself after 30 days."
+				},
+				{
+					"value": "shortcuts",
+					"label": "Shortcuts",
+					"panel": "Press ? anywhere to see every shortcut."
+				}
+			],
+			"description": "Each tab's `value` and `label`, plus optional `icon`, `iconOnly`, `count`, `disabled` and `panel`. `label` stays the accessible name when `iconOnly` hides it."
+		},
+		{
+			"name": "defaultValue",
+			"type": "string",
+			"description": "The tab selected on first render. Falls back to the first item. Pair `value` with `onValueChange` instead if you are controlling it.",
+			"example": "storage"
+		},
+		{
+			"name": "value",
+			"type": "string",
+			"description": "Controlled selection."
+		},
+		{
+			"name": "onValueChange",
+			"type": "none",
+			"typeName": "(value: string) => void",
+			"description": "Called with the newly selected tab's `value`."
+		},
+		{
+			"name": "orientation",
+			"type": "enum",
+			"values": ["horizontal", "vertical"],
+			"default": "horizontal",
+			"description": "`vertical` stacks the tabs and sits any panels beside them rather than below."
+		},
+		{
+			"name": "showIcons",
+			"type": "boolean",
+			"default": true,
+			"description": "Draws each tab's icon. `false` drops them, so every tab shows its label, including one set to `iconOnly`.",
+			"example": false
+		},
+		{
+			"name": "iconPosition",
+			"type": "enum",
+			"values": ["leading", "trailing"],
+			"default": "leading",
+			"description": "Which end of a tab its `icon` sits at. Ignored when `iconOnly` is set."
+		},
+		{
+			"name": "children",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "Panels of your own, from Base UI's `Tabs.Panel`, after the list in the same tabs, for panels laid out other than as cards."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "Tab padding and label size together."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius on the track and the tabs. `pill` steps down to `rounded` when `orientation` is vertical: a capsule resolves its radius against the narrow axis, so the track becomes a blob and the selected tab's indicator is clipped to the curve. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The indicator's slide between tabs. Turn it off for an instant jump, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "Tabs",
+			"props": {
+				"items": [
+					{
+						"value": "general",
+						"label": "General",
+						"panel": "New windows open in Documents, with hidden files shown.",
+						"icon": {
+							"$icon": "IconSettings",
+							"size": "w:4 h:4"
+						}
+					},
+					{
+						"value": "storage",
+						"label": "Storage",
+						"panel": "Trash holds 1.8 GB in 214 files and empties itself after 30 days.",
+						"icon": {
+							"$icon": "IconDatabase",
+							"size": "w:4 h:4"
+						}
+					},
+					{
+						"value": "shortcuts",
+						"label": "Shortcuts",
+						"panel": "Press ? anywhere to see every shortcut.",
+						"icon": {
+							"$icon": "IconKeyboard",
+							"size": "w:4 h:4"
+						}
+					}
+				],
+				"defaultValue": "storage",
+				"showIcons": true
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "tabs.tsx",
+			"target": "components/ui/tabs.tsx",
+			"content": "\"use client\";\n\nimport { Tabs } from \"@base-ui/react/tabs\";\nimport type { ReactNode } from \"react\";\nimport { useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, Scroll, type Shape, type Size, useAnimated, useShape } from \"./style\";\n\ntype Orientation = \"horizontal\" | \"vertical\";\n// a panel cannot be a pill; under pill it takes rounded corners\n\ntype IconPosition = \"leading\" | \"trailing\";\n\nconst SIZES: Record<Size, { tab: string; text: string }> = {\n  sm: { tab: \"py:1 px:2\", text: \"fs:xs\" },\n  md: { tab: \"py:2 px:3\", text: \"fs:sm\" },\n  lg: { tab: \"py:3 px:4\", text: \"fs:md\" },\n};\n\nexport interface TabItem {\n  value: string;\n  label: string;\n  icon?: ReactNode;\n  iconOnly?: boolean;\n  count?: string | number;\n  disabled?: boolean;\n  panel?: ReactNode;\n}\n\nexport interface TabsProps {\n  /**\n   * Each tab's `value` and `label`, plus optional `icon`, `iconOnly`, `count`,\n   * `disabled` and `panel`. `label` stays the accessible name when `iconOnly`\n   * hides it.\n   */\n  items: TabItem[];\n  /**\n   * The tab selected on first render. Falls back to the first item. Pair\n   * `value` with `onValueChange` instead if you are controlling it.\n   */\n  defaultValue?: string;\n  /** Controlled selection. */\n  value?: string;\n  /** Called with the newly selected tab's `value`. */\n  onValueChange?: (value: string) => void;\n  /**\n   * `vertical` stacks the tabs and sits any panels beside them rather than\n   * below.\n   */\n  orientation?: Orientation;\n  /** Tab padding and label size together. */\n  size?: Size;\n  /**\n   * Corner radius on the track and the tabs. `pill` steps down to `rounded`\n   * when `orientation` is vertical: a capsule resolves its radius against the\n   * narrow axis, so the track becomes a blob and the selected tab's indicator\n   * is clipped to the curve. Inherits the nearest `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * Draws each tab's icon. `false` drops them, so every tab shows its label,\n   * including one set to `iconOnly`.\n   */\n  showIcons?: boolean;\n  /** Which end of a tab its `icon` sits at. Ignored when `iconOnly` is set. */\n  iconPosition?: IconPosition;\n  /**\n   * The indicator's slide between tabs. Turn it off for an instant jump, or\n   * when the user has asked for reduced motion. Inherits the nearest\n   * `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n  /**\n   * The focus outline: `true` draws it, `false` removes it and the danger,\n   * error & success tints, and Yumma CSS utilities restyle it on every\n   * focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Panels of your own, from Base UI's `Tabs.Panel`, after the list in the same\n   * tabs, for panels laid out other than as cards.\n   */\n  children?: ReactNode;\n}\n\n/**\n * A tab list with a sliding indicator, horizontal or vertical, in three sizes\n * and four shapes, with optional icons, counters and panels.\n */\nexport default function TabsBase({\n  items,\n  defaultValue,\n  value: controlledValue,\n  onValueChange,\n  orientation = \"horizontal\",\n  size = \"md\",\n  shape: shapeProp,\n  showIcons = true,\n  iconPosition = \"leading\",\n  animated: animatedProp,\n  className,\n  focus = true,\n  children,\n}: TabsProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n\n  const [internalValue, setInternalValue] = useState(\n    defaultValue ?? controlledValue ?? items[0]?.value,\n  );\n  const value = controlledValue ?? internalValue;\n\n  const handleValueChange = (next: string) => {\n    setInternalValue(next);\n    onValueChange?.(next);\n  };\n\n  const spec = SIZES[size];\n  const isVertical = orientation === \"vertical\";\n  const hasPanels = items.some((item) => item.panel !== undefined);\n\n  const rootClasses = merge(\n    isVertical ? \"d:f ai:s g:4\" : hasPanels ? \"w:112 max-w:100%\" : \"w:fc\",\n    className,\n  );\n\n  const listShape = isVertical && shape === \"pill\" ? \"rounded\" : shape;\n\n  const listClasses = merge(\n    \"d:f p:r bg:well bs-o:sunk\",\n    isVertical ? \"w:fc fd:c\" : \"w:max\",\n    RADIUS.bar[listShape],\n  );\n\n  const indicatorClasses = merge(\n    \"p:a l:var(--active-tab-left) t:var(--active-tab-top) w:var(--active-tab-width) h:var(--active-tab-height) zi:0 bg:raised bs-o:key bw:1 bc:rim\",\n    RADIUS.control[shape],\n    animated && \"tp:a tdu:300 ttf:out-quart @prm:tp:none\",\n  );\n\n  const list = (\n    <Tabs.List className={listClasses}>\n      {items.map((item) => {\n        const isSelected = value === item.value;\n        const glyph = showIcons ? item.icon : undefined;\n        const iconOnly = Boolean(glyph) && item.iconOnly;\n\n        const tabClasses = merge(\n          outline,\n          \"p:r zi:10 fg:1 fs:0 d:f ai:c jc:c bg:transparent us:none\",\n\n          item.count !== undefined ? \"g:2\" : \"\",\n          spec.tab,\n          RADIUS.control[shape],\n          item.disabled\n            ? \"c:hint o:60 c:na\"\n            : isSelected\n              ? \"c:label\"\n              : \"c:hint h:c:label\",\n        );\n\n        const labelClasses = [\"p:r zi:10 fw:500\", spec.text]\n          .filter(Boolean)\n          .join(\" \");\n\n        return (\n          <Tabs.Tab\n            key={item.value}\n            value={item.value}\n            disabled={item.disabled}\n            className={tabClasses}\n            aria-label={iconOnly ? item.label : undefined}\n          >\n            {glyph && iconPosition === \"leading\" && (\n              <span className=\"d:f p:r zi:10\">{glyph}</span>\n            )}\n            {glyph ? (\n              // an icon-only tab folds its label away, so the row eases as the indicator slides\n              <span\n                aria-hidden={iconOnly || undefined}\n                className={merge(\n                  labelClasses,\n                  \"d:ib o:h ws:nw\",\n                  animated ? \"tp:a tdu:300 ttf:out-quart @prm:tp:none\" : \"\",\n                  iconOnly\n                    ? \"max-w:0 o:0 m:0\"\n                    : merge(\"max-w:64 o:100\", iconPosition === \"leading\" ? \"ml:2\" : \"mr:2\"),\n                )}\n              >\n                {item.label}\n              </span>\n            ) : (\n              <span className={labelClasses}>{item.label}</span>\n            )}\n            {glyph && iconPosition === \"trailing\" && (\n              <span className=\"d:f p:r zi:10\">{glyph}</span>\n            )}\n            {item.count !== undefined && (\n              <span className=\"d:f p:r zi:10 ai:c jc:c h:5 px:2 br:9999 fs:xs fw:500 fvn:tn bg:fill c:on-fill\">\n                {item.count}\n              </span>\n            )}\n          </Tabs.Tab>\n        );\n      })}\n\n      {}\n      <Tabs.Indicator\n        className={indicatorClasses}\n      />\n    </Tabs.List>\n  );\n\n  return (\n    <Tabs.Root\n      value={value}\n      onValueChange={handleValueChange}\n      orientation={orientation}\n      className={rootClasses}\n    >\n      {isVertical ? (\n        list\n      ) : (\n        // a row too wide for its box scrolls; the padding keeps the focus outline clear of the clip\n        <Scroll axis=\"x\" className={merge(\"w:fc max-w:100% m:-1\", hasPanels && \"mb:2\")} viewport=\"p:1\">\n          {list}\n        </Scroll>\n      )}\n\n      {hasPanels &&\n        items.map((item) => (\n          <Tabs.Panel\n            key={item.value}\n            value={item.value}\n            className={`f:1 p:4 bw:1 bg:raised bc:rim c:hint fs:sm os:none ${RADIUS.popup[shape]}`}\n          >\n            {item.panel}\n          </Tabs.Panel>\n        ))}\n      {children}\n    </Tabs.Root>\n  );\n}\n"
+		}
+	]
+}

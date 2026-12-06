@@ -1,0 +1,138 @@
+{
+  "summary": "Where a message is written: a field that grows, attached files, and Send that turns into Stop.",
+  "props": [
+    {
+      "name": "onSubmit",
+      "type": "none",
+      "typeName": "(submission: PromptSubmission) => void",
+      "description": "Called with the message and its files on Send or Enter."
+    },
+    {
+      "name": "streaming",
+      "type": "boolean",
+      "default": false,
+      "description": "An answer is arriving: Send turns into Stop."
+    },
+    {
+      "name": "onStop",
+      "type": "none",
+      "typeName": "() => void",
+      "description": "Called from Stop while `streaming`."
+    },
+    {
+      "name": "children",
+      "type": "none",
+      "typeName": "ReactNode",
+      "description": "Drawn before Send, such as a Model Picker."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Ask anything",
+      "description": "The empty field's hint."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "description": "Starting text."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": [
+        "none",
+        "rounded",
+        "pill"
+      ],
+      "default": "rounded",
+      "description": "Corner radius of the field and its buttons, inherited from the nearest `Provider`."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Turns the whole input off."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+    },
+    {
+      "name": "focus",
+      "type": "boolean",
+      "typeName": "boolean | string",
+      "default": true,
+      "description": "The focus outline: `true` draws it, `false` removes it, and Stylecent utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+    }
+  ],
+  "scene": [
+    {
+      "component": "PromptInput",
+      "className": "w:160 max-w:100%",
+      "props": {
+        "placeholder": "Ask about your files"
+      },
+      "children": [
+        {
+          "component": "ModelPicker",
+          "props": {
+            "models": [
+              {
+                "id": "opus",
+                "name": "Claude Opus 5.5",
+                "description": "Most capable, for hard work",
+                "logo": "/demo/logos/claude.svg",
+                "provider": "Anthropic"
+              },
+              {
+                "id": "sonnet",
+                "name": "Claude Sonnet 5.5",
+                "description": "Fast and capable",
+                "logo": "/demo/logos/claude.svg",
+                "provider": "Anthropic"
+              },
+              {
+                "id": "haiku",
+                "name": "Claude Haiku 5.5",
+                "description": "Quickest, for light tasks",
+                "logo": "/demo/logos/claude.svg",
+                "provider": "Anthropic"
+              },
+              {
+                "id": "gpt",
+                "name": "GPT-5",
+                "description": "General purpose",
+                "logo": "/demo/logos/openai.svg",
+                "provider": "OpenAI"
+              },
+              {
+                "id": "gemini",
+                "name": "Gemini 2.5 Pro",
+                "description": "Long documents",
+                "logo": "/demo/logos/gemini.svg",
+                "provider": "Google"
+              },
+              {
+                "id": "deepseek",
+                "name": "DeepSeek V3",
+                "description": "Open weights",
+                "logo": "/demo/logos/deepseek.svg",
+                "provider": "DeepSeek"
+              },
+              {
+                "id": "mistral",
+                "name": "Mistral Large",
+                "description": "Open weights",
+                "logo": "/demo/logos/mistral.svg",
+                "provider": "Mistral"
+              }
+            ],
+            "compact": true
+          }
+        }
+      ]
+    }
+  ]
+}

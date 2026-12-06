@@ -1,0 +1,88 @@
+{
+	"id": "fieldset",
+	"component": "fieldset",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A group of fields with its legend and description to the left, stacking above them on a phone.",
+	"props": [
+		{
+			"name": "legend",
+			"type": "string",
+			"description": "The group's name, beside its fields."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"description": "A line under the legend."
+		},
+		{
+			"name": "children",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "The fields in the group."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"description": "Blocks every field in the group & dims it.",
+			"default": false
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		}
+	],
+	"scene": [
+		{
+			"component": "Fieldset",
+			"className": "w:144 max-w:100%",
+			"props": {
+				"legend": "Profile",
+				"description": "Shown on your public profile."
+			},
+			"children": [
+				{
+					"component": "Field",
+					"props": {
+						"label": "Name",
+						"name": "name",
+						"defaultValue": "Dut",
+						"required": true
+					},
+					"className": "w:100%"
+				},
+				{
+					"component": "Field",
+					"props": {
+						"label": "Email",
+						"name": "email",
+						"defaultValue": "dut@yummaui.com",
+						"required": true,
+						"type": "email"
+					},
+					"className": "w:100%"
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": [],
+	"files": [
+		{
+			"path": "fieldset.tsx",
+			"target": "components/ui/fieldset.tsx",
+			"content": "\"use client\";\n\nimport { Fieldset as BaseFieldset } from \"@base-ui/react/fieldset\";\nimport type { ReactNode } from \"react\";\nimport { merge } from \"yummacss/merge\";\n\nexport interface FieldsetProps {\n  /** The group's name, beside its fields. */\n  legend: string;\n  /** A line under the legend. */\n  description?: string;\n  /** The fields in the group. */\n  children?: ReactNode;\n  /** Blocks every field in the group & dims it. */\n  disabled?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * A group of fields with its legend and description to the left, stacking above\n * them on a phone.\n */\nexport default function Fieldset({\n  legend,\n  description,\n  children,\n  disabled,\n  className,\n}: FieldsetProps) {\n  return (\n    <BaseFieldset.Root\n      disabled={disabled}\n      className={merge(\n        \"d:g gtc:1 g:4 @md:gtc:3 @md:g:8 m:0 p:0 bw:0 c:label\",\n        disabled ? \"o:60\" : \"\",\n        className,\n      )}\n    >\n      <div className=\"d:f fd:c g:1\">\n        <BaseFieldset.Legend className=\"p:0 fw:600\">{legend}</BaseFieldset.Legend>\n        {description && <span className=\"c:hint fs:sm\">{description}</span>}\n      </div>\n      <div className=\"d:f fd:c g:4 @md:gc-s:2\">{children}</div>\n    </BaseFieldset.Root>\n  );\n}\n"
+		}
+	]
+}

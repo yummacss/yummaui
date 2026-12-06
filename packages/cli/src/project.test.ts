@@ -1,10 +1,4 @@
-import {
-	existsSync,
-	mkdirSync,
-	mkdtempSync,
-	rmSync,
-	writeFileSync,
-} from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vite-plus/test";
@@ -14,7 +8,6 @@ import {
 	detectPackageManager,
 	installCommand,
 	missingDependencies,
-	moveLegacyConfig,
 	readConfig,
 	runner,
 	writeConfig,
@@ -23,7 +16,7 @@ import {
 const dirs: string[] = [];
 
 function project(files: Record<string, string | object>): string {
-	const dir = mkdtempSync(join(tmpdir(), "yummaui-"));
+	const dir = mkdtempSync(join(tmpdir(), "stylecentui-"));
 	dirs.push(dir);
 	for (const [name, body] of Object.entries(files)) {
 		const path = join(dir, name);
@@ -75,10 +68,10 @@ describe("detectPackageManager", () => {
 describe("runner", () => {
 	it("uses each package manager's own one-off runner", () => {
 		const cases = [
-			["pnpm-lock.yaml", "pnpm dlx yummaui"],
-			["yarn.lock", "yarn dlx yummaui"],
-			["bun.lock", "bunx yummaui"],
-			["package-lock.json", "npx yummaui"],
+			["pnpm-lock.yaml", "pnpm dlx stylecentui"],
+			["yarn.lock", "yarn dlx stylecentui"],
+			["bun.lock", "bunx stylecentui"],
+			["package-lock.json", "npx stylecentui"],
 		] as const;
 		for (const [lockfile, expected] of cases) {
 			const dir = project({ "package.json": {}, [lockfile]: "" });
@@ -199,59 +192,20 @@ describe("config", () => {
 
 		const partial = project({
 			"package.json": {},
-			"yummaui.config.mjs": "export default {};\n",
+			"stylecentui.config.mjs": "export default {};\n",
 		});
 		expect((await readConfig(partial))?.registry).toBe(
-			"https://www.yummaui.com/ui/registry",
+			"https://www.stylecentcss.com/ui/registry",
 		);
 		expect((await readConfig(partial))?.componentsDir).toBe("components/ui");
-	});
-
-	it("reads a registry address on yummacss.com as the default", async () => {
-		for (const registry of [
-			"https://yummacss.com/ui/r",
-			"https://www.yummacss.com/ui/r/",
-			"https://yummacss.com/ui/registry",
-			"https://www.yummacss.com/ui/registry/",
-		]) {
-			const dir = project({
-				"package.json": {},
-				"yummaui.config.mjs": `export default { registry: "${registry}" };\n`,
-			});
-			expect((await readConfig(dir))?.registry).toBe(
-				"https://www.yummaui.com/ui/registry",
-			);
-		}
 	});
 
 	it("returns null rather than throwing on a corrupt config", async () => {
 		const dir = project({
 			"package.json": {},
-			"yummaui.config.mjs": "export default {",
+			"stylecentui.config.mjs": "export default {",
 		});
 		expect(await readConfig(dir)).toBeNull();
-	});
-
-	it("moves a yummaui.json to yummaui.config.mjs", async () => {
-		const dir = project({
-			"package.json": {},
-			"yummaui.json": { componentsDir: "src/ui", shape: "pill" },
-		});
-		expect(moveLegacyConfig(dir)).toBe(true);
-		expect(existsSync(join(dir, "yummaui.json"))).toBe(false);
-		expect(await readConfig(dir)).toEqual({
-			componentsDir: "src/ui",
-			alias: null,
-			registry: "https://www.yummaui.com/ui/registry",
-			shape: "pill",
-		});
-		expect(moveLegacyConfig(dir)).toBe(false);
-	});
-
-	it("leaves a corrupt yummaui.json where it is", () => {
-		const dir = project({ "package.json": {}, "yummaui.json": "{ broken" });
-		expect(moveLegacyConfig(dir)).toBe(false);
-		expect(existsSync(join(dir, "yummaui.json"))).toBe(true);
 	});
 });
 

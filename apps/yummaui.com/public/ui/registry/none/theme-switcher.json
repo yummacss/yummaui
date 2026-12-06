@@ -1,0 +1,116 @@
+{
+	"id": "theme-switcher",
+	"component": "theme-switcher",
+	"variant": "base",
+	"kind": "component",
+	"summary": "Light, dark & system as one control, with an icon for each, that reports the choice and can remember it.",
+	"props": [
+		{
+			"name": "value",
+			"type": "enum",
+			"description": "The picked theme, controlled; pair it with `onValueChange`.",
+			"values": ["light", "dark", "system"],
+			"controlled": true,
+			"handler": "onValueChange"
+		},
+		{
+			"name": "defaultValue",
+			"type": "enum",
+			"values": ["light", "dark", "system"],
+			"default": "system",
+			"description": "The theme picked on first render, uncontrolled.",
+			"controlled": true
+		},
+		{
+			"name": "onValueChange",
+			"type": "none",
+			"typeName": "(value: \"light\" | \"dark\" | \"system\") => void",
+			"description": "Called with the theme whenever it changes, and once with a remembered one. Applying it, a class or an attribute on the page, is yours to do."
+		},
+		{
+			"name": "storageKey",
+			"type": "string",
+			"description": "Remembers the choice in `localStorage` under this key and restores it on the next visit. Leave it out and nothing is stored."
+		},
+		{
+			"name": "iconOnly",
+			"type": "boolean",
+			"default": false,
+			"description": "Draws the icons alone, keeping each label as its accessible name. Ignored by `cycle`."
+		},
+		{
+			"name": "variant",
+			"type": "enum",
+			"values": ["segmented", "cycle"],
+			"default": "segmented",
+			"description": "`segmented` shows every theme on a track; `cycle` is one button that moves System, Light, Dark on each press, showing the current one."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md"],
+			"default": "md",
+			"description": "Height of the track and its options, or of the `cycle` button."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the track and of the key that slides on it, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Blocks every option and dims the control."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The raised key sliding to the picked option. Turn it off for an instant jump; reduced motion does the same. On `cycle`, the new icon turning in. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "ThemeSwitcher",
+			"props": {}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "theme-switcher.tsx",
+			"target": "components/ui/theme-switcher.tsx",
+			"content": "\"use client\";\n\nimport { Button } from \"@base-ui/react/button\";\nimport { Toggle } from \"@base-ui/react/toggle\";\nimport { ToggleGroup } from \"@base-ui/react/toggle-group\";\nimport { IconDeviceDesktop, IconMoon, IconSun } from \"@tabler/icons-react\";\nimport { type ComponentType, useEffect, useRef, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, type Shape, useAnimated, useIndicator, useShape } from \"./style\";\n\ntype Theme = \"light\" | \"dark\" | \"system\";\ntype Size = \"sm\" | \"md\";\ntype Variant = \"segmented\" | \"cycle\";\n\nconst THEMES: {\n  value: Theme;\n  label: string;\n  icon: ComponentType<{ className?: string }>;\n}[] = [\n  { value: \"light\", label: \"Light\", icon: IconSun },\n  { value: \"dark\", label: \"Dark\", icon: IconMoon },\n  { value: \"system\", label: \"System\", icon: IconDeviceDesktop },\n];\n\n// the same measures as Tabs, so the two read as one family\nconst SIZES: Record<Size, string> = {\n  sm: \"py:1 px:2 g:1 fs:xs\",\n  md: \"py:2 px:3 g:2 fs:sm\",\n};\n\nconst ICON_ONLY: Record<Size, string> = {\n  sm: \"p:1\",\n  md: \"p:2\",\n};\n\n// one button, Button's secondary look at its icon-only sizes\nconst CYCLE_SIZES: Record<Size, string> = {\n  sm: \"w:8 h:8\",\n  md: \"w:9 h:9\",\n};\n\nconst NEXT: Record<Theme, Theme> = { system: \"light\", light: \"dark\", dark: \"system\" };\n\n// the raised key slides under the picked option, so the options draw none\nconst PICKED = \"c:label\";\nconst UNPICKED = \"c:hint h:c:label\";\n\nfunction isTheme(value: unknown): value is Theme {\n  return value === \"light\" || value === \"dark\" || value === \"system\";\n}\n\nexport interface ThemeSwitcherProps {\n  /** The picked theme, controlled; pair it with `onValueChange`. */\n  value?: Theme;\n  /** The theme picked on first render, uncontrolled. */\n  defaultValue?: Theme;\n  /**\n   * Called with the theme whenever it changes, and once with a remembered one.\n   * Applying it, a class or an attribute on the page, is yours to do.\n   */\n  onValueChange?: (value: Theme) => void;\n  /**\n   * Remembers the choice in `localStorage` under this key and restores it on\n   * the next visit. Leave it out and nothing is stored.\n   */\n  storageKey?: string;\n  /**\n   * `segmented` shows every theme on a track; `cycle` is one button that moves\n   * System, Light, Dark on each press, showing the current one.\n   */\n  variant?: Variant;\n  /**\n   * Draws the icons alone, keeping each label as its accessible name. Ignored\n   * by `cycle`.\n   */\n  iconOnly?: boolean;\n  /** Height of the track and its options, or of the `cycle` button. */\n  size?: Size;\n  /**\n   * Corner radius of the track and of the key that slides on it, inherited from\n   * the nearest `Provider`.\n   */\n  shape?: Shape;\n  /** Blocks every option and dims the control. */\n  disabled?: boolean;\n  /**\n   * The raised key sliding to the picked option. Turn it off for an instant\n   * jump; reduced motion does the same. On `cycle`, the new icon turning in.\n   * Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n}\n\n/**\n * Light, dark & system as one control, with an icon for each, that reports the\n * choice and can remember it.\n */\nexport default function ThemeSwitcher({\n  value,\n  defaultValue = \"system\",\n  onValueChange,\n  storageKey,\n  variant = \"segmented\",\n  iconOnly = false,\n  size = \"md\",\n  shape: shapeProp,\n  disabled = false,\n  animated: animatedProp,\n  className,\n  focus = true,\n}: ThemeSwitcherProps) {\n  const animated = useAnimated(animatedProp);\n  const indicator = useIndicator<HTMLDivElement>(variant === \"segmented\");\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const [internal, setInternal] = useState<Theme>(defaultValue);\n  const current = value ?? internal;\n\n  const notify = useRef(onValueChange);\n  notify.current = onValueChange;\n\n  useEffect(() => {\n    if (!storageKey) return;\n    let saved: string | null = null;\n    try {\n      saved = window.localStorage.getItem(storageKey);\n    } catch {}\n    if (!isTheme(saved)) return;\n    setInternal(saved);\n    notify.current?.(saved);\n  }, [storageKey]);\n\n  // pressing the picked option again would leave none picked, so it is ignored\n  const pick = (next: unknown[]) => {\n    const theme = next[0];\n    if (!isTheme(theme)) return;\n    setInternal(theme);\n    if (storageKey) {\n      try {\n        window.localStorage.setItem(storageKey, theme);\n      } catch {}\n    }\n    onValueChange?.(theme);\n  };\n\n  if (variant === \"cycle\") {\n    const theme = THEMES.find((entry) => entry.value === current) ?? THEMES[2];\n    const next = THEMES.find((entry) => entry.value === NEXT[current]) ?? THEMES[0];\n    return (\n      <Button\n        type=\"button\"\n        onClick={() => pick([next.value])}\n        disabled={disabled}\n        aria-label={`Theme: ${theme.label}. Switch to ${next.label}`}\n        className={merge(\n          outline,\n          \"d:f ai:c jc:c bw:1 bg:raised bs-o:key bc:rim c:label us:none tp:c tdu:150 ttf:out-quart @prm:tp:none\",\n          disabled ? \"o:60 c:na\" : \"c:p h:bg:well\",\n          CYCLE_SIZES[size],\n          RADIUS.control[shape],\n          className,\n        )}\n      >\n        {/* re-keyed, so each theme's icon turns in */}\n        <theme.icon\n          key={theme.value}\n          className={merge(\n            \"w:4 h:4 fs:0\",\n            animated && \"tp:ot tdu:300 ttf:out-back @st:s:50 @st:o:0 @st:ro:-20 @prm:tp:none\",\n          )}\n        />\n      </Button>\n    );\n  }\n\n  return (\n    <ToggleGroup\n      ref={indicator.ref}\n      aria-label=\"Theme\"\n      value={[current]}\n      onValueChange={pick}\n      disabled={disabled}\n      className={merge(\n        \"p:r d:f w:fc bg:well bs-o:sunk\",\n        RADIUS.bar[shape],\n        disabled ? \"o:60\" : \"\",\n        className,\n      )}\n    >\n      <span\n        aria-hidden\n        style={indicator.style}\n        className={merge(\n          \"p:a l:0 t:0 zi:0 bg:raised bs-o:key bw:1 bc:rim\",\n          RADIUS.control[shape],\n          animated && indicator.ready && \"tp:a tdu:300 ttf:out-quart @prm:tp:none\",\n        )}\n      />\n      {THEMES.map((theme) => (\n        <Toggle\n          key={theme.value}\n          value={theme.value}\n          aria-label={iconOnly ? theme.label : undefined}\n          className={(state) =>\n            merge(\n              outline,\n              \"p:r zi:10 d:f ai:c jc:c bg:transparent fw:500 us:none tp:c tdu:150 ttf:io @prm:tp:none\",\n              disabled ? \"c:na\" : \"c:p\",\n              iconOnly ? ICON_ONLY[size] : SIZES[size],\n              RADIUS.control[shape],\n              state.pressed ? PICKED : UNPICKED,\n            )\n          }\n        >\n          <theme.icon className=\"w:4 h:4 fs:0\" />\n          {!iconOnly && theme.label}\n        </Toggle>\n      ))}\n    </ToggleGroup>\n  );\n}\n"
+		}
+	]
+}

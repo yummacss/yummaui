@@ -1,0 +1,217 @@
+{
+	"id": "menu",
+	"component": "menu",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A dropdown menu built from an item list: actions, checkboxes, radios, groups, separators and nested submenus, in three sizes.",
+	"props": [
+		{
+			"name": "trigger",
+			"type": "none",
+			"typeName": "ReactNode",
+			"example": "readme.md",
+			"description": "The button's content. Pass a chevron yourself if you want one. It is not added for you, so an avatar, a name and an icon compose as freely as a plain string. An element, such as a `Button`, is the trigger itself and keeps its own look, with `className` merged onto it."
+		},
+		{
+			"name": "render",
+			"type": "none",
+			"typeName": "ReactElement",
+			"description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
+		},
+		{
+			"name": "items",
+			"type": "none",
+			"typeName": "MenuItem[]",
+			"example": [
+				{
+					"label": "Rename",
+					"icon": {
+						"$icon": "IconPencil",
+						"size": "w:4 h:4"
+					},
+					"shortcut": "F2"
+				},
+				{
+					"label": "Duplicate",
+					"icon": {
+						"$icon": "IconCopy",
+						"size": "w:4 h:4"
+					},
+					"shortcut": "Ctrl D"
+				},
+				{
+					"label": "Add to favorites",
+					"icon": {
+						"$icon": "IconStar",
+						"size": "w:4 h:4"
+					}
+				},
+				{
+					"label": "Lock",
+					"icon": {
+						"$icon": "IconLock",
+						"size": "w:4 h:4"
+					}
+				},
+				{
+					"type": "separator"
+				},
+				{
+					"label": "Move to Trash",
+					"icon": {
+						"$icon": "IconTrash",
+						"size": "w:4 h:4"
+					},
+					"destructive": true,
+					"shortcut": "Del"
+				}
+			],
+			"description": "A discriminated union. `{ label }` is a plain action (plus optional `icon`, `shortcut`, `destructive`, `disabled`, `onClick`). `{ type: \"separator\" }` divides. `{ type: \"group\", label?, items }` wraps a `role=\"group\"` block under a heading. `{ type: \"checkbox\", label, checked, onCheckedChange }` and `{ type: \"radio\", value, onValueChange, options }` are the stateful kinds. `{ type: \"submenu\", label, icon?, items }` nests, recursively."
+		},
+		{
+			"name": "showIcons",
+			"type": "boolean",
+			"default": true,
+			"description": "Draws each item's icon. `false` drops them, so every row shows its label alone."
+		},
+		{
+			"name": "iconPosition",
+			"type": "enum",
+			"values": ["leading", "trailing"],
+			"default": "leading",
+			"description": "Which end of an item its `icon` sits at. A `shortcut` always trails regardless."
+		},
+		{
+			"name": "open",
+			"type": "boolean",
+			"description": "Controlled state. There is no `defaultOpen` - a dropdown that starts open before anyone presses its trigger was never demonstrated.",
+			"controlled": true,
+			"handler": "onOpenChange"
+		},
+		{
+			"name": "onOpenChange",
+			"type": "none",
+			"typeName": "(open: boolean) => void",
+			"description": "Called with the new state; required when controlled."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "Trigger padding, popup width, item padding and item text size together."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius on the trigger, popup and items together, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Blocks the menu from opening at all & dims the trigger."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The popup's fade and the trigger's hover transition. Turn it off for an instant menu, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		},
+		{
+			"name": "container",
+			"type": "none",
+			"typeName": "HTMLElement | null",
+			"description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
+		}
+	],
+	"scene": [
+		{
+			"component": "Menu",
+			"props": {
+				"trigger": "readme.md",
+				"items": [
+					{
+						"label": "Rename",
+						"icon": {
+							"$icon": "IconPencil",
+							"size": "w:4 h:4"
+						},
+						"shortcut": "F2"
+					},
+					{
+						"label": "Duplicate",
+						"icon": {
+							"$icon": "IconCopy",
+							"size": "w:4 h:4"
+						},
+						"shortcut": "Ctrl D"
+					},
+					{
+						"label": "Add to favorites",
+						"icon": {
+							"$icon": "IconStar",
+							"size": "w:4 h:4"
+						}
+					},
+					{
+						"label": "Lock",
+						"icon": {
+							"$icon": "IconLock",
+							"size": "w:4 h:4"
+						}
+					},
+					{
+						"type": "separator"
+					},
+					{
+						"label": "Move to Trash",
+						"icon": {
+							"$icon": "IconTrash",
+							"size": "w:4 h:4"
+						},
+						"destructive": true,
+						"shortcut": "Del"
+					}
+				]
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "menu.tsx",
+			"target": "components/ui/menu.tsx",
+			"content": "\"use client\";\n\nimport { Menu } from \"@base-ui/react/menu\";\nimport { IconCheck, IconChevronRight } from \"@tabler/icons-react\";\nimport type { ReactElement, ReactNode } from \"react\";\nimport { cloneElement, isValidElement, useEffect, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { asTrigger, FOCUS, RADIUS, Scroll, type Shape, type Size, useAnimated, useShape } from \"./style\";\n\n// a popup, a row or a card cannot be a pill; under pill it takes rounded corners\ntype IconPosition = \"leading\" | \"trailing\";\n\ninterface SizeSpec {\n  trigger: string;\n  popup: string;\n  item: string;\n  text: string;\n}\n\nconst SIZES: Record<Size, SizeSpec> = {\n  sm: {\n    trigger: \"px:2 py:1\",\n    popup: \"min-w:44\",\n    item: \"h:7 px:2\",\n    text: \"fs:xs\",\n  },\n  md: {\n    trigger: \"px:3 py:2\",\n    popup: \"min-w:52\",\n    item: \"h:8 pl:2 pr:3\",\n    text: \"fs:sm\",\n  },\n  lg: {\n    trigger: \"px:4 py:3\",\n    popup: \"min-w:60\",\n    item: \"h:10 px:3\",\n    text: \"fs:md\",\n  },\n};\n\nexport interface MenuAction {\n  type?: \"item\";\n  label: string;\n  icon?: ReactNode;\n  shortcut?: string;\n  destructive?: boolean;\n  disabled?: boolean;\n  onClick?: () => void;\n}\n\nexport interface MenuSeparator {\n  type: \"separator\";\n}\n\nexport interface MenuGroup {\n  type: \"group\";\n  label?: string;\n  items: MenuItem[];\n}\n\nexport interface MenuCheckbox {\n  type: \"checkbox\";\n  label: string;\n  checked: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  disabled?: boolean;\n}\n\nexport interface MenuRadio {\n  type: \"radio\";\n  value: string;\n  onValueChange?: (value: string) => void;\n  options: { value: string; label: string }[];\n}\n\nexport interface MenuSubmenu {\n  type: \"submenu\";\n  label: string;\n  icon?: ReactNode;\n  items: MenuItem[];\n}\n\nexport type MenuItem =\n  | MenuAction\n  | MenuSeparator\n  | MenuGroup\n  | MenuCheckbox\n  | MenuRadio\n  | MenuSubmenu;\n\nexport interface MenuProps {\n  /**\n   * Where the popup is rendered: `document.body` unless you pass an element,\n   * such as one inside a frame or with its own stacking context.\n   */\n  container?: HTMLElement | null;\n  /**\n   * The button's content. Pass a chevron yourself if you want one. It is not\n   * added for you, so an avatar, a name and an icon compose as freely as a\n   * plain string. An element, such as a `Button`, is the trigger itself and\n   * keeps its own look, with `className` merged onto it.\n   */\n  trigger?: ReactNode;\n  /**\n   * Your own element as the trigger, such as a link, an avatar or a picture, in\n   * place of the default one. It takes the trigger's behavior and none of its\n   * look; the focus outline and `className` merge onto its classes. An element\n   * that cannot take focus, like an `<img>`, needs `tabIndex={0}`.\n   */\n  render?: ReactElement<{ className?: string }>;\n  /**\n   * A discriminated union. `{ label }` is a plain action (plus optional `icon`,\n   * `shortcut`, `destructive`, `disabled`, `onClick`). `{ type: \"separator\" }`\n   * divides. `{ type: \"group\", label?, items }` wraps a `role=\"group\"` block\n   * under a heading. `{ type: \"checkbox\", label, checked, onCheckedChange }`\n   * and `{ type: \"radio\", value, onValueChange, options }` are the stateful\n   * kinds. `{ type: \"submenu\", label, icon?, items }` nests, recursively.\n   */\n  items: MenuItem[];\n  /** Trigger padding, popup width, item padding and item text size together. */\n  size?: Size;\n  /**\n   * Corner radius on the trigger, popup and items together, inherited from the\n   * nearest `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * Draws each item's icon. `false` drops them, so every row shows its label\n   * alone.\n   */\n  showIcons?: boolean;\n  /**\n   * Which end of an item its `icon` sits at. A `shortcut` always trails\n   * regardless.\n   */\n  iconPosition?: IconPosition;\n  /** Blocks the menu from opening at all & dims the trigger. */\n  disabled?: boolean;\n  /**\n   * Controlled state. There is no `defaultOpen` - a dropdown that starts open\n   * before anyone presses its trigger was never demonstrated.\n   */\n  open?: boolean;\n  /** Called with the new state; required when controlled. */\n  onOpenChange?: (open: boolean) => void;\n  /**\n   * The popup's fade and the trigger's hover transition. Turn it off for an\n   * instant menu, or when the user has asked for reduced motion. Inherits the\n   * nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n  /**\n   * The focus outline: `true` draws it, `false` removes it and the danger,\n   * error & success tints, and Yumma CSS utilities restyle it on every\n   * focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n}\n\n/**\n * A dropdown menu built from an item list: actions, checkboxes, radios, groups,\n * separators and nested submenus, in three sizes.\n */\nexport default function MenuBase({\n  trigger,\n  render,\n  items,\n  size = \"md\",\n  shape: shapeProp,\n  showIcons = true,\n  iconPosition = \"leading\",\n  disabled = false,\n  open: controlledOpen,\n  onOpenChange,\n  animated: animatedProp,\n  className,\n  focus = true,\n  container,\n}: MenuProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n\n  const [internalOpen, setInternalOpen] = useState(false);\n  const open = controlledOpen ?? internalOpen;\n\n  const handleOpenChange = (next: boolean) => {\n    setInternalOpen(next);\n    onOpenChange?.(next);\n  };\n\n  useEffect(() => {\n    if (!disabled || !open) return;\n    setInternalOpen(false);\n    onOpenChange?.(false);\n  }, [disabled, open, onOpenChange]);\n\n  const spec = SIZES[size];\n  const triggerClasses = merge(\n    outline,\n    \"d:f ai:c g:2 h:fc bg:raised bs-o:key bc:rim bw:1 fw:500 us:none\",\n    spec.trigger,\n    spec.text,\n    RADIUS.control[shape],\n    disabled ? \"c:hint o:60 c:na\" : \"c:label c:p h:bg:well\",\n    className,\n  );\n\n  const popupClasses = [\n    \"d:f fd:c max-h:var(--available-height) o:h bg:raised bc:line c:label bw:1 os:none bs-o:pop\",\n    spec.popup,\n    RADIUS.popup[shape],\n  ]\n    .filter(Boolean)\n    .join(\" \");\n\n  const itemClasses =\n    (destructive: boolean, spread: boolean) =>\n    (state: { highlighted: boolean }) =>\n      [\n        \"d:f ai:c g:2 us:none c:p mx:1 fw:400 os:none bw:1 bc:transparent\",\n        spec.item,\n        spec.text,\n        spread ? \"jc:sb\" : \"\",\n        RADIUS.item[shape],\n        destructive ? \"c:red\" : \"\",\n        state.highlighted\n          ? destructive\n            ? \"bg:red c:white bc:transparent\"\n            : \"bg:well c:label bc:transparent\"\n          : \"bg:transparent\",\n      ]\n        .filter(Boolean)\n        .join(\" \");\n\n  const renderItems = (list: MenuItem[], keyPrefix: string) =>\n    list.map((item, index) => {\n      const key = `${keyPrefix}-${index}`;\n\n      if (\"type\" in item && item.type === \"separator\") {\n        return (\n          <Menu.Separator\n            key={key}\n            className=\"my:1 w:100% h:0 btw:1 bc:line\"\n          />\n        );\n      }\n\n      if (\"type\" in item && item.type === \"group\") {\n        return (\n          <Menu.Group key={key}>\n            {item.label && (\n              <div className=\"px:3 py:1 fs:xs fw:500 c:hint us:none\">\n                {item.label}\n              </div>\n            )}\n            {renderItems(item.items, key)}\n          </Menu.Group>\n        );\n      }\n\n      if (\"type\" in item && item.type === \"checkbox\") {\n        return (\n          <Menu.CheckboxItem\n            key={key}\n            checked={item.checked}\n            onCheckedChange={item.onCheckedChange}\n            disabled={item.disabled}\n            className={itemClasses(false, false)}\n          >\n            <span className=\"d:f ai:c jc:c fs:0 w:4 h:4 bc:rim bw:1\">\n              <Menu.CheckboxItemIndicator>\n                <IconCheck className=\"w:3 h:3\" />\n              </Menu.CheckboxItemIndicator>\n            </span>\n            {item.label}\n          </Menu.CheckboxItem>\n        );\n      }\n\n      if (\"type\" in item && item.type === \"radio\") {\n        return (\n          <Menu.RadioGroup\n            key={key}\n            value={item.value}\n            onValueChange={item.onValueChange}\n          >\n            {item.options.map((option) => (\n              <Menu.RadioItem\n                key={option.value}\n                value={option.value}\n                className={itemClasses(false, false)}\n              >\n                <span className=\"d:f ai:c jc:c fs:0 w:4 h:4 bc:rim br:9999 bw:1\">\n                  <Menu.RadioItemIndicator>\n                    <span className=\"d:b w:2 h:2 br:9999 bg:current\" />\n                  </Menu.RadioItemIndicator>\n                </span>\n                {option.label}\n              </Menu.RadioItem>\n            ))}\n          </Menu.RadioGroup>\n        );\n      }\n\n      if (\"type\" in item && item.type === \"submenu\") {\n        return (\n          <Menu.SubmenuRoot key={key}>\n            <Menu.SubmenuTrigger className={itemClasses(false, true)}>\n              {showIcons && item.icon && (\n                <span className=\"d:f fs:0 c:hint\">{item.icon}</span>\n              )}\n              <span className=\"fg:1\">{item.label}</span>\n              <IconChevronRight className=\"fs:0 w:4 h:4 c:hint\" />\n            </Menu.SubmenuTrigger>\n\n            <Menu.Portal container={container}>\n              <Menu.Positioner\n                className=\"ow:0\"\n                sideOffset={-4}\n                alignOffset={-5}\n              >\n                <Menu.Popup className={popupClasses}><Scroll className=\"f:1\" viewport=\"py:1 ob:c\">\n                  {renderItems(item.items, key)}\n                </Scroll></Menu.Popup>\n              </Menu.Positioner>\n            </Menu.Portal>\n          </Menu.SubmenuRoot>\n        );\n      }\n\n      const action = item as MenuAction;\n      const destructive = Boolean(action.destructive);\n      const trailing =\n        Boolean(action.shortcut) ||\n        (showIcons && Boolean(action.icon) && iconPosition === \"trailing\");\n\n      return (\n        <Menu.Item\n          key={key}\n          disabled={action.disabled}\n          onClick={action.onClick}\n          className={itemClasses(destructive, trailing)}\n        >\n          {showIcons && action.icon && iconPosition === \"leading\" && (\n            <span className={`d:f fs:0 ${destructive ? \"\" : \"c:hint\"}`}>\n              {action.icon}\n            </span>\n          )}\n          {trailing ? (\n            <span className=\"fg:1\">{action.label}</span>\n          ) : (\n            action.label\n          )}\n          {showIcons && action.icon && iconPosition === \"trailing\" && (\n            <span className={`d:f fs:0 ${destructive ? \"\" : \"c:hint\"}`}>\n              {action.icon}\n            </span>\n          )}\n          {action.shortcut && (\n            <kbd\n              className=\"ml:auto pl:6 fs:xs fw:400 lh:4 ff:d o:60\"\n            >\n              {action.shortcut}\n            </kbd>\n          )}\n        </Menu.Item>\n      );\n    });\n\n  const popup = (\n    <Menu.Portal container={container} keepMounted>\n      <Menu.Positioner className=\"ow:0\" sideOffset={8}>\n        <Menu.Popup\n          className={`${popupClasses} ${animated ? \"tor:var(--transform-origin) tp:ot tdu:200 ttf:out-quart opening:o:0 wc:s opening:s:97 closing:o:0 closing:s:97 closing:tdu:100 closing:ttf:eo @prm:tp:none\" : \"\"}`}\n        ><Scroll className=\"f:1\" viewport=\"py:1 ob:c\">\n          {renderItems(items, \"item\")}\n        </Scroll></Menu.Popup>\n      </Menu.Positioner>\n    </Menu.Portal>\n  );\n\n  return (\n    <Menu.Root open={open} onOpenChange={handleOpenChange} disabled={disabled}>\n      {render ? (\n        <Menu.Trigger render={asTrigger(render, outline, className)} />\n      ) : isValidElement<{ className?: string }>(trigger) ? (\n        <Menu.Trigger\n          render={cloneElement(trigger, {\n            className: merge(trigger.props.className, className),\n          })}\n        />\n      ) : (\n        <Menu.Trigger className={triggerClasses}>{trigger}</Menu.Trigger>\n      )}\n\n      {popup}\n    </Menu.Root>\n  );\n}\n"
+		}
+	]
+}

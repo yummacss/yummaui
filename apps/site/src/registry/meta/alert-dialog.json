@@ -1,0 +1,175 @@
+{
+  "summary": "A confirmation dialog with a badge, title, description and a cancel/confirm pair, in two intents.",
+  "props": [
+    {
+      "name": "trigger",
+      "type": "none",
+      "typeName": "ReactNode",
+      "example": "Delete 12 files",
+      "description": "The trigger button's label. Leave it out when `open` opens it from code."
+    },
+    {
+      "name": "render",
+      "type": "none",
+      "typeName": "ReactElement",
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
+    },
+    {
+      "name": "triggerIcon",
+      "type": "none",
+      "typeName": "ReactNode",
+      "example": null,
+      "exampleIcon": "IconTrash",
+      "description": "A glyph beside the trigger's label."
+    },
+    {
+      "name": "triggerIconPosition",
+      "type": "enum",
+      "values": [
+        "leading",
+        "trailing"
+      ],
+      "default": "leading",
+      "description": "Which end of the trigger `triggerIcon` sits at."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row. Uncontrolled (the default) if omitted.",
+      "controlled": true,
+      "handler": "onOpenChange"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "none",
+      "typeName": "(open: boolean) => void",
+      "description": "Called whenever it opens or closes, controlled or not."
+    },
+    {
+      "name": "icon",
+      "type": "none",
+      "typeName": "ReactNode",
+      "description": "The glyph in the badge above the title. No badge renders without one.",
+      "exampleIcon": "IconTrash"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "example": "Delete 12 files?",
+      "description": "The dialog's heading, wired up by Base UI's own AlertDialog.Title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "example": "They move to Trash and are deleted for good after 30 days.",
+      "description": "The body text, wired up by Base UI's own AlertDialog.Description."
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "default": "Cancel",
+      "description": "The dismissing button's label."
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "example": "Delete",
+      "description": "The confirming button's label."
+    },
+    {
+      "name": "onConfirm",
+      "type": "none",
+      "typeName": "() => void",
+      "description": "Called when the confirm button is pressed. The dialog closes either way."
+    },
+    {
+      "name": "showClose",
+      "type": "boolean",
+      "default": true,
+      "description": "The X in the corner. The Cancel button remains either way, so turning this off never traps anyone.",
+      "example": false
+    },
+    {
+      "name": "intent",
+      "type": "enum",
+      "values": [
+        "danger",
+        "neutral"
+      ],
+      "default": "danger",
+      "description": "Colors the badge and the confirm button together."
+    },
+    {
+      "name": "triggerIntent",
+      "type": "enum",
+      "values": [
+        "danger",
+        "neutral"
+      ],
+      "default": "danger",
+      "description": "The trigger's own color, independent of the dialog's `intent` - a neutral button can still open a destructive dialog."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Padding and text size of the trigger and the popup's buttons, on the same scale as Button, so a dialog matches the buttons beside it."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": [
+        "none",
+        "rounded",
+        "pill"
+      ],
+      "default": "rounded",
+      "description": "Corner radius on the popup, the badge and the buttons. `square` squares off the badge too. Inherits the nearest `Provider`."
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "default": true,
+      "description": "The backdrop's fade and the popup's scale-in. Turn it off for an instant dialog, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+    },
+    {
+      "name": "focus",
+      "type": "boolean",
+      "typeName": "boolean | string",
+      "default": true,
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Stylecent utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+    },
+    {
+      "name": "container",
+      "type": "none",
+      "typeName": "HTMLElement | null",
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
+    }
+  ],
+  "scene": [
+    {
+      "component": "AlertDialog",
+      "props": {
+        "trigger": "Delete 12 files",
+        "title": "Delete 12 files?",
+        "description": "They move to Trash and are deleted for good after 30 days.",
+        "confirmLabel": "Delete",
+        "showClose": false,
+        "triggerIcon": {
+          "$icon": "IconTrash",
+          "size": "w:4 h:4"
+        }
+      }
+    }
+  ]
+}

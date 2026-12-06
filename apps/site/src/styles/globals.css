@@ -1,0 +1,125 @@
+/* biome-ignore lint/suspicious/noUnknownAtRules: Stylecent is being injected here */
+@stylecent;
+
+/* a theme picked in the navbar beats the device's; cs:ld on html follows the device */
+html[data-theme="light"] {
+	color-scheme: light;
+	--lightningcss-light: initial;
+	--lightningcss-dark: ;
+}
+
+html[data-theme="dark"] {
+	color-scheme: dark;
+	--lightningcss-light: ;
+	--lightningcss-dark: initial;
+}
+
+[data-base-ui-portal] > * {
+	z-index: 20;
+}
+
+/* the site's own popups carry data-chrome and follow the site theme */
+[data-preview],
+[data-preview] *,
+[class*="-popup"]:not([data-chrome], [data-chrome] *),
+[class*="-popup"]:not([data-chrome], [data-chrome] *) *,
+[class*="-backdrop"]:not([data-chrome], [data-chrome] *),
+[class*="-backdrop"]:not([data-chrome], [data-chrome] *) *,
+[role="dialog"]:not([data-chrome], [data-chrome] *),
+[role="dialog"]:not([data-chrome], [data-chrome] *) *,
+[role="alertdialog"]:not([data-chrome], [data-chrome] *),
+[role="alertdialog"]:not([data-chrome], [data-chrome] *) *,
+[role="listbox"]:not([data-chrome], [data-chrome] *),
+[role="listbox"]:not([data-chrome], [data-chrome] *) *,
+[role="menu"]:not([data-chrome], [data-chrome] *),
+[role="menu"]:not([data-chrome], [data-chrome] *) *,
+[role="menubar"]:not([data-chrome], [data-chrome] *),
+[role="menubar"]:not([data-chrome], [data-chrome] *) *,
+[role="navigation"]:not([data-chrome], [data-chrome] *),
+[role="navigation"]:not([data-chrome], [data-chrome] *) * {
+	color-scheme: light;
+	font-family:
+		system-ui,
+		-apple-system,
+		Segoe UI,
+		Roboto,
+		Helvetica,
+		Arial,
+		sans-serif;
+}
+
+[data-preview]::selection,
+[data-preview] *::selection,
+[class*="-popup"]:not([data-chrome], [data-chrome] *)::selection,
+[class*="-popup"]:not([data-chrome], [data-chrome] *) *::selection,
+[class*="-backdrop"]:not([data-chrome], [data-chrome] *)::selection,
+[class*="-backdrop"]:not([data-chrome], [data-chrome] *) *::selection,
+[role="dialog"]:not([data-chrome], [data-chrome] *)::selection,
+[role="dialog"]:not([data-chrome], [data-chrome] *) *::selection,
+[role="alertdialog"]:not([data-chrome], [data-chrome] *)::selection,
+[role="alertdialog"]:not([data-chrome], [data-chrome] *) *::selection,
+[role="listbox"]:not([data-chrome], [data-chrome] *)::selection,
+[role="listbox"]:not([data-chrome], [data-chrome] *) *::selection,
+[role="menu"]:not([data-chrome], [data-chrome] *)::selection,
+[role="menu"]:not([data-chrome], [data-chrome] *) *::selection,
+[role="menubar"]:not([data-chrome], [data-chrome] *)::selection,
+[role="menubar"]:not([data-chrome], [data-chrome] *) *::selection,
+[role="navigation"]:not([data-chrome], [data-chrome] *)::selection,
+[role="navigation"]:not([data-chrome], [data-chrome] *) *::selection {
+	background-color: Highlight;
+	color: HighlightText;
+}
+
+/* No line-height step reaches .74, and a theme colour drops its alpha. */
+.footer-version {
+	line-height: 0.74;
+	color: light-dark(oklch(0.27 0.009 286 / 0.12), oklch(0.955 0.004 286 / 0.1));
+}
+
+[data-fold] > summary {
+	list-style: none;
+}
+
+[data-fold] > summary::-webkit-details-marker {
+	display: none;
+}
+
+[data-fold]:not([open]) > summary {
+	display: inline;
+}
+
+/* the landing's plane of cards, smaller in the phone strip */
+[data-plane] {
+	transform: translate(-30%, -46%) rotateX(52deg) rotateZ(-36deg);
+}
+
+@media (max-width: 1023px) {
+	[data-plane] {
+		transform: translate(-34%, -42%) scale(0.62) rotateX(52deg) rotateZ(-36deg);
+	}
+}
+
+/* the plane drifts along its diagonal; each column is four rounds tall and moves one */
+@keyframes plane-drift {
+	to {
+		transform: translate3d(0, -25%, 0);
+	}
+}
+
+[data-plane-lane][data-ready] {
+	animation: plane-drift 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-plane-lane][data-ready] {
+		animation: none;
+	}
+}
+
+/* the landing's text panel frosts the plane behind it, from a layer of its own */
+@media (min-width: 1024px) {
+	[data-frosted] {
+		z-index: -1;
+		backdrop-filter: blur(16px);
+	}
+}

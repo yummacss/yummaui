@@ -1,0 +1,131 @@
+{
+	"id": "kanban-board",
+	"component": "kanban-board",
+	"variant": "base",
+	"kind": "component",
+	"summary": "Columns of cards moved by dragging, within a column or across, with a pointer, a finger or the keyboard.",
+	"props": [
+		{
+			"name": "defaultColumns",
+			"type": "none",
+			"typeName": "KanbanColumn[]",
+			"description": "The columns, left to right, each with its cards."
+		},
+		{
+			"name": "onColumnsChange",
+			"type": "none",
+			"typeName": "(columns: KanbanColumn[]) => void",
+			"description": "Called with the board after a card is dropped."
+		},
+		{
+			"name": "counts",
+			"type": "boolean",
+			"default": true,
+			"description": "Shows how many cards each column holds."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the columns and cards, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "KanbanBoard",
+			"className": "w:100%",
+			"props": {
+				"defaultColumns": [
+					{
+						"id": "todo",
+						"title": "To do",
+						"cards": [
+							{
+								"id": "c1",
+								"title": "Date picker keyboard support",
+								"meta": "a11y"
+							},
+							{
+								"id": "c2",
+								"title": "Carousel snap points",
+								"meta": "0.15"
+							},
+							{
+								"id": "c3",
+								"title": "Diff viewer word wrap",
+								"meta": "0.15"
+							}
+						]
+					},
+					{
+						"id": "doing",
+						"title": "In progress",
+						"cards": [
+							{
+								"id": "c4",
+								"title": "Sortable list announcements",
+								"meta": "0.14"
+							},
+							{
+								"id": "c5",
+								"title": "Signature pad export",
+								"meta": "0.14"
+							}
+						]
+					},
+					{
+						"id": "done",
+						"title": "Done",
+						"cards": [
+							{
+								"id": "c6",
+								"title": "Bar chart solid bars",
+								"meta": "0.13"
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@dnd-kit/dom",
+			"version": "0.5.3"
+		},
+		{
+			"name": "@dnd-kit/helpers",
+			"version": "0.5.3"
+		},
+		{
+			"name": "@dnd-kit/react",
+			"version": "0.5.3"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "kanban-board.tsx",
+			"target": "components/ui/kanban-board.tsx",
+			"content": "\"use client\";\n\nimport { move } from \"@dnd-kit/helpers\";\nimport { Feedback } from \"@dnd-kit/dom\";\nimport { DragDropProvider, useDroppable } from \"@dnd-kit/react\";\nimport { useSortable } from \"@dnd-kit/react/sortable\";\nimport type { ReactNode } from \"react\";\nimport { useRef, useState, type CSSProperties } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, type Shape, spring, useLift, useShape, Scroll } from \"./style\";\n\n// the rest make room on the movement curve; the drop and each keyboard step spring into place\nconst ROOM = { duration: 250, easing: \"cubic-bezier(0.25, 1, 0.5, 1)\", idle: false };\n\n\nexport interface KanbanCard {\n  /** Stays with the card as it moves; unique across the board. */\n  id: string;\n  /** The card's text. */\n  title: string;\n  /** A small line under the title, such as a label or a date. */\n  meta?: string;\n  /** Drawn at the card's corner, such as an avatar. */\n  end?: ReactNode;\n}\n\nexport interface KanbanColumn {\n  /** Unique across the board. */\n  id: string;\n  /** The heading over the column. */\n  title: string;\n  /** The cards, top to bottom. */\n  cards: KanbanCard[];\n}\n\nexport interface KanbanBoardProps {\n  /** The columns, left to right, each with its cards. */\n  defaultColumns?: KanbanColumn[];\n  /** Called with the board after a card is dropped. */\n  onColumnsChange?: (columns: KanbanColumn[]) => void;\n  /** Shows how many cards each column holds. */\n  counts?: boolean;\n  /**\n   * Corner radius of the columns and cards, inherited from the nearest\n   * `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\ntype Cards = Record<string, KanbanCard[]>;\n\nconst toCards = (columns: KanbanColumn[]): Cards =>\n  Object.fromEntries(columns.map((column) => [column.id, column.cards]));\n\nconst toColumns = (columns: KanbanColumn[], cards: Cards): KanbanColumn[] =>\n  columns.map((column) => ({ ...column, cards: cards[column.id] ?? [] }));\n\nfunction Card({\n  card,\n  index,\n  column,\n  shape,\n  outline,\n}: {\n  card: KanbanCard;\n  index: number;\n  column: string;\n  shape: Shape;\n  outline: string;\n}) {\n  const { ref, isDragging } = useSortable({\n    id: card.id,\n    index,\n    group: column,\n    type: \"card\",\n    accept: \"card\",\n    transition: ROOM,\n  });\n\n  return (\n    <li\n      ref={ref}\n      className={merge(\n        outline,\n        \"p:r d:f fd:c g:2 py:2 px:3 bw:1 bc:rim bg:raised c:label c:g ta:none us:none\",\n        RADIUS.block[shape],\n        \"bs-o:key\",\n        isDragging ? \"zi:10\" : \"\",\n      )}\n    >\n      <span className=\"fs:sm\">{card.title}</span>\n      {(card.meta || card.end) && (\n        <span className=\"d:f ai:c jc:sb g:2\">\n          <span className=\"c:hint fs:xs ff:m\">{card.meta}</span>\n          {card.end}\n        </span>\n      )}\n    </li>\n  );\n}\n\nfunction Column({\n  column,\n  cards,\n  counts,\n  shape,\n  outline,\n}: {\n  column: KanbanColumn;\n  cards: KanbanCard[];\n  counts: boolean;\n  shape: Shape;\n  outline: string;\n}) {\n  // low priority, so a card under the pointer wins over the column around it\n  const { ref, isDropTarget } = useDroppable({\n    id: column.id,\n    type: \"column\",\n    accept: \"card\",\n    collisionPriority: 1,\n  });\n\n  return (\n    <section\n      aria-label={column.title}\n      className={merge(\n        \"d:f fd:c g:2 p:2 min-w:48 bw:1 bc:line bs-o:sunk\",\n        RADIUS.popup[shape],\n        isDropTarget ? \"bg:rim\" : \"bg:well\",\n      )}\n    >\n      <h3 className=\"d:f ai:c jc:sb m:0 px:1 pt:1 fs:sm fw:600 c:label\">\n        {column.title}\n        {counts && (\n          <span className=\"c:hint fs:xs fw:400 ff:m fvn:tn\">\n            {cards.length}\n          </span>\n        )}\n      </h3>\n      <ul ref={ref} className=\"d:f fd:c g:2 f:1 min-h:16 m:0 p:0 lst:none\">\n        {cards.map((card, index) => (\n          <Card\n            key={card.id}\n            card={card}\n            index={index}\n            column={column.id}\n            shape={shape}\n            outline={outline}\n          />\n        ))}\n      </ul>\n    </section>\n  );\n}\n\n/**\n * Columns of cards moved by dragging, within a column or across, with a\n * pointer, a finger or the keyboard.\n */\nexport default function KanbanBoard({\n  defaultColumns: columns = [],\n  onColumnsChange,\n  counts = true,\n  shape: shapeProp,\n  className,\n  focus = true,\n}: KanbanBoardProps) {\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const [cards, setCards] = useState(() => toCards(columns));\n  const latest = useRef(cards);\n  latest.current = cards;\n  // the board before the drag, put back if it is canceled\n  const before = useRef(cards);\n  const lift = useLift();\n\n  return (\n    <DragDropProvider\n      plugins={(defaults) => [...defaults, Feedback.configure({ dropAnimation: spring(420, 34), keyboardTransition: spring(520, 30) })]}\n      onDragStart={(event) => {\n        before.current = cards;\n        lift.onDragStart(event);\n      }}\n      onDragMove={lift.onDragMove}\n      onDragOver={(event) => {\n        setCards((current) => move(current, event));\n      }}\n      onDragEnd={(event) => {\n        lift.onDragEnd();\n        if (event.canceled) {\n          setCards(before.current);\n          return;\n        }\n        onColumnsChange?.(toColumns(columns, latest.current));\n      }}\n    >\n<Scroll axis=\"x\">      <div\n        className={merge(\n          \"d:g gtc:var(--columns) g:3 w:100% pb:3\",\n          className,\n        )}\n        style={{ \"--columns\": `repeat(${columns.length}, minmax(12rem, 1fr))` } as CSSProperties}\n      >\n        {columns.map((column) => (\n          <Column\n            key={column.id}\n            column={column}\n            cards={cards[column.id] ?? []}\n            counts={counts}\n            shape={shape}\n            outline={outline}\n          />\n        ))}\n      </div></Scroll>\n    </DragDropProvider>\n  );\n}\n"
+		}
+	]
+}

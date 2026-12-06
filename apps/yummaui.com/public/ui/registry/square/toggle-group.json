@@ -1,0 +1,137 @@
+{
+	"id": "toggle-group",
+	"component": "toggle-group",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A set of toggles sharing one container, in four shapes and both orientations, pressing one or several at a time.",
+	"props": [
+		{
+			"name": "children",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "The toggles."
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"example": "View as",
+			"description": "A caption above the group, wired to it as its accessible name."
+		},
+		{
+			"name": "orientation",
+			"type": "enum",
+			"values": ["horizontal", "vertical"],
+			"default": "horizontal",
+			"description": "Stacks the toggles and switches the arrow keys that move focus."
+		},
+		{
+			"name": "multiple",
+			"type": "boolean",
+			"default": false,
+			"description": "More than one toggle can be pressed at a time. Off by default, matching Base UI, so a group is single-choice unless you say otherwise."
+		},
+		{
+			"name": "value",
+			"type": "string[]",
+			"description": "The pressed toggles, controlled; pair it with `onValueChange`."
+		},
+		{
+			"name": "defaultValue",
+			"type": "string[]",
+			"description": "The pressed toggles on first render, uncontrolled.",
+			"example": ["grid"]
+		},
+		{
+			"name": "onValueChange",
+			"type": "(value: string[]) => void",
+			"description": "Called with the pressed values whenever they change."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the container. The toggles inside carry their own `shape`. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Ignores interaction on every toggle in the group."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The raised key sliding to the pressed toggle. Turn it off for an instant jump; reduced motion does the same. Not with `multiple`, where each pressed toggle draws its own key. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Merged with the group's own classes, so a utility you pass wins."
+		}
+	],
+	"scene": [
+		{
+			"component": "ToggleGroup",
+			"props": {
+				"label": "View as",
+				"defaultValue": ["grid"]
+			},
+			"children": [
+				{
+					"component": "Toggle",
+					"props": {
+						"value": "list",
+						"icon": {
+							"$icon": "IconList",
+							"size": "w:4 h:4"
+						},
+						"label": "List"
+					}
+				},
+				{
+					"component": "Toggle",
+					"props": {
+						"value": "grid",
+						"icon": {
+							"$icon": "IconLayoutGrid",
+							"size": "w:4 h:4"
+						},
+						"label": "Grid"
+					}
+				},
+				{
+					"component": "Toggle",
+					"props": {
+						"value": "columns",
+						"icon": {
+							"$icon": "IconColumns3",
+							"size": "w:4 h:4"
+						},
+						"label": "Columns"
+					}
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "toggle-group.tsx",
+			"target": "components/ui/toggle-group.tsx",
+			"content": "\"use client\";\n\nimport { ToggleGroup } from \"@base-ui/react/toggle-group\";\nimport { type ReactNode, useId } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { RADIUS, type Shape, Sliding, useAnimated, useIndicator, useShape } from \"./style\";\n\ntype Orientation = \"horizontal\" | \"vertical\";\n\nconst BASE = \"p:r d:f w:fc bg:well bs-o:sunk\";\n\nexport interface ToggleGroupProps {\n  /** A caption above the group, wired to it as its accessible name. */\n  label?: string;\n  /** Merged with the group's own classes, so a utility you pass wins. */\n  className?: string;\n  /** The toggles. */\n  children: ReactNode;\n  /**\n   * Corner radius of the container. The toggles inside carry their own `shape`.\n   * Inherits the nearest `Provider`.\n   */\n  shape?: Shape;\n  /** Stacks the toggles and switches the arrow keys that move focus. */\n  orientation?: Orientation;\n  /**\n   * More than one toggle can be pressed at a time. Off by default, matching\n   * Base UI, so a group is single-choice unless you say otherwise.\n   */\n  multiple?: boolean;\n  /** Ignores interaction on every toggle in the group. */\n  disabled?: boolean;\n  /** The pressed toggles, controlled; pair it with `onValueChange`. */\n  value?: readonly string[];\n  /** The pressed toggles on first render, uncontrolled. */\n  defaultValue?: readonly string[];\n  /** Called with the pressed values whenever they change. */\n  onValueChange?: (value: string[]) => void;\n  /**\n   * The raised key sliding to the pressed toggle. Turn it off for an instant\n   * jump; reduced motion does the same. Not with `multiple`, where each pressed\n   * toggle draws its own key. Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n}\n\n/**\n * A set of toggles sharing one container, in four shapes and both orientations,\n * pressing one or several at a time.\n */\nexport default function ToggleGroupBase({\n  label,\n  className,\n  children,\n  shape: shapeProp,\n  orientation = \"horizontal\",\n  multiple = false,\n  disabled = false,\n  value,\n  defaultValue,\n  onValueChange,\n  animated: animatedProp,\n}: ToggleGroupProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  const labelId = useId();\n  const sliding = !multiple;\n  const indicator = useIndicator<HTMLDivElement>(sliding);\n  const group = (\n    <ToggleGroup\n      ref={indicator.ref}\n      aria-labelledby={label ? labelId : undefined}\n      value={value}\n      defaultValue={defaultValue}\n      onValueChange={onValueChange}\n      multiple={multiple}\n      disabled={disabled}\n      orientation={orientation}\n      className={merge(\n        BASE,\n        RADIUS.bar[shape],\n        orientation === \"vertical\" && \"fd:c\",\n        className,\n      )}\n    >\n      {sliding && (\n        <span\n          aria-hidden\n          style={indicator.style}\n          className={merge(\n            \"p:a l:0 t:0 zi:0 bg:raised bs-o:key bw:1 bc:rim\",\n            RADIUS.bar[shape],\n            animated && indicator.ready && \"tp:a tdu:300 ttf:out-quart @prm:tp:none\",\n          )}\n        />\n      )}\n      <Sliding value={sliding}>{children}</Sliding>\n    </ToggleGroup>\n  );\n\n  if (!label) return group;\n\n  return (\n    <div className=\"d:f fd:c ai:c g:2\">\n      <span id={labelId} className=\"c:label fs:sm fw:500 us:none\">\n        {label}\n      </span>\n      {group}\n    </div>\n  );\n}\n"
+		}
+	]
+}

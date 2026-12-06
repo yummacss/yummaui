@@ -1,0 +1,147 @@
+{
+	"id": "currency-input",
+	"component": "currency-input",
+	"variant": "base",
+	"kind": "component",
+	"summary": "An amount with its currency, picked at the start of the field, its sign beside the value, grouped for the locale when the field is left.",
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"example": "Budget",
+			"description": "Text above the field, wired to it as its accessible name."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"description": "A line under the field."
+		},
+		{
+			"name": "error",
+			"type": "string",
+			"description": "Marks the field invalid and shows this under it in place of `description`."
+		},
+		{
+			"name": "value",
+			"type": "number",
+			"description": "The amount, controlled; pair it with `onValueChange`."
+		},
+		{
+			"name": "defaultValue",
+			"type": "number",
+			"description": "The amount on first render, uncontrolled."
+		},
+		{
+			"name": "onValueChange",
+			"type": "none",
+			"typeName": "(value: number | null) => void",
+			"description": "Called with the amount, or `null` when the field is cleared."
+		},
+		{
+			"name": "currency",
+			"type": "string",
+			"description": "The currency, as an ISO code, controlled; pair it with `onCurrencyChange`."
+		},
+		{
+			"name": "defaultCurrency",
+			"type": "string",
+			"default": "USD",
+			"description": "The currency on first render, uncontrolled."
+		},
+		{
+			"name": "onCurrencyChange",
+			"type": "none",
+			"typeName": "(currency: string) => void",
+			"description": "Called with the ISO code when another currency is picked."
+		},
+		{
+			"name": "currencies",
+			"type": "none",
+			"typeName": "string[]",
+			"description": "The ISO codes the picker offers. One code hides the picker."
+		},
+		{
+			"name": "locale",
+			"type": "string",
+			"default": "en-US",
+			"description": "Formats the grouping, the decimal mark and the currency names."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "Height & width of the field."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the field and its popup, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Blocks the field and the picker and dims both."
+		},
+		{
+			"name": "required",
+			"type": "boolean",
+			"default": false,
+			"description": "Marks the field required and adds an asterisk to the label."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes on the field, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		},
+		{
+			"name": "container",
+			"type": "none",
+			"typeName": "HTMLElement | null",
+			"description": "The picker list rendering inside this element instead of the page, for a frame or a container that owns its own stacking context."
+		}
+	],
+	"scene": [
+		{
+			"component": "CurrencyInput",
+			"props": {
+				"label": "Budget",
+				"defaultValue": 12480.5,
+				"description": "Grouped when you leave the field."
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "currency-input.tsx",
+			"target": "components/ui/currency-input.tsx",
+			"content": "\"use client\";\n\nimport { NumberField } from \"@base-ui/react/number-field\";\nimport { Select } from \"@base-ui/react/select\";\nimport {\n  IconCheck,\n  IconChevronDown,\n  IconCurrencyDollar,\n  IconCurrencyDollarAustralian,\n  IconCurrencyDollarCanadian,\n  IconCurrencyEuro,\n  IconCurrencyFrank,\n  IconCurrencyKroneSwedish,\n  IconCurrencyPeso,\n  IconCurrencyPound,\n  IconCurrencyReal,\n  IconCurrencyRupee,\n  IconCurrencyYen,\n  IconCurrencyYuan,\n} from \"@tabler/icons-react\";\nimport { type ComponentType, useId, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport {\n  FOCUS,\n  INPUT_TEXT,\n  RADIUS,\n  type Shape,\n  type Size,\n  SIZE,\n  useShape,\n} from \"./style\";\n\ntype Glyph = ComponentType<{ className?: string }>;\n\n// each known currency's sign; any other code shows its text sign\nconst SIGNS: Record<string, Glyph> = {\n  AUD: IconCurrencyDollarAustralian,\n  BRL: IconCurrencyReal,\n  CAD: IconCurrencyDollarCanadian,\n  CHF: IconCurrencyFrank,\n  CNY: IconCurrencyYuan,\n  EUR: IconCurrencyEuro,\n  GBP: IconCurrencyPound,\n  INR: IconCurrencyRupee,\n  JPY: IconCurrencyYen,\n  MXN: IconCurrencyPeso,\n  SEK: IconCurrencyKroneSwedish,\n  USD: IconCurrencyDollar,\n};\n\n// the box draws the outline only while the amount has focus, not the picker\nconst TYPING = \"os:s ow:3 oo:0 oc:focus/40 bc:focus\";\n\nfunction Sign({ code, locale }: { code: string; locale: string }) {\n  const Icon = SIGNS[code];\n  if (Icon) return <Icon aria-hidden className=\"w:4 h:4 fs:0 ml:3 c:hint\" />;\n  const text = new Intl.NumberFormat(locale, {\n    style: \"currency\",\n    currency: code,\n    currencyDisplay: \"narrowSymbol\",\n  })\n    .formatToParts(0)\n    .find((part) => part.type === \"currency\")?.value;\n  return (\n    <span aria-hidden className=\"ml:3 c:hint\">\n      {text ?? code}\n    </span>\n  );\n}\n\n// the picker sits inset, one step shorter than the field, so its hover keeps rounded corners\nconst PICKER: Record<Size, string> = {\n  sm: \"h:6 ml:1\",\n  md: \"h:7 ml:1\",\n  lg: \"h:9 ml:1\",\n};\n\nexport interface CurrencyInputProps {\n  /** Text above the field, wired to it as its accessible name. */\n  label?: string;\n  /** A line under the field. */\n  description?: string;\n  /**\n   * Marks the field invalid and shows this under it in place of `description`.\n   */\n  error?: string;\n  /** The amount, controlled; pair it with `onValueChange`. */\n  value?: number | null;\n  /** The amount on first render, uncontrolled. */\n  defaultValue?: number | null;\n  /** Called with the amount, or `null` when the field is cleared. */\n  onValueChange?: (value: number | null) => void;\n  /**\n   * The currency, as an ISO code, controlled; pair it with `onCurrencyChange`.\n   */\n  currency?: string;\n  /** The currency on first render, uncontrolled. */\n  defaultCurrency?: string;\n  /** Called with the ISO code when another currency is picked. */\n  onCurrencyChange?: (currency: string) => void;\n  /** The ISO codes the picker offers. One code hides the picker. */\n  currencies?: string[];\n  /** Formats the grouping, the decimal mark and the currency names. */\n  locale?: string;\n  /** Marks the field required and adds an asterisk to the label. */\n  required?: boolean;\n  /** Blocks the field and the picker and dims both. */\n  disabled?: boolean;\n  /** Height & width of the field. */\n  size?: Size;\n  /**\n   * Corner radius of the field and its popup, inherited from the nearest\n   * `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The picker list rendering inside this element instead of the page, for a\n   * frame or a container that owns its own stacking context.\n   */\n  container?: HTMLElement | null;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes on the field, folded in last by `merge`, so they replace the\n   * component's own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * An amount with its currency, picked at the start of the field, its sign\n * beside the value, grouped for the locale when the field is left.\n */\nexport default function CurrencyInput({\n  label,\n  description,\n  error,\n  value,\n  defaultValue = null,\n  onValueChange,\n  currency: controlledCurrency,\n  defaultCurrency = \"USD\",\n  onCurrencyChange,\n  currencies = [\"USD\", \"EUR\", \"GBP\", \"JPY\"],\n  locale = \"en-US\",\n  required = false,\n  disabled = false,\n  size = \"md\",\n  shape: shapeProp,\n  container,\n  focus = true,\n  className,\n}: CurrencyInputProps) {\n  const shape = useShape(shapeProp);\n  const id = useId();\n  const [internalCurrency, setInternalCurrency] = useState(defaultCurrency);\n  const currency = controlledCurrency ?? internalCurrency;\n  const pickable = currencies.length > 1;\n  const [typing, setTyping] = useState(false);\n\n  const digits =\n    new Intl.NumberFormat(locale, { style: \"currency\", currency }).resolvedOptions()\n      .maximumFractionDigits ?? 2;\n  const names = new Intl.DisplayNames([locale], { type: \"currency\" });\n\n  const pick = (next: string | null) => {\n    if (!next) return;\n    setInternalCurrency(next);\n    onCurrencyChange?.(next);\n  };\n\n  const outline =\n    focus && typing\n      ? merge(TYPING, focus === true ? \"\" : focus.replace(/\\bfv:/g, \"\"))\n      : \"\";\n  const itemOutline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n\n  return (\n    <NumberField.Root\n      id={id}\n      value={value}\n      defaultValue={defaultValue ?? undefined}\n      onValueChange={onValueChange}\n      format={{ minimumFractionDigits: digits, maximumFractionDigits: digits }}\n      locale={locale}\n      min={0}\n      required={required}\n      disabled={disabled}\n      className={`d:f fd:c g:2 c:label fs:sm ${disabled ? \"o:60 c:na\" : \"\"}`}\n    >\n      {label && (\n        <label htmlFor={id} className=\"fw:500\">\n          {label}\n          {required && <span className=\"c:red-5\"> *</span>}\n        </label>\n      )}\n\n      <div\n        className={merge(\n          \"d:f ai:c bg:field bs-o:key bw:1\",\n          error ? \"bc:red-5\" : \"bc:rim\",\n          INPUT_TEXT,\n          SIZE.height[size],\n          SIZE.width[size],\n          RADIUS.control[shape],\n          outline,\n          className,\n        )}\n      >\n        {pickable && (\n          <Select.Root value={currency} onValueChange={pick} disabled={disabled}>\n            <Select.Trigger\n              aria-label={`Currency, ${names.of(currency) ?? currency}`}\n              className={merge(\n                itemOutline,\n                \"d:f ai:c g:1 px:2 bw:0 bg:transparent c:label fw:500 fs:sm us:none c:p h:bg:well\",\n                PICKER[size],\n                RADIUS.item[shape],\n              )}\n            >\n              <Select.Value>{currency}</Select.Value>\n              <Select.Icon className=\"d:f c:hint\">\n                <IconChevronDown className=\"w:4 h:4\" />\n              </Select.Icon>\n            </Select.Trigger>\n            <Select.Portal container={container}>\n              <Select.Positioner sideOffset={8} align=\"start\" alignItemWithTrigger={false} className=\"zi:50\">\n                <Select.Popup\n                  className={`d:f fd:c o:h py:1 w:56 bg:raised bc:line bs-o:pop bw:1 tor:var(--transform-origin) tp:ot tdu:200 ttf:out-quart opening:o:0 wc:s opening:s:97 closing:o:0 closing:s:97 closing:tdu:100 closing:ttf:eo @prm:tp:none ${RADIUS.popup[shape]}`}\n                >\n                  <Select.List>\n                    {currencies.map((code) => (\n                      <Select.Item\n                        key={code}\n                        value={code}\n                        className={(state) =>\n                          `d:f ai:c g:2 h:8 px:2 mx:1 ${RADIUS.item[shape]} fs:sm us:none c:p c:label ${state.highlighted ? \"bg:well\" : \"bg:transparent\"}`\n                        }\n                      >\n                        <span className=\"d:f ai:c w:4 h:4 fs:0\">\n                          <Select.ItemIndicator className=\"d:f ai:c\">\n                            <IconCheck className=\"w:4 h:4\" />\n                          </Select.ItemIndicator>\n                        </span>\n                        <Select.ItemText className=\"fw:500\">{code}</Select.ItemText>\n                        <span className=\"c:hint to:e o:h ws:nw\">{names.of(code)}</span>\n                      </Select.Item>\n                    ))}\n                  </Select.List>\n                </Select.Popup>\n              </Select.Positioner>\n            </Select.Portal>\n          </Select.Root>\n        )}\n        {pickable && (\n          <span aria-hidden className=\"w:px h:5 ml:1 fs:0 bg:rim\" />\n        )}\n        {!pickable && (\n          <span className=\"d:f ai:c g:2 h:100% pl:3 pr:2 brw:1 bc:rim fw:500 fs:sm\">\n            {currency}\n          </span>\n        )}\n        <Sign code={currency} locale={locale} />\n        <NumberField.Group className=\"d:f f:1 min-w:0 h:100%\">\n          <NumberField.Input\n            aria-invalid={error ? true : undefined}\n            aria-label={label ? undefined : `Amount in ${names.of(currency) ?? currency}`}\n            placeholder={(0).toFixed(digits)}\n            onFocus={() => setTyping(true)}\n            onBlur={() => setTyping(false)}\n            className={`f:1 min-w:0 h:100% pl:2 pr:3 bw:0 bg:transparent c:label os:none fvn:tn ${INPUT_TEXT}`}\n          />\n        </NumberField.Group>\n      </div>\n\n      {error ? (\n        <p role=\"alert\" className=\"m:0 fs:xs c:red-7\">\n          {error}\n        </p>\n      ) : (\n        description && <p className=\"m:0 fs:xs c:hint\">{description}</p>\n      )}\n    </NumberField.Root>\n  );\n}\n"
+		}
+	]
+}

@@ -6,30 +6,30 @@ export default defineConfig({
 		useTabs: true,
 		printWidth: 80,
 		// the components people install keep the layout they ship with
-		ignorePatterns: ["apps/yummaui.com/src/registry/**"],
+		ignorePatterns: ["apps/site/src/registry/**"],
 	},
 	lint: {
 		jsPlugins: [
 			{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
-			{ name: "yummacss", specifier: "@yummacss/lint" },
+			{ name: "stylecent", specifier: "@stylecent/oxlint" },
 		],
 		rules: { "vite-plus/prefer-vite-plus-imports": "error" },
 		overrides: [
 			{
-				files: ["apps/yummaui.com/**"],
+				files: ["apps/site/**"],
 				rules: {
 					// the site's own stylesheet defines it
-					"yummacss/no-unknown-classes": [
+					"stylecent/no-unknown-classes": [
 						"error",
 						{ allow: ["footer-version"] },
 					],
-					"yummacss/no-inline-styles": "error",
+					"stylecent/no-inline-styles": "error",
 				},
 			},
 			{
 				// the image renderer reads inline styles only
-				files: ["apps/yummaui.com/src/components/og-image.tsx"],
-				rules: { "yummacss/no-inline-styles": "off" },
+				files: ["apps/site/src/components/og-image.tsx"],
+				rules: { "stylecent/no-inline-styles": "off" },
 			},
 		],
 		options: { typeAware: true, typeCheck: true },

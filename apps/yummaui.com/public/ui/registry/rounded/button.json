@@ -1,0 +1,228 @@
+{
+	"id": "button",
+	"component": "button",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A primary action, in six variants, three sizes and four shapes, with loading, icon-only, hold-to-confirm and countdown states.",
+	"props": [
+		{
+			"name": "children",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "The button's label."
+		},
+		{
+			"name": "icon",
+			"type": "none",
+			"typeName": "ReactNode",
+			"example": null,
+			"exampleIcon": "IconFilePlus",
+			"description": "A glyph beside the label. Pass the icon and nothing else; the base gap spaces it for you. With `iconOnly` it becomes the whole button, so give that one an `aria-label`."
+		},
+		{
+			"name": "iconPosition",
+			"type": "enum",
+			"values": ["leading", "trailing"],
+			"default": "leading",
+			"description": "Which end `icon` sits at."
+		},
+		{
+			"name": "iconOnly",
+			"type": "boolean",
+			"default": false,
+			"description": "Drops the label and draws the icon alone, keeping the label as the accessible name. Needs `icon`: without one there would be nothing left to show, so the prop has no effect."
+		},
+		{
+			"name": "hold",
+			"type": "boolean",
+			"typeName": "boolean | number",
+			"default": false,
+			"description": "Acts only once the button has been held down, for `true` 1.5 seconds or for this many milliseconds. A stronger color sweeps across while it is held and drains back if it is let go early. Space and Enter hold too."
+		},
+		{
+			"name": "holdLabel",
+			"type": "string",
+			"description": "What the button says for a moment once a hold completes."
+		},
+		{
+			"name": "onHold",
+			"type": "none",
+			"typeName": "() => void",
+			"description": "Called once a hold completes. A held button never calls `onClick`."
+		},
+		{
+			"name": "countdown",
+			"type": "boolean",
+			"typeName": "boolean | number",
+			"default": false,
+			"description": "Acts only once a countdown runs out, for `true` 5 seconds or for this many milliseconds. A press starts it and turns the button pale with the seconds left in a badge, and a second press cancels it. Not with `hold`."
+		},
+		{
+			"name": "countdownLabel",
+			"type": "string",
+			"default": "Undo",
+			"description": "What the button says while the countdown runs, beside the seconds left."
+		},
+		{
+			"name": "onCountdown",
+			"type": "none",
+			"typeName": "() => void",
+			"description": "Called once a countdown runs out. A counting button never calls `onClick`."
+		},
+		{
+			"name": "variant",
+			"type": "enum",
+			"values": ["primary", "secondary", "subtle", "ghost", "danger", "link"],
+			"default": "primary",
+			"description": "Visual weight. `primary` for the main action on a view, `danger` for destructive ones."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "Height, padding and text size. Every size is a fixed height, so a row of buttons lines up."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Blocks interaction and dims the button."
+		},
+		{
+			"name": "loading",
+			"type": "boolean",
+			"default": false,
+			"description": "Swaps the icon for a spinner, dims the button and blocks interaction, while leaving it focusable: `aria-busy` and `aria-disabled` rather than the native `disabled` attribute, which would drop the control out of the tab order while a reader is waiting on it."
+		},
+		{
+			"name": "transition",
+			"type": "boolean",
+			"default": true,
+			"description": "The hover and focus transition. Turn it off for a static button, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"tag": "div",
+			"className": "d:g g:3 ji:c",
+			"children": [
+				{
+					"tag": "div",
+					"className": "d:f fw:w jc:c g:2",
+					"children": [
+						{
+							"component": "Button",
+							"props": {
+								"icon": {
+									"$icon": "IconFolderSymlink",
+									"size": "w:4 h:4"
+								}
+							},
+							"children": "Transfer"
+						},
+						{
+							"component": "Button",
+							"props": {
+								"variant": "secondary"
+							},
+							"children": "Cancel"
+						}
+					]
+				},
+				{
+					"tag": "div",
+					"className": "d:f fw:w jc:c g:2",
+					"children": [
+						{
+							"component": "Button",
+							"props": {
+								"variant": "danger",
+								"hold": true,
+								"holdLabel": "Deleted",
+								"icon": {
+									"$icon": "IconTrash",
+									"size": "w:4 h:4"
+								}
+							},
+							"children": "Delete"
+						},
+						{
+							"component": "Button",
+							"props": {
+								"variant": "secondary",
+								"countdown": true,
+								"icon": {
+									"$icon": "IconArchive",
+									"size": "w:4 h:4"
+								}
+							},
+							"children": "Archive"
+						},
+						{
+							"component": "Button",
+							"props": {
+								"variant": "secondary",
+								"icon": {
+									"$icon": "IconDots",
+									"size": "w:4 h:4"
+								},
+								"iconOnly": true
+							},
+							"children": "More"
+						},
+						{
+							"component": "Button",
+							"props": {
+								"loading": true
+							},
+							"children": "Saving"
+						}
+					]
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "button.tsx",
+			"target": "components/ui/button.tsx",
+			"content": "\"use client\";\n\nimport { Button } from \"@base-ui/react/button\";\nimport { IconArrowBackUp } from \"@tabler/icons-react\";\nimport type {\n  ComponentProps,\n  KeyboardEvent,\n  MouseEvent,\n  PointerEvent,\n  ReactNode,\n} from \"react\";\nimport { useEffect, useRef, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, Roll, type Shape, type Size, useAnimated, useMorph, useShape } from \"./style\";\n\ntype Variant = \"primary\" | \"secondary\" | \"subtle\" | \"ghost\" | \"danger\" | \"link\";\ntype IconSide = \"leading\" | \"trailing\";\n\nconst BASE = \"d:if ai:c jc:c g:2 bw:1 fw:500 ws:nw us:none\";\n\nconst MOTION = \"tdu:150 ttf:out-quart a:s:98 wc:s @prm:tp:none @prm:a:s:100\";\n\nconst VARIANTS: Record<Variant, string> = {\n  primary: \"bg:fill bc:edge c:on-fill bs-o:key-fill\",\n  secondary: \"bg:raised bs-o:key bc:rim c:label\",\n  subtle: \"bg:well bc:transparent c:hint\",\n  ghost: \"bg:transparent bc:transparent c:label\",\n  danger: \"bg:red bc:red-9 c:white bs-o:key-fill\",\n  link: \"bg:transparent bc:transparent c:label tuo:2\",\n};\n\n// apart, so a disabled button keeps no hover that says it can be pressed\nconst HOVERS: Record<Variant, string> = {\n  primary: \"h:o:90\",\n  secondary: \"h:bg:well\",\n  subtle: \"h:bg:line\",\n  ghost: \"h:bg:well\",\n  danger: \"h:bg:red-8 h:bc:red-8\",\n  link: \"h:td:u\",\n};\n\nconst VARIANT_OUTLINE: Partial<Record<Variant, string>> = {\n  danger: \"oc:red-2/60 fv:bc:red-3\",\n};\n\n// held, the button's content again in a stronger color sweeps across it\n// counting: a pale tint of the button, its label in the button's own color\nconst COUNTING: Record<Variant, string> = {\n  primary: \"bg:well bc:rim c:label\",\n  secondary: \"bg:well bc:rim c:label\",\n  subtle: \"bg:well bc:transparent c:label\",\n  ghost: \"bg:well bc:transparent c:label\",\n  danger: \"bg:red-1 bc:red-3 c:red-8\",\n  link: \"bg:well bc:transparent c:label\",\n};\n\nconst BADGE: Record<Variant, string> = {\n  primary: \"bg:fill c:on-fill\",\n  secondary: \"bg:fill c:on-fill\",\n  subtle: \"bg:fill c:on-fill\",\n  ghost: \"bg:fill c:on-fill\",\n  danger: \"bg:red c:white\",\n  link: \"bg:fill c:on-fill\",\n};\n\nconst HOLD_FILL: Record<Variant, string> = {\n  primary: \"bg:edge c:on-fill\",\n  secondary: \"bg:fill c:on-fill\",\n  subtle: \"bg:fill c:on-fill\",\n  ghost: \"bg:fill c:on-fill\",\n  danger: \"bg:red-9 c:white\",\n  link: \"bg:fill c:on-fill\",\n};\n\n// a fixed height per size, so a row of buttons lines up whatever they hold\nconst SIZES: Record<Size, string> = {\n  sm: \"h:8 px:3 fs:xs\",\n  md: \"h:9 px:4 fs:sm\",\n  lg: \"h:11 px:5 fs:md\",\n};\n\nconst ICON_ONLY: Record<Size, string> = {\n  sm: \"w:8 h:8\",\n  md: \"w:9 h:9\",\n  lg: \"w:11 h:11\",\n};\n\nexport interface ButtonProps extends ComponentProps<typeof Button> {\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n  /**\n   * Visual weight. `primary` for the main action on a view, `danger` for\n   * destructive ones.\n   */\n  variant?: Variant;\n  /**\n   * Height, padding and text size. Every size is a fixed height, so a row of\n   * buttons lines up.\n   */\n  size?: Size;\n  /** Corner radius, inherited from the nearest `Provider`. */\n  shape?: Shape;\n  /**\n   * Swaps the icon for a spinner, dims the button and blocks interaction, while\n   * leaving it focusable: `aria-busy` and `aria-disabled` rather than the\n   * native `disabled` attribute, which would drop the control out of the tab\n   * order while a reader is waiting on it.\n   */\n  loading?: boolean;\n  /**\n   * A glyph beside the label. Pass the icon and nothing else; the base gap\n   * spaces it for you. With `iconOnly` it becomes the whole button, so give\n   * that one an `aria-label`.\n   */\n  icon?: ReactNode;\n  /** Which end `icon` sits at. */\n  iconPosition?: IconSide;\n  /**\n   * Drops the label and draws the icon alone, keeping the label as the\n   * accessible name. Needs `icon`: without one there would be nothing left to\n   * show, so the prop has no effect.\n   */\n  iconOnly?: boolean;\n  /**\n   * Acts only once the button has been held down, for `true` 1.5 seconds or for\n   * this many milliseconds. A stronger color sweeps across while it is held and\n   * drains back if it is let go early. Space and Enter hold too.\n   */\n  hold?: boolean | number;\n  /** What the button says for a moment once a hold completes. */\n  holdLabel?: string;\n  /** Called once a hold completes. A held button never calls `onClick`. */\n  onHold?: () => void;\n  /**\n   * Acts only once a countdown runs out, for `true` 5 seconds or for this many\n   * milliseconds. A press starts it and turns the button pale with the seconds\n   * left in a badge, and a second press cancels it. Not with `hold`.\n   */\n  countdown?: boolean | number;\n  /** What the button says while the countdown runs, beside the seconds left. */\n  countdownLabel?: string;\n  /**\n   * Called once a countdown runs out. A counting button never calls `onClick`.\n   */\n  onCountdown?: () => void;\n  /**\n   * The hover and focus transition. Turn it off for a static button, or when\n   * the user has asked for reduced motion. Inherits the nearest `Provider`.\n   */\n  transition?: boolean;\n  /**\n   * The focus outline: `true` draws it, `false` removes it and the danger,\n   * error & success tints, and Yumma CSS utilities restyle it on every\n   * focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /** The button's label. */\n  children?: ReactNode;\n}\n\n/**\n * A primary action, in six variants, three sizes and four shapes, with loading,\n * icon-only, hold-to-confirm and countdown states.\n */\nexport default function ButtonBase({\n  variant = \"primary\",\n  size = \"md\",\n  shape: shapeProp,\n  loading = false,\n  icon,\n  iconPosition = \"leading\",\n  iconOnly = false,\n  hold,\n  holdLabel,\n  onHold,\n  countdown,\n  countdownLabel = \"Undo\",\n  onCountdown,\n  transition: transitionProp,\n  disabled,\n  className,\n  focus = true,\n  children,\n  onClick,\n  ...props\n}: ButtonProps) {\n  const transition = useAnimated(transitionProp);\n  const shape = useShape(shapeProp);\n  const outline = focus\n    ? merge(FOCUS, VARIANT_OUTLINE[variant], focus === true ? \"\" : focus)\n    : \"\";\n\n  const inactive = disabled || loading;\n  const busy = loading && !disabled;\n  const iconOnlyActive = iconOnly && Boolean(icon);\n  const trailing = iconPosition === \"trailing\" && Boolean(icon);\n  const glyph = loading ? (\n    <svg\n      aria-hidden\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth={2.5}\n      strokeLinecap=\"round\"\n      className={`w:4 h:4 fs:0 ${transition ? \"an:spin adu:700 atf:l aic:i @prm:an:none\" : \"\"}`}\n    >\n      <path d=\"M12 3a9 9 0 1 0 9 9\" />\n    </svg>\n  ) : icon ? (\n    // an icon passed in keeps its size when the label is long\n    <span className=\"d:f fs:0\">{icon}</span>\n  ) : null;\n\n  const held = useHold(hold, onHold, transition);\n  const timed = !hold && Boolean(countdown);\n  const counter = useCountdown(timed ? countdown : undefined, onCountdown);\n  const counting = counter.seconds > 0;\n  const morph = useMorph<HTMLSpanElement>(counting, transition);\n  const label = counting ? (\n    <>\n      {countdownLabel}\n      <span\n        className={merge(\n          \"d:if ai:c jc:c h:5 min-w:5 px:1 br:9999 fs:xs fw:600 fvn:tn\",\n          BADGE[variant],\n        )}\n      >\n        <Roll value={counter.seconds} text={String(counter.seconds)} still={!transition} />\n      </span>\n    </>\n  ) : holdLabel ? (\n      <Swap\n        first={children}\n        second={holdLabel}\n        swapped={held.done}\n        animated={transition}\n      />\n    ) : (\n      children\n    );\n\n  const classes = merge(\n    outline,\n    BASE,\n    hold || timed ? \"p:r o:h ta:none\" : \"\",\n    transition && !inactive\n      ? `tp:t ${MOTION}`\n      : \"\",\n    counting ? COUNTING[variant] : VARIANTS[variant],\n    inactive || counting ? \"\" : HOVERS[variant],\n    iconOnlyActive ? ICON_ONLY[size] : SIZES[size],\n    RADIUS.control[shape],\n    inactive ? \"o:60 c:na\" : \"c:p\",\n    className,\n  );\n\n  return (\n    <Button\n      className={classes}\n      disabled={inactive}\n      focusableWhenDisabled={busy}\n      aria-busy={loading || undefined}\n      aria-label={\n        iconOnlyActive && typeof children === \"string\" ? children : undefined\n      }\n      onClick={hold ? undefined : timed ? counter.toggle : onClick}\n      {...(hold && !inactive ? held.handlers : {})}\n      {...props}\n    >\n      {iconOnlyActive ? (\n        counting ? (\n          <Dial seconds={counter.seconds} duration={counter.duration} />\n        ) : (\n          glyph\n        )\n      ) : timed ? (\n        <span ref={morph} className=\"d:if ai:c jc:c g:2 ws:nw o:h\">\n          {counting ? <IconArrowBackUp aria-hidden className=\"w:4 h:4 fs:0\" /> : !trailing && glyph}\n          {label}\n          {!counting && trailing && glyph}\n        </span>\n      ) : (\n        <>\n          {!trailing && glyph}\n          {label}\n          {trailing && glyph}\n        </>\n      )}\n      {hold && (\n        <span\n          aria-hidden\n          style={held.style}\n          className={merge(\"p:a i:0 d:f ai:c jc:c g:2\", HOLD_FILL[variant])}\n        >\n          {iconOnlyActive ? (\n            glyph\n          ) : (\n            <>\n              {!trailing && glyph}\n              {label}\n              {trailing && glyph}\n            </>\n          )}\n        </span>\n      )}\n      {timed && (\n        <span aria-live=\"polite\" className=\"p:a w:px h:px o:h\">\n          {counter.started ? `${countdownLabel}, ${counter.started} seconds` : \"\"}\n        </span>\n      )}\n      {hold && holdLabel && (\n        <span aria-live=\"polite\" className=\"p:a w:px h:px o:h\">\n          {held.done ? holdLabel : \"\"}\n        </span>\n      )}\n    </Button>\n  );\n}\n\n// both labels share one grid cell, so the button keeps the wider one's width\n// both labels share one cell, so the button keeps the wider one's width; the\n// incoming one rises in as the outgoing one rises out\nfunction Swap({\n  first,\n  second,\n  swapped,\n  animated,\n}: {\n  first: ReactNode;\n  second: ReactNode;\n  swapped: boolean;\n  animated: boolean;\n}) {\n  const motion = animated ? \"tp:ot tdu:200 ttf:eo @prm:tp:none\" : \"\";\n  return (\n    <span className=\"d:ig ji:c o:h\">\n      <span\n        aria-hidden={swapped || undefined}\n        className={`gcs:1 grs:1 ${motion} ${swapped ? \"o:0 tty:-full\" : \"\"}`}\n      >\n        {first}\n      </span>\n      <span\n        aria-hidden={!swapped || undefined}\n        className={`gcs:1 grs:1 ${motion} ${swapped ? \"\" : \"o:0 tty:full\"}`}\n      >\n        {second}\n      </span>\n    </span>\n  );\n}\n\n// an icon-only countdown: a circle empties around the seconds; reduced motion keeps the number alone\nfunction Dial({ seconds, duration }: { seconds: number; duration: number }) {\n  const [empty, setEmpty] = useState(false);\n  useEffect(() => {\n    const frame = requestAnimationFrame(() => setEmpty(true));\n    return () => cancelAnimationFrame(frame);\n  }, []);\n  const length = 2 * Math.PI * 13;\n\n  return (\n    <span className=\"p:r d:f ai:c jc:c w:100% h:100%\">\n      <svg\n        aria-hidden\n        viewBox=\"0 0 32 32\"\n        className=\"p:a i:0 w:100% h:100% ro:54 @prm:d:none\"\n      >\n        <circle cx=\"16\" cy=\"16\" r=\"13\" fill=\"none\" stroke=\"currentColor\" strokeOpacity={0.2} strokeWidth={2} />\n        <circle\n          cx=\"16\"\n          cy=\"16\"\n          r=\"13\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth={2}\n          strokeLinecap=\"round\"\n          strokeDasharray={length}\n          strokeDashoffset={empty ? length : 0}\n          style={{ transition: `stroke-dashoffset ${duration}ms linear` }}\n        />\n      </svg>\n      <span className=\"p:r fs:xs fw:600 fvn:tn\">{seconds}</span>\n    </span>\n  );\n}\n\nfunction useHold(\n  hold: boolean | number | undefined,\n  onHold: (() => void) | undefined,\n  animated: boolean,\n) {\n  const duration = typeof hold === \"number\" ? hold : 1500;\n  const [phase, setPhase] = useState<\"idle\" | \"holding\" | \"done\">(\"idle\");\n  const [still, setStill] = useState(!animated);\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);\n\n  // reduced motion fades the fill in over the same time, rather than sweeping it\n  useEffect(() => {\n    const query = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const update = () => setStill(!animated || query.matches);\n    update();\n    query.addEventListener(\"change\", update);\n    return () => query.removeEventListener(\"change\", update);\n  }, [animated]);\n\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  const start = () => {\n    if (phase !== \"idle\") return;\n    setPhase(\"holding\");\n    timer.current = setTimeout(() => {\n      setPhase(\"done\");\n      onHold?.();\n      timer.current = setTimeout(() => setPhase(\"idle\"), 2400);\n    }, duration);\n  };\n\n  const stop = () => {\n    if (phase !== \"holding\") return;\n    clearTimeout(timer.current);\n    setPhase(\"idle\");\n  };\n\n  const isKey = (event: KeyboardEvent) =>\n    event.key === \" \" || event.key === \"Enter\";\n\n  const full = phase !== \"idle\";\n  const timing =\n    phase === \"holding\"\n      ? `${duration}ms linear`\n      : `${still ? 200 : 350}ms cubic-bezier(0.25, 1, 0.5, 1)`;\n\n  return {\n    done: phase === \"done\",\n    style: still\n      ? { opacity: full ? 1 : 0, transition: `opacity ${timing}` }\n      : {\n          clipPath: full ? \"inset(0 0 0 0)\" : \"inset(0 100% 0 0)\",\n          transition: `clip-path ${timing}`,\n        },\n    handlers: {\n      onPointerDown: (event: PointerEvent<HTMLElement>) => {\n        if (event.button !== 0) return;\n        event.currentTarget.setPointerCapture(event.pointerId);\n        start();\n      },\n      onPointerUp: stop,\n      onPointerCancel: stop,\n      onLostPointerCapture: stop,\n      onBlur: stop,\n      onContextMenu: (event: MouseEvent) => event.preventDefault(),\n      onKeyDown: (event: KeyboardEvent) => {\n        if (!isKey(event)) return;\n        event.preventDefault();\n        if (!event.repeat) start();\n      },\n      onKeyUp: (event: KeyboardEvent) => {\n        if (!isKey(event)) return;\n        event.preventDefault();\n        stop();\n      },\n    },\n  };\n}\n\nfunction useCountdown(\n  countdown: boolean | number | undefined,\n  onCountdown: (() => void) | undefined,\n) {\n  const duration = typeof countdown === \"number\" ? countdown : 5000;\n  const [seconds, setSeconds] = useState(0);\n  const [started, setStarted] = useState(0);\n  const timers = useRef<{\n    tick?: ReturnType<typeof setInterval>;\n    end?: ReturnType<typeof setTimeout>;\n  }>({});\n\n  const clear = () => {\n    clearInterval(timers.current.tick);\n    clearTimeout(timers.current.end);\n  };\n\n  useEffect(() => clear, []);\n\n  const reset = () => {\n    clear();\n    setSeconds(0);\n    setStarted(0);\n  };\n\n  const start = () => {\n    const endsAt = Date.now() + duration;\n    const first = Math.ceil(duration / 1000);\n    setSeconds(first);\n    setStarted(first);\n    timers.current.tick = setInterval(() => {\n      setSeconds(Math.max(1, Math.ceil((endsAt - Date.now()) / 1000)));\n    }, 200);\n    timers.current.end = setTimeout(() => {\n      reset();\n      onCountdown?.();\n    }, duration);\n  };\n\n  return {\n    seconds,\n    started,\n    duration,\n    toggle: () => (seconds ? reset() : start()),\n  };\n}\n"
+		}
+	]
+}

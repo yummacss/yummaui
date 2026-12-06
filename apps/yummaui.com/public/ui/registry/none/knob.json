@@ -1,0 +1,163 @@
+{
+	"id": "knob",
+	"component": "knob",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A value turned on a round dial: drag up or down, scroll, or use the arrow keys, and double-click to put it back.",
+	"props": [
+		{
+			"name": "label",
+			"type": "string",
+			"example": "Volume",
+			"description": "The name above the knob, which also names it to screen readers."
+		},
+		{
+			"name": "defaultValue",
+			"type": "number",
+			"example": 64,
+			"description": "The value at the start. A double-click returns to it, or to the first `value`."
+		},
+		{
+			"name": "value",
+			"type": "number",
+			"description": "Controlled value; pair it with `onValueChange`.",
+			"controlled": true,
+			"handler": "onValueChange"
+		},
+		{
+			"name": "onValueChange",
+			"type": "none",
+			"typeName": "(value: number) => void",
+			"description": "Called with the new value."
+		},
+		{
+			"name": "min",
+			"type": "number",
+			"default": 0,
+			"description": "The lowest value."
+		},
+		{
+			"name": "max",
+			"type": "number",
+			"default": 100,
+			"description": "The highest value."
+		},
+		{
+			"name": "step",
+			"type": "number",
+			"default": 1,
+			"description": "The amount one step moves."
+		},
+		{
+			"name": "centered",
+			"type": "boolean",
+			"default": false,
+			"description": "Fills the arc from the top, for a value with a middle, such as balance."
+		},
+		{
+			"name": "ticks",
+			"type": "boolean",
+			"default": false,
+			"description": "Draws a tick at each step, for a knob with a few settings."
+		},
+		{
+			"name": "unit",
+			"type": "string",
+			"example": "%",
+			"description": "Text after the value, such as `%`."
+		},
+		{
+			"name": "formatValue",
+			"type": "none",
+			"typeName": "(value: number) => string",
+			"description": "Writes the value under the knob, and reads it to screen readers."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"description": "Submits the value with a form under this name."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "The dial's size."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Blocks turning and dims the knob."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "A step from the keyboard or the wheel turning over 150ms, and the value rolling. Reduced motion turns both off. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"tag": "div",
+			"className": "d:f fw:w jc:c g:8",
+			"children": [
+				{
+					"component": "Knob",
+					"props": {
+						"label": "Volume",
+						"defaultValue": 64,
+						"unit": "%"
+					}
+				},
+				{
+					"component": "Knob",
+					"props": {
+						"label": "Balance",
+						"min": -50,
+						"max": 50,
+						"defaultValue": 0,
+						"centered": true
+					}
+				},
+				{
+					"component": "Knob",
+					"props": {
+						"label": "Quality",
+						"min": 1,
+						"max": 5,
+						"defaultValue": 3,
+						"ticks": true
+					}
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "knob.tsx",
+			"target": "components/ui/knob.tsx",
+			"content": "\"use client\";\n\nimport {\n  type KeyboardEvent,\n  type PointerEvent,\n  useEffect,\n  useId,\n  useRef,\n  useState, type CSSProperties } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, Roll, type Size, useAnimated } from \"./style\";\n\n// the arc sweeps 270 degrees, from the lower left round to the lower right\nconst SWEEP = 270;\nconst START = -135;\n\nconst DIAL: Record<Size, string> = { sm: \"w:20 h:20\", md: \"w:24 h:24\", lg: \"w:28 h:28\" };\n\nconst polar = (deg: number, r: number) => {\n  const a = ((deg - 90) * Math.PI) / 180;\n  return [50 + r * Math.cos(a), 50 + r * Math.sin(a)] as const;\n};\n\nconst arc = (from: number, to: number, r = 46) => {\n  if (Math.abs(to - from) < 0.01) return \"\";\n  const [a, b] = from < to ? [from, to] : [to, from];\n  const [x1, y1] = polar(a, r);\n  const [x2, y2] = polar(b, r);\n  return `M ${x1} ${y1} A ${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${x2} ${y2}`;\n};\n\nexport interface KnobProps {\n  /** The name above the knob, which also names it to screen readers. */\n  label: string;\n  /**\n   * The value at the start. A double-click returns to it, or to the first\n   * `value`.\n   */\n  defaultValue?: number;\n  /** Controlled value; pair it with `onValueChange`. */\n  value?: number;\n  /** Called with the new value. */\n  onValueChange?: (value: number) => void;\n  /** The lowest value. */\n  min?: number;\n  /** The highest value. */\n  max?: number;\n  /** The amount one step moves. */\n  step?: number;\n  /** Fills the arc from the top, for a value with a middle, such as balance. */\n  centered?: boolean;\n  /** Draws a tick at each step, for a knob with a few settings. */\n  ticks?: boolean;\n  /** Text after the value, such as `%`. */\n  unit?: string;\n  /** Writes the value under the knob, and reads it to screen readers. */\n  formatValue?: (value: number) => string;\n  /** Submits the value with a form under this name. */\n  name?: string;\n  /** The dial's size. */\n  size?: Size;\n  /** Blocks turning and dims the knob. */\n  disabled?: boolean;\n  /**\n   * A step from the keyboard or the wheel turning over 150ms, and the value\n   * rolling. Reduced motion turns both off. Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * A value turned on a round dial: drag up or down, scroll, or use the arrow\n * keys, and double-click to put it back.\n */\nexport default function Knob({\n  label,\n  defaultValue,\n  value: controlled,\n  onValueChange,\n  min = 0,\n  max = 100,\n  step = 1,\n  centered = false,\n  ticks = false,\n  unit,\n  formatValue,\n  name,\n  size = \"md\",\n  disabled = false,\n  animated: animatedProp,\n  focus = true,\n  className,\n}: KnobProps) {\n  const animated = useAnimated(animatedProp);\n  const id = useId();\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  // a double-click returns to the value the knob started at, given as either prop\n  const [start] = useState(() => defaultValue ?? controlled ?? (centered ? (min + max) / 2 : min));\n  const [own, setOwn] = useState(start);\n  const value = controlled ?? own;\n  // a drag follows the hand; a step from the keyboard or the wheel glides\n  const [gliding, setGliding] = useState(false);\n  const dial = useRef<HTMLDivElement>(null);\n\n  const steps = Math.max(1, Math.round((max - min) / step));\n  const angle = (v: number) => START + ((v - min) / (max - min)) * SWEEP;\n  const text = formatValue ? formatValue(value) : `${value}${unit ? (unit === \"%\" ? \"%\" : ` ${unit}`) : \"\"}`;\n\n  const set = (next: number, glide: boolean) => {\n    const snapped = Math.min(max, Math.max(min, min + Math.round((next - min) / step) * step));\n    const clean = Number(snapped.toFixed(10));\n    if (clean === value) return;\n    setGliding(glide);\n    setOwn(clean);\n    onValueChange?.(clean);\n  };\n\n  // the wheel needs a listener that can stop the page scrolling\n  const latest = useRef({ value, set, disabled });\n  latest.current = { value, set, disabled };\n  useEffect(() => {\n    const node = dial.current;\n    if (!node) return;\n    const wheel = (event: WheelEvent) => {\n      if (latest.current.disabled) return;\n      event.preventDefault();\n      latest.current.set(latest.current.value + (event.deltaY < 0 ? step : -step), true);\n    };\n    node.addEventListener(\"wheel\", wheel, { passive: false });\n    return () => node.removeEventListener(\"wheel\", wheel);\n  }, [step]);\n\n  const drag = useRef<{ y: number; from: number } | null>(null);\n  // a few settings take a long pull each, many take a short one\n  const pull = Math.min(24, Math.max(2, 200 / steps));\n  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {\n    if (disabled || event.button !== 0) return;\n    event.currentTarget.setPointerCapture(event.pointerId);\n    drag.current = { y: event.clientY, from: value };\n  };\n  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {\n    if (!drag.current) return;\n    set(drag.current.from + Math.round((drag.current.y - event.clientY) / pull) * step, ticks);\n  };\n  const onPointerUp = () => {\n    drag.current = null;\n  };\n\n  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    const big = Math.max(step, Math.round(steps / 10) * step);\n    const moves: Record<string, number> = { ArrowUp: step, ArrowRight: step, ArrowDown: -step, ArrowLeft: -step, PageUp: big, PageDown: -big };\n    if (event.key in moves) set(value + moves[event.key], true);\n    else if (event.key === \"Home\") set(min, true);\n    else if (event.key === \"End\") set(max, true);\n    else return;\n    event.preventDefault();\n  };\n\n  const turn = angle(value);\n  const from = centered ? angle((min + max) / 2) : START;\n\n  return (\n    <div className={merge(\"d:if fd:c ai:c g:2 c:label\", disabled && \"o:60\", className)}>\n      <span id={id} className=\"fs:sm fw:500\">\n        {label}\n      </span>\n      <div\n        ref={dial}\n        onPointerDown={onPointerDown}\n        onPointerMove={onPointerMove}\n        onPointerUp={onPointerUp}\n        onPointerCancel={onPointerUp}\n        onDoubleClick={() => !disabled && set(start, true)}\n        className={merge(\"p:r fs:0 br:9999 ta:none us:none\", DIAL[size], disabled ? \"c:na\" : \"c:g\")}\n      >\n        <svg aria-hidden viewBox=\"0 0 100 100\" className=\"p:a i:0 w:100% h:100% o:v\">\n          <path d={arc(START, START + SWEEP)} fill=\"none\" stroke=\"currentColor\" strokeWidth={4} strokeLinecap=\"round\" className=\"c:line\" />\n          {value !== (centered ? (min + max) / 2 : min) && (\n            <path d={arc(from, turn)} fill=\"none\" stroke=\"currentColor\" strokeWidth={4} strokeLinecap=\"round\" className=\"c:fill\" />\n          )}\n          {ticks &&\n            Array.from({ length: steps + 1 }, (_, index) => {\n              const [x1, y1] = polar(START + (index / steps) * SWEEP, 50);\n              const [x2, y2] = polar(START + (index / steps) * SWEEP, 54);\n              return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} stroke=\"currentColor\" strokeWidth={1.5} strokeLinecap=\"round\" className=\"c:hint\" />;\n            })}\n        </svg>\n        {/* the sunk well, and in it the knob: a raised round key */}\n        <div aria-hidden className=\"p:a i:3 br:9999 bw:1 bc:line bg:well bs-o:sunk\" />\n        <div\n          role=\"slider\"\n          tabIndex={disabled ? -1 : 0}\n          aria-labelledby={id}\n          aria-valuemin={min}\n          aria-valuemax={max}\n          aria-valuenow={value}\n          aria-valuetext={text}\n          aria-disabled={disabled || undefined}\n          onKeyDown={disabled ? undefined : onKeyDown}\n          className={merge(outline, \"p:a i:4 br:9999 bw:1 bc:rim bg:raised bs-o:key\")}\n        >\n          <span\n            aria-hidden\n            className={merge(\"p:a i:0 br:9999 ro:var(--turn)\", gliding && animated ? \"tp:t tdu:150 ttf:out-quart @prm:tp:none\" : \"\")}\n            style={{ \"--turn\": `${turn}deg` } as CSSProperties}\n          >\n            <span className=\"p:a l:50% t:calc(12%) w:calc(2px) h:calc(22%) ml:-px br:9999 bg:label\" />\n          </span>\n        </div>\n      </div>\n      <span aria-hidden className=\"fs:sm c:hint fvn:tn\">\n        <Roll value={value} text={text} still={!animated} />\n      </span>\n      {name && <input type=\"hidden\" name={name} value={value} />}\n    </div>\n  );\n}\n"
+		}
+	]
+}

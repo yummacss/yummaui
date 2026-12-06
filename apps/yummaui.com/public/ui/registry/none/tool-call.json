@@ -1,0 +1,140 @@
+{
+	"id": "tool-call",
+	"component": "tool-call",
+	"variant": "base",
+	"kind": "component",
+	"summary": "One call the model made to a tool: its name, what it was asked and where it is, opening to the input and the output.",
+	"props": [
+		{
+			"name": "name",
+			"type": "string",
+			"description": "The tool's name, such as `search_files`."
+		},
+		{
+			"name": "summary",
+			"type": "string",
+			"description": "What it was asked, in a few words, beside the name."
+		},
+		{
+			"name": "state",
+			"type": "enum",
+			"values": ["running", "done", "failed"],
+			"default": "done",
+			"description": "Where it is: running, done or failed."
+		},
+		{
+			"name": "input",
+			"type": "string",
+			"description": "What it was given, shown when the card is open."
+		},
+		{
+			"name": "output",
+			"type": "string",
+			"description": "What it gave back, or the error, shown when the card is open."
+		},
+		{
+			"name": "icon",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "A glyph for the tool."
+		},
+		{
+			"name": "defaultOpen",
+			"type": "boolean",
+			"default": false,
+			"description": "Open on its input and output at the start."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the card, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"tag": "div",
+			"className": "d:f fd:c g:2 w:160 max-w:100%",
+			"children": [
+				{
+					"component": "ToolCall",
+					"props": {
+						"name": "search_files",
+						"summary": "Photos from 2 to 16 August",
+						"state": "running",
+						"icon": {
+							"$icon": "IconSearch",
+							"size": "w:4 h:4"
+						},
+						"input": "{ \"folder\": \"Photos\", \"from\": \"08-02\", \"to\": \"08-16\" }"
+					}
+				},
+				{
+					"component": "ToolCall",
+					"props": {
+						"name": "group_by_place",
+						"summary": "214 photos",
+						"state": "done",
+						"icon": {
+							"$icon": "IconFolder",
+							"size": "w:4 h:4"
+						},
+						"defaultOpen": true,
+						"input": "{ \"files\": 214 }",
+						"output": "{ \"Lisbon\": 96, \"Porto\": 71, \"Sintra\": 47 }"
+					}
+				},
+				{
+					"component": "ToolCall",
+					"props": {
+						"name": "move_files",
+						"summary": "into Photos/Portugal",
+						"state": "failed",
+						"icon": {
+							"$icon": "IconFolder",
+							"size": "w:4 h:4"
+						},
+						"input": "{ \"to\": \"Photos/Portugal\" }",
+						"output": "Photos/Portugal is read-only"
+					}
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "tool-call.tsx",
+			"target": "components/ui/tool-call.tsx",
+			"content": "\"use client\";\n\nimport { Collapsible } from \"@base-ui/react/collapsible\";\nimport { IconAlertTriangle, IconCheck, IconChevronRight, IconLoader2, IconTool } from \"@tabler/icons-react\";\nimport type { ReactNode } from \"react\";\nimport { useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, type Shape, useShape, Scroll } from \"./style\";\n\ntype State = \"running\" | \"done\" | \"failed\";\n\nexport interface ToolCallProps {\n  /** The tool's name, such as `search_files`. */\n  name: string;\n  /** What it was asked, in a few words, beside the name. */\n  summary?: string;\n  /** Where it is: running, done or failed. */\n  state?: \"running\" | \"done\" | \"failed\";\n  /** What it was given, shown when the card is open. */\n  input?: string;\n  /** What it gave back, or the error, shown when the card is open. */\n  output?: string;\n  /** A glyph for the tool. */\n  icon?: ReactNode;\n  /** Open on its input and output at the start. */\n  defaultOpen?: boolean;\n  /** Corner radius of the card, inherited from the nearest `Provider`. */\n  shape?: Shape;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\nconst STATES: Record<State, { label: string; icon: ReactNode; tone: string }> = {\n  running: { label: \"Running\", icon: <IconLoader2 aria-hidden className=\"w:4 h:4 an:spin adu:700 atf:l aic:i @prm:an:none\" />, tone: \"c:hint\" },\n  done: { label: \"Done\", icon: <IconCheck aria-hidden className=\"w:4 h:4\" />, tone: \"c:hint\" },\n  failed: { label: \"Failed\", icon: <IconAlertTriangle aria-hidden className=\"w:4 h:4\" />, tone: \"c:red\" },\n};\n\n/**\n * One call the model made to a tool: its name, what it was asked and where it\n * is, opening to the input and the output.\n */\nexport default function ToolCall({\n  name,\n  summary,\n  state = \"done\",\n  input,\n  output,\n  icon,\n  defaultOpen = false,\n  shape: shapeProp,\n  className,\n  focus = true,\n}: ToolCallProps) {\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const status = STATES[state];\n  const [open, setOpen] = useState(defaultOpen);\n  const block = merge(\"bg:well bs-o:sunk\", RADIUS.block[shape]);\n  const code = \"m:0 ff:m fs:xs lh:4 ws:p\";\n\n  return (\n    <Collapsible.Root\n      open={open}\n      onOpenChange={setOpen}\n      className={merge(\"w:100% bw:1 bc:rim bg:raised bs-o:key o:h c:label\", RADIUS.popup[shape], className)}\n    >\n      <Collapsible.Trigger\n        className={merge(outline, \"d:f ai:c g:3 w:100% px:3 py:2 bw:0 bg:transparent ta:l c:p\", RADIUS.popup[shape])}\n      >\n        <span className={merge(\"d:f ai:c jc:c w:6 h:6 fs:0 bg:well bs-o:sunk c:hint\", RADIUS.chip[shape])}>\n          {icon ?? <IconTool aria-hidden className=\"w:4 h:4\" />}\n        </span>\n        <span className=\"ff:m fs:xs fw:500\">{name}</span>\n        <span className=\"f:1 min-w:0 o:h to:e ws:nw c:hint fs:sm\">{summary}</span>\n        <span className={merge(\"d:f ai:c g:1 fs:xs\", status.tone)}>\n          {status.icon}\n          {status.label}\n        </span>\n        <IconChevronRight aria-hidden className={merge(\"w:4 h:4 c:hint tp:t tdu:150 @prm:tp:none\", open ? \"ro:18\" : \"\")} />\n      </Collapsible.Trigger>\n      <Collapsible.Panel className=\"o:h h:var(--collapsible-panel-height) tp:a tdu:200 ttf:out-quart opening:h:0 closing:h:0 @prm:tp:none\">\n        <div className=\"d:f fd:c g:2 px:3 pt:2 pb:3 btw:1 bc:line\">\n          {input && (\n            <>\n              <span className=\"ff:m fs:xs c:hint\">Input</span>\n              <Scroll axis=\"x\" className={block} viewport=\"px:3 py:2\">\n                <pre className={code}>{input}</pre>\n              </Scroll>\n            </>\n          )}\n          {output && (\n            <>\n              <span className=\"ff:m fs:xs c:hint\">{state === \"failed\" ? \"Error\" : \"Output\"}</span>\n              <Scroll axis=\"x\" className={block} viewport=\"px:3 py:2\">\n                <pre className={code}>{output}</pre>\n              </Scroll>\n            </>\n          )}\n        </div>\n      </Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}\n"
+		}
+	]
+}

@@ -1,0 +1,324 @@
+{
+	"id": "menubar",
+	"component": "menubar",
+	"variant": "base",
+	"kind": "component",
+	"summary": "An application menu bar: a row of dropdown menus, each built from the same item list as Menu.",
+	"props": [
+		{
+			"name": "menus",
+			"type": "none",
+			"typeName": "MenubarMenu[]",
+			"example": [
+				{
+					"label": "File",
+					"items": [
+						{
+							"label": "New file",
+							"icon": {
+								"$icon": "IconFilePlus",
+								"size": "w:4 h:4"
+							},
+							"shortcut": "Ctrl N"
+						},
+						{
+							"label": "Import",
+							"icon": {
+								"$icon": "IconFileArrowLeft",
+								"size": "w:4 h:4"
+							}
+						},
+						{
+							"label": "Export",
+							"icon": {
+								"$icon": "IconFileArrowRight",
+								"size": "w:4 h:4"
+							}
+						}
+					]
+				},
+				{
+					"label": "Edit",
+					"items": [
+						{
+							"label": "Undo rename",
+							"icon": {
+								"$icon": "IconArrowBackUp",
+								"size": "w:4 h:4"
+							},
+							"shortcut": "Ctrl Z"
+						},
+						{
+							"label": "Copy",
+							"icon": {
+								"$icon": "IconCopy",
+								"size": "w:4 h:4"
+							},
+							"shortcut": "Ctrl C"
+						},
+						{
+							"label": "Paste",
+							"icon": {
+								"$icon": "IconCopyCheck",
+								"size": "w:4 h:4"
+							},
+							"shortcut": "Ctrl V"
+						},
+						{
+							"type": "separator"
+						},
+						{
+							"label": "Select all",
+							"icon": {
+								"$icon": "IconSelectAll",
+								"size": "w:4 h:4"
+							},
+							"shortcut": "Ctrl A"
+						}
+					]
+				},
+				{
+					"label": "View",
+					"items": [
+						{
+							"label": "List",
+							"icon": {
+								"$icon": "IconLayoutList",
+								"size": "w:4 h:4"
+							}
+						},
+						{
+							"label": "Grid",
+							"icon": {
+								"$icon": "IconLayoutGrid",
+								"size": "w:4 h:4"
+							}
+						},
+						{
+							"label": "Columns",
+							"icon": {
+								"$icon": "IconColumns3",
+								"size": "w:4 h:4"
+							}
+						}
+					]
+				},
+				{
+					"label": "Go",
+					"items": [
+						{
+							"label": "Documents",
+							"icon": {
+								"$icon": "IconFolder",
+								"size": "w:4 h:4"
+							}
+						},
+						{
+							"label": "Downloads",
+							"icon": {
+								"$icon": "IconFolder",
+								"size": "w:4 h:4"
+							}
+						},
+						{
+							"label": "Trash",
+							"icon": {
+								"$icon": "IconTrash",
+								"size": "w:4 h:4"
+							}
+						}
+					]
+				}
+			],
+			"description": "Each menu's `label`, its `items`, and an optional `disabled`. Every menu owns its own open state, so opening one closes the last."
+		},
+		{
+			"name": "showIcons",
+			"type": "boolean",
+			"default": true,
+			"description": "Draws each item's icon. `false` drops them, so every row shows its label alone."
+		},
+		{
+			"name": "iconPosition",
+			"type": "enum",
+			"values": ["leading", "trailing"],
+			"default": "leading",
+			"description": "Which end of an item its `icon` sits at. A `shortcut` always trails regardless."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius on the bar, its buttons, the popups and their items together, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The popups' fade in/out. Turn it off for instant menus, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "container",
+			"type": "none",
+			"typeName": "HTMLElement | null",
+			"description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
+		}
+	],
+	"scene": [
+		{
+			"component": "Menubar",
+			"props": {
+				"menus": [
+					{
+						"label": "File",
+						"items": [
+							{
+								"label": "New file",
+								"icon": {
+									"$icon": "IconFilePlus",
+									"size": "w:4 h:4"
+								},
+								"shortcut": "Ctrl N"
+							},
+							{
+								"label": "Import",
+								"icon": {
+									"$icon": "IconFileArrowLeft",
+									"size": "w:4 h:4"
+								}
+							},
+							{
+								"label": "Export",
+								"icon": {
+									"$icon": "IconFileArrowRight",
+									"size": "w:4 h:4"
+								}
+							}
+						]
+					},
+					{
+						"label": "Edit",
+						"items": [
+							{
+								"label": "Undo rename",
+								"icon": {
+									"$icon": "IconArrowBackUp",
+									"size": "w:4 h:4"
+								},
+								"shortcut": "Ctrl Z"
+							},
+							{
+								"label": "Copy",
+								"icon": {
+									"$icon": "IconCopy",
+									"size": "w:4 h:4"
+								},
+								"shortcut": "Ctrl C"
+							},
+							{
+								"label": "Paste",
+								"icon": {
+									"$icon": "IconCopyCheck",
+									"size": "w:4 h:4"
+								},
+								"shortcut": "Ctrl V"
+							},
+							{
+								"type": "separator"
+							},
+							{
+								"label": "Select all",
+								"icon": {
+									"$icon": "IconSelectAll",
+									"size": "w:4 h:4"
+								},
+								"shortcut": "Ctrl A"
+							}
+						]
+					},
+					{
+						"label": "View",
+						"items": [
+							{
+								"label": "List",
+								"icon": {
+									"$icon": "IconLayoutList",
+									"size": "w:4 h:4"
+								}
+							},
+							{
+								"label": "Grid",
+								"icon": {
+									"$icon": "IconLayoutGrid",
+									"size": "w:4 h:4"
+								}
+							},
+							{
+								"label": "Columns",
+								"icon": {
+									"$icon": "IconColumns3",
+									"size": "w:4 h:4"
+								}
+							}
+						]
+					},
+					{
+						"label": "Go",
+						"items": [
+							{
+								"label": "Documents",
+								"icon": {
+									"$icon": "IconFolder",
+									"size": "w:4 h:4"
+								}
+							},
+							{
+								"label": "Downloads",
+								"icon": {
+									"$icon": "IconFolder",
+									"size": "w:4 h:4"
+								}
+							},
+							{
+								"label": "Trash",
+								"icon": {
+									"$icon": "IconTrash",
+									"size": "w:4 h:4"
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "menubar.tsx",
+			"target": "components/ui/menubar.tsx",
+			"content": "\"use client\";\n\nimport { Menu } from \"@base-ui/react/menu\";\nimport { Menubar } from \"@base-ui/react/menubar\";\nimport { IconCheck, IconChevronRight } from \"@tabler/icons-react\";\nimport type { ReactNode } from \"react\";\nimport { useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { RADIUS, Scroll, type Shape, useAnimated, useShape } from \"./style\";\n\ntype IconPosition = \"leading\" | \"trailing\";\n\nexport interface MenubarAction {\n  type?: \"item\";\n  label: string;\n  icon?: ReactNode;\n  shortcut?: string;\n  destructive?: boolean;\n  disabled?: boolean;\n  onClick?: () => void;\n}\n\nexport interface MenubarSeparator {\n  type: \"separator\";\n}\n\nexport interface MenubarGroup {\n  type: \"group\";\n  label?: string;\n  items: MenubarItem[];\n}\n\nexport interface MenubarCheckbox {\n  type: \"checkbox\";\n  label: string;\n  checked: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  disabled?: boolean;\n}\n\nexport interface MenubarRadio {\n  type: \"radio\";\n  value: string;\n  onValueChange?: (value: string) => void;\n  options: { value: string; label: string }[];\n}\n\nexport interface MenubarSubmenu {\n  type: \"submenu\";\n  label: string;\n  icon?: ReactNode;\n  items: MenubarItem[];\n}\n\nexport type MenubarItem =\n  | MenubarAction\n  | MenubarSeparator\n  | MenubarGroup\n  | MenubarCheckbox\n  | MenubarRadio\n  | MenubarSubmenu;\n\nexport interface MenubarMenu {\n  label: string;\n  items: MenubarItem[];\n  disabled?: boolean;\n}\n\nexport interface MenubarProps {\n  /**\n   * Where the popup is rendered: `document.body` unless you pass an element,\n   * such as one inside a frame or with its own stacking context.\n   */\n  container?: HTMLElement | null;\n  /**\n   * Each menu's `label`, its `items`, and an optional `disabled`. Every menu\n   * owns its own open state, so opening one closes the last.\n   */\n  menus: MenubarMenu[];\n  /**\n   * Corner radius on the bar, its buttons, the popups and their items together,\n   * inherited from the nearest `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * Draws each item's icon. `false` drops them, so every row shows its label\n   * alone.\n   */\n  showIcons?: boolean;\n  /**\n   * Which end of an item its `icon` sits at. A `shortcut` always trails\n   * regardless.\n   */\n  iconPosition?: IconPosition;\n  /**\n   * The popups' fade in/out. Turn it off for instant menus, or when the user\n   * has asked for reduced motion. Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * An application menu bar: a row of dropdown menus, each built from the same\n * item list as Menu.\n */\nexport default function MenubarBase({\n  menus,\n  shape: shapeProp,\n  showIcons = true,\n  iconPosition = \"leading\",\n  animated: animatedProp,\n  className,\n  container,\n}: MenubarProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  const barClasses = merge(\n    \"d:f g:1 p:1 bg:raised bs-o:key bc:rim bw:1\",\n    RADIUS.bar[shape],\n    className,\n  );\n\n  const popupClasses = [\n    \"d:f fd:c min-w:52 max-h:var(--available-height) o:h bg:raised bc:line c:label bw:1 os:none bs-o:pop\",\n    RADIUS.popup[shape],\n  ]\n    .filter(Boolean)\n    .join(\" \");\n\n  const triggerClasses = (disabled: boolean) => (state: { open: boolean }) =>\n    [\n      \"d:if ai:c h:8 px:3 py:0 fs:sm fw:500 us:none bw:0 bg:transparent\",\n      RADIUS.control[shape],\n      disabled ? \"c:hint o:60 c:na\" : \"c:label c:p h:bg:well\",\n      !disabled && state.open ? \"bg:well\" : \"\",\n    ]\n      .filter(Boolean)\n      .join(\" \");\n\n  const itemClasses =\n    (destructive: boolean, spread: boolean) =>\n    (state: { highlighted: boolean }) =>\n      [\n        \"d:f ai:c g:2 h:8 pl:2 pr:3 fs:sm fw:400 us:none c:p mx:1 os:none bw:1 bc:transparent\",\n        spread ? \"jc:sb\" : \"\",\n        RADIUS.item[shape],\n        destructive ? \"c:red\" : \"\",\n        state.highlighted\n          ? destructive\n            ? \"bg:red c:white bc:transparent\"\n            : \"bg:well c:label bc:transparent\"\n          : \"bg:transparent\",\n      ]\n        .filter(Boolean)\n        .join(\" \");\n\n  const renderItems = (list: MenubarItem[], keyPrefix: string) =>\n    list.map((item, index) => {\n      const key = `${keyPrefix}-${index}`;\n\n      if (\"type\" in item && item.type === \"separator\") {\n        return (\n          <Menu.Separator\n            key={key}\n            className=\"my:1 w:100% h:0 btw:1 bc:line\"\n          />\n        );\n      }\n\n      if (\"type\" in item && item.type === \"group\") {\n        return (\n          <Menu.Group key={key}>\n            {item.label && (\n              <div className=\"px:3 py:1 fs:xs fw:500 c:hint us:none\">\n                {item.label}\n              </div>\n            )}\n            {renderItems(item.items, key)}\n          </Menu.Group>\n        );\n      }\n\n      if (\"type\" in item && item.type === \"checkbox\") {\n        return (\n          <Menu.CheckboxItem\n            key={key}\n            checked={item.checked}\n            onCheckedChange={item.onCheckedChange}\n            disabled={item.disabled}\n            className={itemClasses(false, false)}\n          >\n            <span className=\"d:f ai:c jc:c fs:0 w:4 h:4 bc:rim bw:1\">\n              <Menu.CheckboxItemIndicator>\n                <IconCheck className=\"w:3 h:3\" />\n              </Menu.CheckboxItemIndicator>\n            </span>\n            {item.label}\n          </Menu.CheckboxItem>\n        );\n      }\n\n      if (\"type\" in item && item.type === \"radio\") {\n        return (\n          <Menu.RadioGroup\n            key={key}\n            value={item.value}\n            onValueChange={item.onValueChange}\n          >\n            {item.options.map((option) => (\n              <Menu.RadioItem\n                key={option.value}\n                value={option.value}\n                className={itemClasses(false, false)}\n              >\n                <span className=\"d:f ai:c jc:c fs:0 w:4 h:4 bc:rim br:9999 bw:1\">\n                  <Menu.RadioItemIndicator>\n                    <span className=\"d:b w:2 h:2 br:9999 bg:current\" />\n                  </Menu.RadioItemIndicator>\n                </span>\n                {option.label}\n              </Menu.RadioItem>\n            ))}\n          </Menu.RadioGroup>\n        );\n      }\n\n      if (\"type\" in item && item.type === \"submenu\") {\n        return (\n          <Menu.SubmenuRoot key={key}>\n            <Menu.SubmenuTrigger className={itemClasses(false, true)}>\n              {showIcons && item.icon && (\n                <span className=\"d:f fs:0 c:hint\">{item.icon}</span>\n              )}\n              <span className=\"fg:1\">{item.label}</span>\n              <IconChevronRight className=\"fs:0 w:4 h:4 c:hint\" />\n            </Menu.SubmenuTrigger>\n\n            <Menu.Portal container={container}>\n              <Menu.Positioner\n                className=\"ow:0\"\n                sideOffset={-4}\n                alignOffset={-5}\n              >\n                <Menu.Popup className={popupClasses}><Scroll className=\"f:1\" viewport=\"py:1 ob:c\">\n                  {renderItems(item.items, key)}\n                </Scroll></Menu.Popup>\n              </Menu.Positioner>\n            </Menu.Portal>\n          </Menu.SubmenuRoot>\n        );\n      }\n\n      const action = item as MenubarAction;\n      const destructive = Boolean(action.destructive);\n      const trailing =\n        Boolean(action.shortcut) ||\n        (showIcons && Boolean(action.icon) && iconPosition === \"trailing\");\n\n      return (\n        <Menu.Item\n          key={key}\n          disabled={action.disabled}\n          onClick={action.onClick}\n          className={itemClasses(destructive, trailing)}\n        >\n          {showIcons && action.icon && iconPosition === \"leading\" && (\n            <span className={`d:f fs:0 ${destructive ? \"\" : \"c:hint\"}`}>\n              {action.icon}\n            </span>\n          )}\n          {trailing ? (\n            <span className=\"fg:1\">{action.label}</span>\n          ) : (\n            action.label\n          )}\n          {showIcons && action.icon && iconPosition === \"trailing\" && (\n            <span className={`d:f fs:0 ${destructive ? \"\" : \"c:hint\"}`}>\n              {action.icon}\n            </span>\n          )}\n          {action.shortcut && (\n            <kbd\n              className=\"ml:auto pl:6 fs:xs fw:400 lh:4 ff:d o:60\"\n            >\n              {action.shortcut}\n            </kbd>\n          )}\n        </Menu.Item>\n      );\n    });\n\n  return (\n    <Menubar className={barClasses}>\n      {menus.map((menu) => (\n        <MenubarEntry\n          key={menu.label}\n          menu={menu}\n          animated={animated}\n          popupClasses={popupClasses}\n          triggerClasses={triggerClasses}\n          renderItems={renderItems}\n          container={container}\n        />\n      ))}\n    </Menubar>\n  );\n}\n\nfunction MenubarEntry({\n  menu,\n  animated,\n  popupClasses,\n  triggerClasses,\n  renderItems,\n  container,\n}: {\n  menu: MenubarMenu;\n  animated: boolean;\n  popupClasses: string;\n  triggerClasses: (disabled: boolean) => (state: { open: boolean }) => string;\n  renderItems: (list: MenubarItem[], keyPrefix: string) => ReactNode;\n  container?: HTMLElement | null;\n}) {\n  const [open, setOpen] = useState(false);\n  const disabled = Boolean(menu.disabled);\n\n  const popup = (\n    <Menu.Portal container={container} keepMounted>\n      <Menu.Positioner className=\"ow:0\" sideOffset={8}>\n        <Menu.Popup\n          className={`${popupClasses} ${animated ? \"tor:var(--transform-origin) tp:ot tdu:200 ttf:out-quart opening:o:0 wc:s opening:s:97 closing:o:0 closing:s:97 closing:tdu:100 closing:ttf:eo @prm:tp:none\" : \"\"}`}\n        ><Scroll className=\"f:1\" viewport=\"py:1 ob:c\">\n          {renderItems(menu.items, menu.label)}\n        </Scroll></Menu.Popup>\n      </Menu.Positioner>\n    </Menu.Portal>\n  );\n\n  return (\n    <Menu.Root open={open} onOpenChange={setOpen} disabled={disabled}>\n      <Menu.Trigger className={triggerClasses(disabled)}>\n        {menu.label}\n      </Menu.Trigger>\n\n      {popup}\n    </Menu.Root>\n  );\n}\n"
+		}
+	]
+}

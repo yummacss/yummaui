@@ -1,0 +1,177 @@
+{
+	"id": "resizable-panels",
+	"component": "resizable-panels",
+	"variant": "base",
+	"kind": "component",
+	"summary": "Panels split by handles you drag or move with the arrow keys; a double click puts a panel back to its starting size.",
+	"props": [
+		{
+			"name": "children",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "The panels, one per child, with a handle between each pair. A child can be another `ResizablePanels` to split the other way."
+		},
+		{
+			"name": "orientation",
+			"type": "enum",
+			"values": ["horizontal", "vertical"],
+			"default": "horizontal",
+			"description": "Side by side, or stacked top to bottom."
+		},
+		{
+			"name": "defaultSizes",
+			"type": "none",
+			"typeName": "number[]",
+			"description": "Each panel's starting size in percent, in order. Shares out evenly without it."
+		},
+		{
+			"name": "minSize",
+			"type": "number",
+			"default": 10,
+			"description": "The smallest a panel can get, in percent."
+		},
+		{
+			"name": "grip",
+			"type": "boolean",
+			"default": true,
+			"description": "Draws a small knob on each handle, so it reads as something to drag."
+		},
+		{
+			"name": "bordered",
+			"type": "boolean",
+			"default": true,
+			"description": "Draws the border and corners. `false` for a group inside another, which already has them."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the frame, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "ResizablePanels",
+			"className": "h:72",
+			"props": {
+				"defaultSizes": [28, 72]
+			},
+			"children": [
+				{
+					"tag": "div",
+					"className": "d:f fd:c h:100%",
+					"children": [
+						{
+							"tag": "div",
+							"className": "d:f ai:c h:9 px:3 bbw:1 bc:line c:hint fs:xs ff:m ws:nw",
+							"children": [
+								{
+									"text": "files"
+								}
+							]
+						},
+						{
+							"tag": "div",
+							"className": "p:3 c:hint fs:sm",
+							"children": [
+								{
+									"text": "button.tsx, card.tsx, dialog.tsx"
+								}
+							]
+						}
+					]
+				},
+				{
+					"component": "ResizablePanels",
+					"props": {
+						"orientation": "vertical",
+						"defaultSizes": [62, 38],
+						"bordered": false
+					},
+					"children": [
+						{
+							"tag": "div",
+							"className": "d:f fd:c h:100%",
+							"children": [
+								{
+									"tag": "div",
+									"className": "d:f ai:c h:9 px:3 bbw:1 bc:line c:hint fs:xs ff:m ws:nw",
+									"children": [
+										{
+											"text": "button.tsx"
+										}
+									]
+								},
+								{
+									"tag": "div",
+									"className": "p:3 c:hint fs:sm",
+									"children": [
+										{
+											"text": "export default function Button()"
+										}
+									]
+								}
+							]
+						},
+						{
+							"tag": "div",
+							"className": "d:f fd:c h:100%",
+							"children": [
+								{
+									"tag": "div",
+									"className": "d:f ai:c h:9 px:3 bbw:1 bc:line c:hint fs:xs ff:m ws:nw",
+									"children": [
+										{
+											"text": "terminal"
+										}
+									]
+								},
+								{
+									"tag": "div",
+									"className": "p:3 c:hint fs:sm",
+									"children": [
+										{
+											"text": "npx yummaui add button"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "react-resizable-panels",
+			"version": "4.21.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "resizable-panels.tsx",
+			"target": "components/ui/resizable-panels.tsx",
+			"content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Children, Fragment } from \"react\";\nimport { Group, Panel, Separator } from \"react-resizable-panels\";\nimport { merge } from \"yummacss/merge\";\nimport { RADIUS, type Shape, useShape, Scroll } from \"./style\";\n\nexport interface ResizablePanelsProps {\n  /**\n   * The panels, one per child, with a handle between each pair. A child can be\n   * another `ResizablePanels` to split the other way.\n   */\n  children: ReactNode;\n  /** Side by side, or stacked top to bottom. */\n  orientation?: \"horizontal\" | \"vertical\";\n  /**\n   * Each panel's starting size in percent, in order. Shares out evenly without\n   * it.\n   */\n  defaultSizes?: number[];\n  /** The smallest a panel can get, in percent. */\n  minSize?: number;\n  /** Draws a small knob on each handle, so it reads as something to drag. */\n  grip?: boolean;\n  /**\n   * Draws the border and corners. `false` for a group inside another, which\n   * already has them.\n   */\n  bordered?: boolean;\n  /** Corner radius of the frame, inherited from the nearest `Provider`. */\n  shape?: Shape;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * Panels split by handles you drag or move with the arrow keys; a double click\n * puts a panel back to its starting size.\n */\nexport default function ResizablePanels({\n  children,\n  orientation = \"horizontal\",\n  defaultSizes,\n  minSize = 10,\n  grip = true,\n  bordered = true,\n  shape: shapeProp,\n  className,\n  focus = true,\n}: ResizablePanelsProps) {\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(\"fv:bg:label\", focus === true ? \"\" : focus) : \"\";\n  const panels = Children.toArray(children);\n  const across = orientation === \"horizontal\";\n\n  return (\n    <Group\n      orientation={orientation}\n      className={merge(\n        \"w:100% h:100% bg:raised c:label\",\n        bordered ? \"bw:1 bc:rim bs-o:key o:h\" : \"\",\n        bordered ? RADIUS.popup[shape] : \"\",\n        className,\n      )}\n    >\n      {panels.map((panel, index) => (\n        <Fragment key={index}>\n          {index > 0 && (\n            <Separator\n              className={merge(\n                \"p:r d:f ai:c jc:c bg:line os:none\",\n                \"h:bg:label resizing:bg:label\",\n                outline,\n                across ? \"w:px c:cr\" : \"h:px c:rr\",\n              )}\n            >\n              {grip && (\n                <span\n                  aria-hidden\n                  className={merge(\n                    \"p:a zi:10 bw:1 bc:rim bg:raised br:9999\",\n                    across ? \"w:2 h:6\" : \"w:6 h:2\",\n                  )}\n                />\n              )}\n            </Separator>\n          )}\n          <Panel\n            defaultSize={defaultSizes?.[index]}\n            minSize={minSize}\n            className=\"d:f fd:c h:100% o:h\"\n          >\n            <Scroll axis=\"both\" className=\"f:1\">\n              {panel}\n            </Scroll>\n          </Panel>\n        </Fragment>\n      ))}\n    </Group>\n  );\n}\n"
+		}
+	]
+}

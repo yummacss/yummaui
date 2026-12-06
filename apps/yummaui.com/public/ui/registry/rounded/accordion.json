@@ -1,0 +1,150 @@
+{
+	"id": "accordion",
+	"component": "accordion",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A vertically stacked set of collapsible panels, in four variants, with single or multiple selection.",
+	"props": [
+		{
+			"name": "items",
+			"type": "none",
+			"typeName": "AccordionItem[]",
+			"example": [
+				{
+					"value": "storage",
+					"title": "Where are my files kept?",
+					"content": "On this computer, with a copy in the cloud for every folder you sync."
+				},
+				{
+					"value": "trash",
+					"title": "How long does Trash keep things?",
+					"content": "30 days, then the files are deleted for good. Change it in Storage."
+				},
+				{
+					"value": "offline",
+					"title": "Can I use it offline?",
+					"content": "Yes. Files you keep offline open without a connection and sync when you are back."
+				}
+			],
+			"description": "Each item's `value`, `title`, `content` and optional `disabled`. `value` is what `defaultValue`/`value` reference to control which items are open."
+		},
+		{
+			"name": "separated",
+			"type": "boolean",
+			"default": true,
+			"description": "Draws a rule between each pair of items. Only visible on the `default` variant."
+		},
+		{
+			"name": "indicatorPosition",
+			"type": "enum",
+			"values": ["leading", "trailing"],
+			"default": "trailing",
+			"description": "Which end of the trigger the chevron sits at."
+		},
+		{
+			"name": "multiple",
+			"type": "boolean",
+			"default": false,
+			"description": "Allow more than one item open at once. Off keeps opening one item closed the rest."
+		},
+		{
+			"name": "defaultValue",
+			"type": "none",
+			"typeName": "string[]",
+			"example": ["trash"],
+			"description": "Which items start open, by `value`; to control it, use `value` with `onValueChange`."
+		},
+		{
+			"name": "value",
+			"type": "none",
+			"typeName": "string[]",
+			"description": "Controlled open items, by `value`."
+		},
+		{
+			"name": "onValueChange",
+			"type": "none",
+			"typeName": "(value: string[]) => void",
+			"description": "Called with the new open items; required when controlled."
+		},
+		{
+			"name": "variant",
+			"type": "enum",
+			"values": ["default", "bordered", "ghost", "subtle"],
+			"default": "default",
+			"description": "`default` is a plain list divided by `separator`. `bordered` boxes each item. `ghost` marks the open item with a left border. `subtle` fills the open item's background."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded"],
+			"default": "rounded",
+			"description": "Corner radius on `bordered` items. The other variants use a fixed radius, since no shape was ever paired with them. Inherits the nearest `Provider`; under one it does not take, `rounded`."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The icon's rotation & the panel's height/opacity animation. Turn it off for an instant expand/collapse, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "Accordion",
+			"props": {
+				"items": [
+					{
+						"value": "storage",
+						"title": "Where are my files kept?",
+						"content": "On this computer, with a copy in the cloud for every folder you sync."
+					},
+					{
+						"value": "trash",
+						"title": "How long does Trash keep things?",
+						"content": "30 days, then the files are deleted for good. Change it in Storage."
+					},
+					{
+						"value": "offline",
+						"title": "Can I use it offline?",
+						"content": "Yes. Files you keep offline open without a connection and sync when you are back."
+					}
+				],
+				"defaultValue": ["trash"]
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "accordion.tsx",
+			"target": "components/ui/accordion.tsx",
+			"content": "\"use client\";\n\nimport { Accordion } from \"@base-ui/react/accordion\";\nimport { IconChevronDown, IconLock } from \"@tabler/icons-react\";\nimport type { ReactNode } from \"react\";\nimport { useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, useAnimated, useShape } from \"./style\";\n\n// a card reads wrong as a capsule\nconst SHAPES = [\"none\", \"rounded\"] as const;\n\ntype Variant = \"default\" | \"bordered\" | \"ghost\" | \"subtle\";\nconst TURN = \"tp:t tdu:300 ttf:out-quart @prm:tp:none\";\n\ntype IndicatorPosition = \"leading\" | \"trailing\";\n\nexport interface AccordionItem {\n  value: string;\n  title: string;\n  content: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface AccordionProps {\n  /**\n   * Each item's `value`, `title`, `content` and optional `disabled`. `value` is\n   * what `defaultValue`/`value` reference to control which items are open.\n   */\n  items: AccordionItem[];\n  /**\n   * `default` is a plain list divided by `separator`. `bordered` boxes each\n   * item. `ghost` marks the open item with a left border. `subtle` fills the\n   * open item's background.\n   */\n  variant?: Variant;\n  /**\n   * Corner radius on `bordered` items. The other variants use a fixed radius,\n   * since no shape was ever paired with them. Inherits the nearest `Provider`;\n   * under one it does not take, `rounded`.\n   */\n  shape?: (typeof SHAPES)[number];\n  /**\n   * Draws a rule between each pair of items. Only visible on the `default`\n   * variant.\n   */\n  separated?: boolean;\n  /** Which end of the trigger the chevron sits at. */\n  indicatorPosition?: IndicatorPosition;\n  /**\n   * Allow more than one item open at once. Off keeps opening one item closed\n   * the rest.\n   */\n  multiple?: boolean;\n  /**\n   * Which items start open, by `value`; to control it, use `value` with\n   * `onValueChange`.\n   */\n  defaultValue?: string[];\n  /** Controlled open items, by `value`. */\n  value?: string[];\n  /** Called with the new open items; required when controlled. */\n  onValueChange?: (value: string[]) => void;\n  /**\n   * The icon's rotation & the panel's height/opacity animation. Turn it off for\n   * an instant expand/collapse, or when the user has asked for reduced motion.\n   * Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n  /**\n   * The focus outline: `true` draws it, `false` removes it and the danger,\n   * error & success tints, and Yumma CSS utilities restyle it on every\n   * focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n}\n\n/**\n * A vertically stacked set of collapsible panels, in four variants, with single\n * or multiple selection.\n */\nexport default function AccordionBase({\n  items,\n  variant = \"default\",\n  shape: shapeProp,\n  separated = true,\n  indicatorPosition = \"trailing\",\n  multiple = false,\n  defaultValue,\n  value: controlledValue,\n  onValueChange,\n  animated: animatedProp,\n  className,\n  focus = true,\n}: AccordionProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp, SHAPES);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n\n  const [internalValue, setInternalValue] = useState<string[]>(\n    defaultValue ?? controlledValue ?? [],\n  );\n  const value = controlledValue ?? internalValue;\n\n  const handleValueChange = (next: string[]) => {\n    setInternalValue(next);\n    onValueChange?.(next);\n  };\n\n  const isCard = variant === \"default\";\n\n  const rootClasses = merge(\n    \"d:f fd:c w:100% max-w:96\",\n    variant === \"bordered\" || variant === \"subtle\" ? \"g:2\" : \"\",\n    isCard ? `bg:raised bs-o:key bw:1 bc:rim ${RADIUS.popup[shape]}` : \"\",\n    className,\n  );\n\n  return (\n    <Accordion.Root\n      className={rootClasses}\n      value={value}\n      onValueChange={handleValueChange}\n      multiple={multiple}\n    >\n      {items.map((item, index) => {\n        const isOpen = value.includes(item.value);\n        const isLast = index === items.length - 1;\n\n        const itemClasses =\n          variant === \"bordered\"\n            ? `bg:raised bs-o:key bw:1 bc:rim ${RADIUS.popup[shape]}`\n            : variant === \"ghost\"\n              ? [\n                  \"blw:2 pl:4\",\n                  isOpen ? \"blc:label\" : \"blc:line\",\n                  isLast ? \"\" : \"mb:3\",\n                ]\n                  .filter(Boolean)\n                  .join(\" \")\n              : variant === \"subtle\"\n                ? [RADIUS.popup[shape], isOpen ? \"bg:well\" : \"bg:well h:bg:line\"]\n                    .filter(Boolean)\n                    .join(\" \")\n                : separated && !isLast\n                  ? \"bbw:1 bc:line\"\n                  : \"\";\n\n        const triggerRadius =\n          variant === \"bordered\" || isCard ? RADIUS.item[shape] : \"\";\n        const inset = variant === \"bordered\" || variant === \"subtle\" || isCard;\n        const triggerPadX = inset ? \"px:4\" : \"px:0\";\n        const triggerPadY =\n          variant === \"ghost\"\n            ? \"py:2\"\n            : variant === \"default\" && !separated\n              ? \"py:3\"\n              : \"py:4\";\n        const panelPadX = inset ? \"px:4\" : \"\";\n\n        const titleColor = item.disabled\n          ? \"c:hint o:60\"\n          : variant === \"ghost\"\n            ? isOpen\n              ? \"c:label\"\n              : \"c:hint\"\n            : variant === \"subtle\"\n              ? isOpen\n                ? \"c:label\"\n                : \"c:hint\"\n              : \"c:label\";\n        const contentColor =\n          variant === \"subtle\" && isOpen ? \"c:label\" : \"c:hint\";\n        const panelClasses = [\"m:0 pb:4\", panelPadX, \"fs:sm lh:4\", contentColor]\n          .filter(Boolean)\n          .join(\" \");\n        const glyphColor = item.disabled\n          ? \"c:hint o:60\"\n          : variant === \"ghost\"\n            ? isOpen\n              ? \"c:label\"\n              : \"c:hint\"\n            : variant === \"subtle\" && isOpen\n              ? \"c:label\"\n              : \"c:hint\";\n\n        return (\n          <Accordion.Item\n            key={item.value}\n            value={item.value}\n            disabled={item.disabled}\n            className={itemClasses}\n          >\n            <Accordion.Header className=\"m:0\">\n              <Accordion.Trigger\n                className={merge(\n                  outline,\n                  \"d:f ai:c\",\n                  indicatorPosition === \"trailing\" ? \"jc:sb\" : \"\",\n                  \"g:3 w:100%\",\n                  triggerPadY,\n                  triggerPadX,\n                  \"bg:transparent bw:0\",\n                  triggerRadius,\n                  \"ta:l\",\n                  item.disabled ? \"c:na o:60\" : \"c:p\",\n                )}\n              >\n                {indicatorPosition === \"leading\" && (\n                  <ChevronGlyph\n                    isOpen={isOpen}\n                    animated={animated}\n                    className={glyphColor}\n                  />\n                )}\n                <div className=\"d:f ai:c g:3\">\n                  <span\n                    className={[\"fs:sm fw:500\", titleColor]\n                      .filter(Boolean)\n                      .join(\" \")}\n                  >\n                    {item.title}\n                  </span>\n                  {item.disabled && (\n                    <IconLock className=\"w:3 h:3 c:hint\" aria-hidden />\n                  )}\n                </div>\n                {indicatorPosition === \"trailing\" && (\n                  <ChevronGlyph\n                    isOpen={isOpen}\n                    animated={animated}\n                    className={glyphColor}\n                  />\n                )}\n              </Accordion.Trigger>\n            </Accordion.Header>\n            <Accordion.Panel\n              keepMounted\n              className={\n                animated\n                  ? \"h:var(--accordion-panel-height) o:h tp:a tdu:300 ttf:out-quart opening:h:0 opening:o:0 closing:h:0 closing:o:0 closing:tdu:200 closing:ttf:in-out-cubic @prm:tp:none\"\n                  : undefined\n              }\n            >\n              <p className={panelClasses}>{item.content}</p>\n            </Accordion.Panel>\n          </Accordion.Item>\n        );\n      })}\n    </Accordion.Root>\n  );\n}\n\nfunction ChevronGlyph({\n  isOpen,\n  animated,\n  className,\n}: {\n  isOpen: boolean;\n  animated: boolean;\n  className: string;\n}) {\n  if (!animated) {\n    return (\n      <IconChevronDown\n        className={merge(\"fs:0 w:4 h:4\", isOpen ? \"ro:36\" : \"ro:0\", className)}\n        aria-hidden\n      />\n    );\n  }\n\n  return (\n    <span className={`d:f ${TURN} ${isOpen ? \"ro:36\" : \"ro:0\"}`}>\n      <IconChevronDown\n        className={merge(\"fs:0 w:4 h:4\", className)}\n        aria-hidden\n      />\n    </span>\n  );\n}\n"
+		}
+	]
+}

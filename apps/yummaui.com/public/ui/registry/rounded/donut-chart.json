@@ -1,0 +1,90 @@
+{
+	"id": "donut-chart",
+	"component": "donut-chart",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A circle of parts with a value in the middle, which names a part on hover.",
+	"props": [
+		{
+			"name": "data",
+			"type": "none",
+			"typeName": "DonutChartDatum[]",
+			"description": "The parts, in order around the circle. Each draws a lighter step of the fill color, and a fifth and later share the lightest, so fold small parts into \"Other\"."
+		},
+		{
+			"name": "ariaLabel",
+			"type": "string",
+			"description": "What the chart shows, for screen readers and its table."
+		},
+		{
+			"name": "total",
+			"type": "number",
+			"description": "The whole the circle measures against. Without it, the parts fill the circle."
+		},
+		{
+			"name": "centerValue",
+			"type": "string",
+			"description": "The large text in the middle, such as a percentage."
+		},
+		{
+			"name": "centerLabel",
+			"type": "string",
+			"description": "A line under the middle text."
+		},
+		{
+			"name": "format",
+			"type": "none",
+			"typeName": "(value: number) => string",
+			"description": "How a value reads in the middle on hover and in the table."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		}
+	],
+	"scene": [
+		{
+			"component": "DonutChart",
+			"props": {
+				"ariaLabel": "Storage used by kind, gigabytes",
+				"total": 100,
+				"centerValue": "64%",
+				"centerLabel": "used",
+				"data": [
+					{
+						"label": "Photos",
+						"value": 28
+					},
+					{
+						"label": "Videos",
+						"value": 18
+					},
+					{
+						"label": "Documents",
+						"value": 11
+					},
+					{
+						"label": "Other",
+						"value": 7
+					}
+				]
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": [],
+	"files": [
+		{
+			"path": "donut-chart.tsx",
+			"target": "components/ui/donut-chart.tsx",
+			"content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\n\nexport interface DonutChartDatum {\n  /** The part's name, in the middle on hover. */\n  label: string;\n  /** The part's size. */\n  value: number;\n}\n\nexport interface DonutChartProps {\n  /**\n   * The parts, in order around the circle. Each draws a lighter step of the\n   * fill color, and a fifth and later share the lightest, so fold small parts\n   * into \"Other\".\n   */\n  data: DonutChartDatum[];\n  /** What the chart shows, for screen readers and its table. */\n  ariaLabel: string;\n  /**\n   * The whole the circle measures against. Without it, the parts fill the\n   * circle.\n   */\n  total?: number;\n  /** The large text in the middle, such as a percentage. */\n  centerValue?: string;\n  /** A line under the middle text. */\n  centerLabel?: string;\n  /** How a value reads in the middle on hover and in the table. */\n  format?: (value: number) => string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\nconst SHADES = [\"c:fill\", \"c:fill/70\", \"c:fill/40\", \"c:fill/20\"];\n\n/**\n * A circle of parts with a value in the middle, which names a part on hover.\n */\nexport default function DonutChart({\n  data,\n  ariaLabel,\n  total,\n  centerValue,\n  centerLabel,\n  format = String,\n  className,\n}: DonutChartProps) {\n  const [active, setActive] = useState<number | null>(null);\n  const hovered = active === null ? null : data[active];\n  const size = 160;\n  const band = 16;\n  const radius = (size - band) / 2 - 2;\n  const length = 2 * Math.PI * radius;\n  const whole = total ?? data.reduce((sum, d) => sum + d.value, 0);\n  let start = 0;\n  const filled = Math.min(whole ? data.reduce((sum, d) => sum + d.value, 0) / whole : 0, 1);\n\n  return (\n    <div className={merge(\"p:r d:ib c:label\", className)}>\n      {/* a touch has no hover, so a tap shows a part until the next tap */}\n      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden className=\"d:b o:v us:none ta:m\">\n        <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>\n          {/* the track fills only what the parts leave, so a light part reads solid */}\n          {filled < 1 && (\n            <circle\n              cx={size / 2}\n              cy={size / 2}\n              r={radius}\n              fill=\"none\"\n              stroke=\"currentColor\"\n              strokeWidth={band}\n              strokeDasharray={`${Math.max((1 - filled) * length - 2, 0)} ${length}`}\n              strokeDashoffset={-filled * length}\n              className=\"c:well\"\n            />\n          )}\n          {data.map((datum, index) => {\n            const share = whole ? datum.value / whole : 0;\n            // a 2px gap between parts\n            const dash = Math.max(share * length - 2, 0);\n            const offset = -start * length;\n            start += share;\n            return (\n              <circle\n                key={datum.label}\n                cx={size / 2}\n                cy={size / 2}\n                r={radius}\n                fill=\"none\"\n                stroke=\"currentColor\"\n                strokeWidth={active === index ? band + 4 : band}\n                strokeDasharray={`${dash} ${length}`}\n                strokeDashoffset={offset}\n                className={`tp:a tdu:150 @prm:tp:none ${SHADES[index] ?? \"c:fill/20\"}`}\n                onPointerEnter={() => setActive(index)}\n                onPointerLeave={(event) => event.pointerType === \"mouse\" && setActive(null)}\n              />\n            );\n          })}\n        </g>\n        {/* the hovered part names itself in the middle, in place of the summary */}\n        {(hovered || centerValue || centerLabel) && (\n          <text x={size / 2} y={size / 2} textAnchor=\"middle\" fill=\"currentColor\">\n            {(hovered ? format(hovered.value) : centerValue) && (\n              <tspan x={size / 2} dy={-2} className=\"fs:xl fw:600 fvn:tn\">\n                {hovered ? format(hovered.value) : centerValue}\n              </tspan>\n            )}\n            {(hovered ? hovered.label : centerLabel) && (\n              <tspan x={size / 2} dy={18} className=\"c:hint fs:xs\">\n                {hovered ? hovered.label : centerLabel}\n              </tspan>\n            )}\n          </text>\n        )}\n      </svg>\n      {/* the data as a table, for screen readers */}\n      <div className=\"p:a w:px h:px o:h ws:nw\" style={{ clipPath: \"inset(50%)\" }}>\n        <table>\n          <caption>{ariaLabel}</caption>\n          <tbody>\n            {data.map((datum) => (\n              <tr key={datum.label}>\n                <th scope=\"row\">{datum.label}</th>\n                <td>{format(datum.value)}</td>\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n    </div>\n  );\n}\n"
+		}
+	]
+}

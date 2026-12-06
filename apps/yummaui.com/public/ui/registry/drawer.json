@@ -1,0 +1,290 @@
+{
+	"id": "drawer",
+	"component": "drawer",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A panel that slides in from any edge and closes by swipe, with a title, description and body. Wrap the app in `DrawerIndent` so the page steps back while one is open, which needs the `indented` state.",
+	"props": [
+		{
+			"name": "trigger",
+			"type": "none",
+			"typeName": "ReactNode",
+			"example": "File details",
+			"description": "The trigger button's label. An element, such as a list row, is the trigger itself and keeps its own look. Leave it out when `open` opens it from code."
+		},
+		{
+			"name": "render",
+			"type": "none",
+			"typeName": "ReactElement",
+			"description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
+		},
+		{
+			"name": "triggerIcon",
+			"type": "none",
+			"typeName": "ReactNode",
+			"exampleIcon": "IconFile",
+			"description": "A glyph beside the trigger's label."
+		},
+		{
+			"name": "triggerIconPosition",
+			"type": "enum",
+			"values": ["leading", "trailing"],
+			"default": "leading",
+			"description": "Which end of the trigger `triggerIcon` sits at."
+		},
+		{
+			"name": "open",
+			"type": "boolean",
+			"description": "Controlled open state, for opening it from code: a menu item, a keyboard shortcut or a list row. Uncontrolled (the default) if omitted.",
+			"controlled": true,
+			"handler": "onOpenChange"
+		},
+		{
+			"name": "onOpenChange",
+			"type": "none",
+			"typeName": "(open: boolean) => void",
+			"description": "Called whenever it opens or closes, controlled or not."
+		},
+		{
+			"name": "snapPoints",
+			"type": "none",
+			"typeName": "(number | string)[]",
+			"description": "Heights a `bottom` or `top` drawer rests at, as a fraction of the screen or a length.",
+			"example": [0.5, 1],
+			"switch": true
+		},
+		{
+			"name": "defaultSnapPoint",
+			"type": "none",
+			"typeName": "number | string",
+			"description": "The snap point it opens at. The first one when omitted."
+		},
+		{
+			"name": "snapPoint",
+			"type": "none",
+			"typeName": "number | string | null",
+			"description": "Controlled snap point, with `onSnapPointChange`."
+		},
+		{
+			"name": "onSnapPointChange",
+			"type": "none",
+			"typeName": "(snapPoint: number | string | null) => void",
+			"description": "Called whenever it moves to another snap point."
+		},
+		{
+			"name": "modal",
+			"type": "none",
+			"typeName": "boolean | \"trap-focus\"",
+			"default": true,
+			"description": "`true` locks the page while it is open; `false` leaves the page usable; `trap-focus` keeps focus inside but leaves the page scrolling.",
+			"choices": [true, false, "trap-focus"]
+		},
+		{
+			"name": "swipeToOpen",
+			"type": "boolean",
+			"default": false,
+			"description": "A strip along its edge, marked with a grab bar, that opens it with a swipe."
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"example": "readme.md",
+			"description": "The drawer's heading, wired up by Base UI's own Drawer.Title."
+		},
+		{
+			"name": "description",
+			"type": "none",
+			"typeName": "ReactNode",
+			"example": "Markdown, 4 KB. Edited today and kept in Documents.",
+			"description": "The body text, wired up by Base UI's own Drawer.Description."
+		},
+		{
+			"name": "children",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "The body, below the description. Style it yourself. A Drawer placed here opens on top of this one; a `bottom` or `top` drawer then steps back behind it, which needs the `nested` state."
+		},
+		{
+			"name": "closeLabel",
+			"type": "string",
+			"example": "Done",
+			"description": "A full-width button at the end that closes the drawer. None renders without it."
+		},
+		{
+			"name": "side",
+			"type": "enum",
+			"values": ["bottom", "top", "left", "right"],
+			"default": "bottom",
+			"description": "The edge it slides in from, and the direction a swipe closes it."
+		},
+		{
+			"name": "handle",
+			"type": "boolean",
+			"default": true,
+			"description": "A grab bar on the edge facing the page, for a `bottom` or `top` drawer."
+		},
+		{
+			"name": "showClose",
+			"type": "boolean",
+			"default": false,
+			"description": "An X in the corner. A swipe, a click outside and Esc close it either way."
+		},
+		{
+			"name": "variant",
+			"type": "enum",
+			"values": ["edge", "flyout"],
+			"default": "edge",
+			"description": "`edge` sits against the side it slides from; `flyout` floats 12px clear of every edge."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "Padding and text size of the trigger and the close button, on the same scale as Button."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius on the edge that faces the page, and on the buttons, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The slide in and out and the backdrop's fade. A swipe follows the finger either way. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		},
+		{
+			"name": "container",
+			"type": "none",
+			"typeName": "HTMLElement | null",
+			"description": "Where the drawer is rendered: `document.body` unless you pass an element, such as one inside a frame."
+		}
+	],
+	"scene": [
+		{
+			"component": "Drawer",
+			"props": {
+				"trigger": "File details",
+				"triggerIcon": {
+					"$icon": "IconFile",
+					"size": "w:4 h:4"
+				},
+				"title": "budget.xlsx",
+				"description": "Spreadsheet, kept in Documents / Taxes.",
+				"side": "right",
+				"handle": false,
+				"showClose": true,
+				"closeLabel": "Done"
+			},
+			"children": [
+				{
+					"tag": "div",
+					"className": "d:g gtc:2 g:2 fs:sm",
+					"children": [
+						{
+							"text": "Size",
+							"className": "c:hint"
+						},
+						{
+							"text": "84 KB",
+							"className": "c:label fw:500 ta:r"
+						},
+						{
+							"text": "Modified",
+							"className": "c:hint"
+						},
+						{
+							"text": "Today, 10:42",
+							"className": "c:label fw:500 ta:r"
+						},
+						{
+							"text": "Where",
+							"className": "c:hint"
+						},
+						{
+							"text": "Documents / Taxes",
+							"className": "c:label fw:500 ta:r"
+						},
+						{
+							"text": "Versions",
+							"className": "c:hint"
+						},
+						{
+							"text": "12",
+							"className": "c:label fw:500 ta:r"
+						}
+					]
+				},
+				{
+					"component": "Drawer",
+					"props": {
+						"trigger": "Versions",
+						"triggerIcon": {
+							"$icon": "IconClock",
+							"size": "w:4 h:4"
+						},
+						"title": "Versions",
+						"description": "12 saved versions. The newest is from today, 10:42.",
+						"side": "right",
+						"handle": false,
+						"showClose": true,
+						"closeLabel": "Done"
+					},
+					"className": "mt:4 w:100%"
+				}
+			]
+		}
+	],
+	"wrap": {
+		"export": "DrawerIndent",
+		"label": "indentPage"
+	},
+	"usage": [
+		{
+			"title": "Nesting",
+			"text": "A Drawer placed in another's `children` opens on top of it. A `bottom` or `top` drawer steps back behind the new one, which needs the `nested` state."
+		},
+		{
+			"title": "DrawerIndent",
+			"text": "Wrap the app in `DrawerIndent` so the page steps back while a drawer is open. It needs the `indented` state."
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["button", "style"],
+	"files": [
+		{
+			"path": "drawer.tsx",
+			"target": "components/ui/drawer.tsx",
+			"content": "\"use client\";\n\nimport { Button } from \"@base-ui/react/button\";\nimport { Drawer } from \"@base-ui/react/drawer\";\nimport { IconX } from \"@tabler/icons-react\";\nimport type { ReactElement, ReactNode } from \"react\";\nimport { cloneElement, isValidElement, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport ButtonBase from \"./button\";\nimport { asTrigger, FOCUS, RADIUS, Scroll, type Shape, type Size, useAnimated, useShape } from \"./style\";\n\ntype Side = \"bottom\" | \"top\" | \"left\" | \"right\";\ntype IconPosition = \"leading\" | \"trailing\";\ntype Variant = \"edge\" | \"flyout\";\ntype SnapPoint = number | string;\nconst SWIPE: Record<Side, \"down\" | \"up\" | \"left\" | \"right\"> = {\n  bottom: \"down\",\n  top: \"up\",\n  left: \"left\",\n  right: \"right\",\n};\n\nconst VIEWPORTS: Record<Side, string> = {\n  bottom: \"d:f p:f i:0 fd:c ai:c jc:fe\",\n  top: \"d:f p:f i:0 fd:c ai:c jc:fs\",\n  left: \"d:f p:f i:0 jc:fs\",\n  right: \"d:f p:f i:0 jc:fe\",\n};\n\n// thin enough to leave the page's own edge controls alone\nconst SWIPE_AREAS: Record<Side, string> = {\n  bottom: \"p:f l:0 r:0 b:0 h:6 zi:10 d:f ai:c jc:c\",\n  top: \"p:f l:0 r:0 t:0 h:6 zi:10 d:f ai:c jc:c\",\n  left: \"p:f t:0 b:0 l:0 w:6 zi:10 d:f ai:c jc:c\",\n  right: \"p:f t:0 b:0 r:0 w:6 zi:10 d:f ai:c jc:c\",\n};\n\nconst PLACEMENTS: Record<Side, string> = {\n  bottom: \"w:100% max-w:sm max-h:dvh\",\n  top: \"w:100% max-w:sm max-h:dvh\",\n  left: \"h:100% w:80\",\n  right: \"h:100% w:80\",\n};\n\n// the popup follows a swipe, and rests offstage while it opens & closes\nconst TRAVEL: Record<Side, { swipe: string; offstage: string }> = {\n  bottom: {\n    swipe: \"tty:var(--drawer-swipe-movement-y)\",\n    offstage: \"opening:tty:full closing:tty:full\",\n  },\n  top: {\n    swipe: \"tty:var(--drawer-swipe-movement-y)\",\n    offstage: \"opening:tty:-full closing:tty:-full\",\n  },\n  left: {\n    swipe: \"ttx:var(--drawer-swipe-movement-x)\",\n    offstage: \"opening:ttx:-full closing:ttx:-full\",\n  },\n  right: {\n    swipe: \"ttx:var(--drawer-swipe-movement-x)\",\n    offstage: \"opening:ttx:full closing:ttx:full\",\n  },\n};\n\n// only the edge that faces the page is rounded\nconst EDGE_SHAPES: Record<Side, Record<Shape, string>> = {\n  bottom: { none: \"\", rounded: \"btr:xxl\", pill: \"btr:3xl\" },\n  top: { none: \"\", rounded: \"bbr:xxl\", pill: \"bbr:3xl\" },\n  left: { none: \"\", rounded: \"brr:xxl\", pill: \"brr:3xl\" },\n  right: { none: \"\", rounded: \"blr:xxl\", pill: \"blr:3xl\" },\n};\n\n// the snap offset, dropped while a nested drawer is open so 20px of this one peeks above it\nconst LIFT: Partial<Record<Side, string>> = {\n  bottom:\n    \"calc(var(--drawer-snap-point-offset, 0px) * (1 - min(var(--nested-drawers, 0), 1)) + min(var(--nested-drawers, 0), 1) * (var(--drawer-height, 0px) - var(--drawer-frontmost-height, 0px) - 1.25rem))\",\n  top: \"calc(var(--drawer-snap-point-offset, 0px) * (1 - min(var(--nested-drawers, 0), 1)) - min(var(--nested-drawers, 0), 1) * (var(--drawer-height, 0px) - var(--drawer-frontmost-height, 0px) - 1.25rem))\",\n};\n\nconst SURFACE = \"p:r d:f fd:c bg:raised bc:line c:label bw:1 bs-o:pop\";\n\nexport interface DrawerProps {\n  /**\n   * Where the drawer is rendered: `document.body` unless you pass an element,\n   * such as one inside a frame.\n   */\n  container?: HTMLElement | null;\n  /**\n   * The trigger button's label. An element, such as a list row, is the trigger\n   * itself and keeps its own look. Leave it out when `open` opens it from code.\n   */\n  trigger?: ReactNode;\n  /**\n   * Your own element as the trigger, such as a link, an avatar or a picture, in\n   * place of the default one. It takes the trigger's behavior and none of its\n   * look; the focus outline and `className` merge onto its classes. An element\n   * that cannot take focus, like an `<img>`, needs `tabIndex={0}`.\n   */\n  render?: ReactElement<{ className?: string }>;\n  /**\n   * Controlled open state, for opening it from code: a menu item, a keyboard\n   * shortcut or a list row. Uncontrolled (the default) if omitted.\n   */\n  open?: boolean;\n  /** Called whenever it opens or closes, controlled or not. */\n  onOpenChange?: (open: boolean) => void;\n  /**\n   * Heights a `bottom` or `top` drawer rests at, as a fraction of the screen or\n   * a length.\n   */\n  snapPoints?: SnapPoint[];\n  /** The snap point it opens at. The first one when omitted. */\n  defaultSnapPoint?: SnapPoint;\n  /** Controlled snap point, with `onSnapPointChange`. */\n  snapPoint?: SnapPoint | null;\n  /** Called whenever it moves to another snap point. */\n  onSnapPointChange?: (snapPoint: SnapPoint | null) => void;\n  /**\n   * `true` locks the page while it is open; `false` leaves the page usable;\n   * `trap-focus` keeps focus inside but leaves the page scrolling.\n   */\n  modal?: boolean | \"trap-focus\";\n  /**\n   * A strip along its edge, marked with a grab bar, that opens it with a swipe.\n   */\n  swipeToOpen?: boolean;\n  /** A glyph beside the trigger's label. */\n  triggerIcon?: ReactNode;\n  /** Which end of the trigger `triggerIcon` sits at. */\n  triggerIconPosition?: IconPosition;\n  /** The drawer's heading, wired up by Base UI's own Drawer.Title. */\n  title: string;\n  /** The body text, wired up by Base UI's own Drawer.Description. */\n  description?: ReactNode;\n  /**\n   * The body, below the description. Style it yourself. A Drawer placed here\n   * opens on top of this one; a `bottom` or `top` drawer then steps back behind\n   * it, which needs the `nested` state.\n   */\n  children?: ReactNode;\n  /**\n   * A full-width button at the end that closes the drawer. None renders without\n   * it.\n   */\n  closeLabel?: string;\n  /** The edge it slides in from, and the direction a swipe closes it. */\n  side?: Side;\n  /**\n   * `edge` sits against the side it slides from; `flyout` floats 12px clear of\n   * every edge.\n   */\n  variant?: Variant;\n  /** A grab bar on the edge facing the page, for a `bottom` or `top` drawer. */\n  handle?: boolean;\n  /**\n   * An X in the corner. A swipe, a click outside and Esc close it either way.\n   */\n  showClose?: boolean;\n  /**\n   * Padding and text size of the trigger and the close button, on the same\n   * scale as Button.\n   */\n  size?: Size;\n  /**\n   * Corner radius on the edge that faces the page, and on the buttons,\n   * inherited from the nearest `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The slide in and out and the backdrop's fade. A swipe follows the finger\n   * either way. Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n}\n\n/**\n * A panel that slides in from any edge and closes by swipe, with a title,\n * description and body. Wrap the app in `DrawerIndent` so the page steps back\n * while one is open, which needs the `indented` state.\n */\nexport default function DrawerBase({\n  trigger,\n  render,\n  triggerIcon,\n  triggerIconPosition = \"leading\",\n  title,\n  description,\n  children,\n  closeLabel,\n  side = \"bottom\",\n  variant = \"edge\",\n  handle = true,\n  showClose = false,\n  size = \"md\",\n  shape: shapeProp,\n  animated: animatedProp,\n  className,\n  focus = true,\n  container,\n  open: controlledOpen,\n  onOpenChange,\n  snapPoints,\n  defaultSnapPoint,\n  snapPoint,\n  onSnapPointChange,\n  modal = true,\n  swipeToOpen = false,\n}: DrawerProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);\n  const open = controlledOpen ?? uncontrolledOpen;\n  const setOpen = (next: boolean) => {\n    if (controlledOpen === undefined) setUncontrolledOpen(next);\n    onOpenChange?.(next);\n  };\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const vertical = side === \"bottom\" || side === \"top\";\n\n  const flyout = variant === \"flyout\";\n  // the flyout's margin is the popup's padding, so a swipe still travels its full size\n  const popupClasses = [\n    flyout ? \"d:f p:3 os:none\" : `${SURFACE} os:none`,\n    modal === true ? \"\" : \"pe:auto\",\n    PLACEMENTS[side],\n    flyout ? \"\" : EDGE_SHAPES[side][shape],\n    TRAVEL[side].swipe,\n    // with a drawer open inside it, it steps back: smaller, its edge showing above the front one\n    vertical ? `nested:s:95 ${side === \"bottom\" ? \"tor:t\" : \"tor:b\"}` : \"\",\n    animated\n      ? `${TRAVEL[side].offstage} ${vertical ? \"tp:a\" : \"tp:t\"} tdu:300 ttf:out-quart closing:tdu:200 closing:ttf:eo swiping:tp:none @prm:tp:none`\n      : \"\",\n  ]\n    .filter(Boolean)\n    .join(\" \");\n\n  const grip = vertical && handle && (\n    <div\n      aria-hidden\n      className={`fs:0 w:12 h:1 mx:auto bg:line ${shape === \"none\" ? \"\" : \"br:9999\"}`}\n    />\n  );\n\n  return (\n    <Drawer.Root\n      swipeDirection={SWIPE[side]}\n      open={open}\n      onOpenChange={setOpen}\n      snapPoints={snapPoints}\n      defaultSnapPoint={defaultSnapPoint ?? snapPoints?.[0]}\n      snapPoint={snapPoint}\n      onSnapPointChange={onSnapPointChange && ((next) => onSnapPointChange(next))}\n      modal={modal}\n    >\n      {swipeToOpen && (\n        <Drawer.SwipeArea className={SWIPE_AREAS[side]}>\n          {/* the strip's own grab bar, so a reader knows where to swipe */}\n          <span\n            aria-hidden\n            className={`fs:0 bg:line pe:none ${vertical ? \"w:10 h:1\" : \"w:1 h:10\"} ${shape === \"none\" ? \"\" : \"br:9999\"}`}\n          />\n        </Drawer.SwipeArea>\n      )}\n      {render ? (\n        <Drawer.Trigger render={asTrigger(render, outline, className)} />\n      ) : isValidElement<{ className?: string }>(trigger) ? (\n        <Drawer.Trigger\n          render={cloneElement(trigger, {\n            className: merge(trigger.props.className, className),\n          })}\n        />\n      ) : (\n        trigger !== undefined && (\n          <Drawer.Trigger\n            render={\n              <ButtonBase\n                variant=\"secondary\"\n                size={size}\n                shape={shape}\n                focus={focus}\n                icon={triggerIcon}\n                iconPosition={triggerIconPosition}\n                className={className}\n              />\n            }\n          >\n            {trigger}\n          </Drawer.Trigger>\n        )\n      )}\n\n      <Drawer.Portal container={container}>\n        {modal === true && (\n        <Drawer.Backdrop\n          className={`p:f i:0 min-h:dvh bg:shadow/30 ${\n            animated\n              ? \"tp:o tdu:300 ttf:out-quart opening:o:0 closing:o:0 closing:tdu:200 closing:ttf:eo swiping:tp:none @prm:tp:none\"\n              : \"\"\n          }`}\n        />\n        )}\n        {/* a drawer that leaves the page usable lets clicks through everywhere but itself */}\n        <Drawer.Viewport className={merge(VIEWPORTS[side], modal === true ? \"\" : \"pe:none\")}>\n          <Drawer.Popup\n            className={popupClasses}\n            // the snap offset and the nested lift ride on translate, so they add to the swipe's transform\n            style={vertical ? { translate: `0 ${LIFT[side]}` } : undefined}\n          >\n            <Surface flyout={flyout} className={merge(SURFACE, \"f:1 min-w:0 min-h:0 o:h\", RADIUS.popup[shape])}>\n            {side === \"bottom\" && <div className=\"pt:3\">{grip}</div>}\n\n            {showClose && (\n              <Drawer.Close\n                render={\n                  <Button\n                    // above the scrolling content, which comes later and would cover it\n                    className={merge(\n                      outline,\n                      \"d:f p:a r:4 t:4 zi:10 ai:c jc:c w:7 h:7 p:0 bw:1 bg:raised bs-o:key bc:rim c:label h:bg:well\",\n                      RADIUS.item[shape],\n                    )}\n                  />\n                }\n                aria-label=\"Close\"\n              >\n                <IconX aria-hidden className=\"w:4 h:4\" />\n              </Drawer.Close>\n            )}\n\n            <Scroll className=\"f:1\">\n            <Drawer.Content className=\"d:f fd:c g:3 p:6\">\n              <Drawer.Title className={`m:0 tw:b c:label fs:md fw:500 ${showClose ? \"pr:10\" : \"\"}`}>\n                {title}\n              </Drawer.Title>\n\n              {description && (\n                <Drawer.Description className=\"m:0 tw:p c:hint fs:sm lh:4\">\n                  {description}\n                </Drawer.Description>\n              )}\n\n              {children}\n\n              {closeLabel && (\n                <Drawer.Close\n                  render={\n                    <ButtonBase\n                      variant=\"secondary\"\n                      size={size}\n                      shape={shape}\n                      focus={focus}\n                      className=\"w:100% mt:2\"\n                    />\n                  }\n                >\n                  {closeLabel}\n                </Drawer.Close>\n              )}\n            </Drawer.Content>\n            </Scroll>\n\n            {side === \"top\" && <div className=\"pb:3\">{grip}</div>}\n            </Surface>\n          </Drawer.Popup>\n        </Drawer.Viewport>\n      </Drawer.Portal>\n    </Drawer.Root>\n  );\n}\n\n// the card inside a flyout's padding; an edge drawer is its own card\nfunction Surface({ flyout, className, children }: { flyout: boolean; className: string; children: ReactNode }) {\n  return flyout ? <div className={className}>{children}</div> : children;\n}\n\nexport interface DrawerIndentProps {\n  /** The app, which steps back while any Drawer inside it is open. */\n  children: ReactNode;\n  /** Corner radius of the page while it is stepped back. Inherits the nearest `Provider`. */\n  shape?: Shape;\n  /**\n   * Extra classes on the page. `merge` folds them in last, so one here replaces the\n   * component's own class for the same utility.\n   */\n  className?: string;\n}\n\n/** Wraps the app so the page steps back over the well while any Drawer inside it is open. */\nexport function DrawerIndent({ children, shape: shapeProp, className }: DrawerIndentProps) {\n  const shape = useShape(shapeProp);\n  return (\n    <Drawer.Provider>\n      <Drawer.IndentBackground className=\"p:f i:0 bg:well\" />\n      <Drawer.Indent\n        className={merge(\n          \"p:r min-h:dvh bg:raised tor:t tp:a tdu:300 ttf:out-quart @prm:tp:none indented:s:95 indented:tty:4 indented:o:h\",\n          RADIUS.indent[shape],\n          className,\n        )}\n      >\n        {children}\n      </Drawer.Indent>\n    </Drawer.Provider>\n  );\n}\n"
+		}
+	]
+}

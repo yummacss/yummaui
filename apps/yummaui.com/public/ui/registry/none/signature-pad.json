@@ -1,0 +1,87 @@
+{
+	"id": "signature-pad",
+	"component": "signature-pad",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A pad to sign with a pointer, a finger or a pen; the line thins as it speeds up. Undo takes back one stroke.",
+	"props": [
+		{
+			"name": "onChange",
+			"type": "none",
+			"typeName": "(png: string | null) => void",
+			"description": "Called after each stroke, undo and clear: the signature as a transparent PNG, or `null` once empty."
+		},
+		{
+			"name": "placeholder",
+			"type": "string",
+			"default": "Sign above the line",
+			"description": "The line under the pad, until someone signs."
+		},
+		{
+			"name": "height",
+			"type": "number",
+			"default": 200,
+			"description": "The pad's height in pixels."
+		},
+		{
+			"name": "ariaLabel",
+			"type": "string",
+			"default": "Signature",
+			"description": "Names the pad for screen readers."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the pad and its buttons, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Turns drawing off and dims the pad."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "SignaturePad",
+			"className": "w:120 max-w:100%"
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "signature_pad",
+			"version": "5.1.4"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "signature-pad.tsx",
+			"target": "components/ui/signature-pad.tsx",
+			"content": "\"use client\";\n\nimport { IconArrowBackUp } from \"@tabler/icons-react\";\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport SignaturePadEngine from \"signature_pad\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, type Shape, useShape } from \"./style\";\n\nexport interface SignaturePadProps {\n  /**\n   * Called after each stroke, undo and clear: the signature as a transparent\n   * PNG, or `null` once empty.\n   */\n  onChange?: (png: string | null) => void;\n  /** The line under the pad, until someone signs. */\n  placeholder?: string;\n  /** The pad's height in pixels. */\n  height?: number;\n  /** Names the pad for screen readers. */\n  ariaLabel?: string;\n  /** Turns drawing off and dims the pad. */\n  disabled?: boolean;\n  /**\n   * Corner radius of the pad and its buttons, inherited from the nearest\n   * `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * A pad to sign with a pointer, a finger or a pen; the line thins as it speeds\n * up. Undo takes back one stroke.\n */\nexport default function SignaturePad({\n  onChange,\n  placeholder = \"Sign above the line\",\n  height = 200,\n  ariaLabel = \"Signature\",\n  disabled = false,\n  shape: shapeProp,\n  className,\n  focus = true,\n}: SignaturePadProps) {\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const canvas = useRef<HTMLCanvasElement>(null);\n  const engine = useRef<SignaturePadEngine | null>(null);\n  const report = useRef(onChange);\n  report.current = onChange;\n  const [strokes, setStrokes] = useState(0);\n\n  useEffect(() => {\n    const el = canvas.current;\n    if (!el) return;\n    // the ink is the text color, read off the canvas so a theme change reaches it\n    const pad = new SignaturePadEngine(el, {\n      penColor: getComputedStyle(el).color,\n      minWidth: 0.8,\n      maxWidth: 2.6,\n    });\n    engine.current = pad;\n    const emit = () => {\n      setStrokes(pad.toData().length);\n      report.current?.(pad.isEmpty() ? null : pad.toDataURL(\"image/png\"));\n    };\n    pad.addEventListener(\"beginStroke\", () => {\n      pad.penColor = getComputedStyle(el).color;\n    });\n    pad.addEventListener(\"endStroke\", emit);\n\n    // the canvas draws at the screen's density and keeps its strokes through a resize\n    const fit = () => {\n      const ratio = Math.max(window.devicePixelRatio || 1, 1);\n      const data = pad.toData();\n      el.width = el.offsetWidth * ratio;\n      el.height = el.offsetHeight * ratio;\n      el.getContext(\"2d\")?.scale(ratio, ratio);\n      pad.clear();\n      pad.fromData(data);\n    };\n    fit();\n    const observer = new ResizeObserver(fit);\n    observer.observe(el);\n    return () => {\n      observer.disconnect();\n      pad.off();\n      engine.current = null;\n    };\n  }, []);\n\n  useEffect(() => {\n    const pad = engine.current;\n    if (!pad) return;\n    if (disabled) pad.off();\n    else pad.on();\n  }, [disabled]);\n\n  const change = (data: ReturnType<SignaturePadEngine[\"toData\"]>) => {\n    const pad = engine.current;\n    if (!pad) return;\n    pad.fromData(data);\n    setStrokes(data.length);\n    onChange?.(pad.isEmpty() ? null : pad.toDataURL(\"image/png\"));\n  };\n\n  const button = merge(\n    outline,\n    \"d:f ai:c g:2 h:8 px:3 bw:1 bc:rim bg:raised bs-o:key c:label fs:sm fw:500\",\n    RADIUS.control[shape],\n  );\n  const idle = disabled || strokes === 0;\n\n  return (\n    <div className={merge(\"d:f fd:c g:2 w:100% c:label\", className)}>\n      <div\n        className={merge(\n          \"p:r h:var(--pad) bw:1 bc:rim bg:raised bs-o:key o:h\",\n          RADIUS.popup[shape],\n          disabled ? \"o:60\" : \"\",\n        )}\n        style={{ \"--pad\": `${height}px` } as CSSProperties}\n      >\n        <canvas\n          ref={canvas}\n          role=\"img\"\n          aria-label={ariaLabel}\n          className={merge(\"p:a i:0 w:100% h:100% ta:none c:label\", disabled ? \"c:na\" : \"c:ch\")}\n        />\n        <span aria-hidden className=\"p:a l:6 r:6 b:12 btw:1 bs:d bc:rim pe:none\" />\n        {strokes === 0 && (\n          <span className=\"p:a l:0 r:0 b:4 ta:c c:hint fs:xs pe:none\">\n            {placeholder}\n          </span>\n        )}\n      </div>\n      <div className=\"d:f g:2\">\n        <button\n          type=\"button\"\n          disabled={idle}\n          onClick={() => change(engine.current?.toData().slice(0, -1) ?? [])}\n          className={merge(button, idle ? \"o:50 c:d\" : \"c:p h:bg:well\")}\n        >\n          <IconArrowBackUp aria-hidden className=\"w:4 h:4\" />\n          Undo\n        </button>\n        <button\n          type=\"button\"\n          disabled={idle}\n          onClick={() => change([])}\n          className={merge(button, idle ? \"o:50 c:d\" : \"c:p h:bg:well\")}\n        >\n          Clear\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+		}
+	]
+}

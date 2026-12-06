@@ -1,18 +1,18 @@
 {
-	"name": "yummaui-workspace",
+	"name": "stylecentui-workspace",
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build": "vp run --filter yummaui build",
-		"build:site": "vp run --filter yummaui.com build",
+		"build": "vp run --filter stylecentui build",
+		"build:site": "vp run --filter stylecentui-site build",
 		"check": "vp check",
-		"dev": "vp run --filter yummaui dev",
-		"dev:site": "vp run --filter yummaui.com dev",
+		"dev": "vp run --filter stylecentui dev",
+		"dev:site": "vp run --filter stylecentui-site dev",
 		"lint": "vp check --fix",
 		"test": "vp run -r test"
 	},
 	"devDependencies": {
-		"@yummacss/lint": "^4.13.0",
+		"@stylecent/oxlint": "^1.0.0",
 		"typescript": "^5.9.3",
 		"vite-plus": "catalog:"
 	},

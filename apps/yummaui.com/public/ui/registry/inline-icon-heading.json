@@ -1,0 +1,100 @@
+{
+	"id": "inline-icon-heading",
+	"component": "inline-icon-heading",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A centered heading whose key words each sit in a raised chip with the icon that names them: a pen for written, a camera for filmed, a microphone for recorded.",
+	"props": [
+		{
+			"name": "parts",
+			"type": "none",
+			"typeName": "InlineIconHeadingPart[]",
+			"description": "The heading, in order: plain text, and chips that pair a word with its icon."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "Text size of the whole heading; the chips scale with it."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "The corners of each chip & of the icon tile inside it, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The icons pop in one after another as the heading first renders. Turn it off for a heading that is simply there, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		}
+	],
+	"scene": [
+		{
+			"tag": "div",
+			"className": "w:100% px:4",
+			"children": [
+				{
+					"component": "InlineIconHeading",
+					"props": {
+						"parts": [
+							"Everything you have",
+							{
+								"label": "written",
+								"icon": {
+									"$icon": "IconPencil",
+									"size": "w:calc(.62em) h:calc(.62em)"
+								},
+								"after": ","
+							},
+							{
+								"label": "filmed",
+								"icon": {
+									"$icon": "IconVideo",
+									"size": "w:calc(.62em) h:calc(.62em)"
+								}
+							},
+							"&",
+							{
+								"label": "recorded",
+								"icon": {
+									"$icon": "IconMicrophone",
+									"size": "w:calc(.62em) h:calc(.62em)"
+								},
+								"after": ","
+							},
+							"kept in one folder."
+						]
+					}
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "inline-icon-heading.tsx",
+			"target": "components/ui/inline-icon-heading.tsx",
+			"content": "\"use client\";\n\nimport { IconMicrophone, IconPencil, IconVideo } from \"@tabler/icons-react\";\nimport { Fragment, type ReactNode } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { RADIUS, type Shape, type Size, useAnimated, useShape } from \"./style\";\n\nconst SIZES: Record<Size, string> = {\n  sm: \"fs:xxl\",\n  md: \"fs:3xl\",\n  lg: \"fs:4xl\",\n};\n\n// each icon arrives in turn, so the eye reads the words in order\nconst DELAYS = [\"td:200\", \"td:350\", \"td:500\", \"td:650\", \"td:800\"];\n\n/** A word in a chip, with the icon that names it and any punctuation after it. */\nexport interface InlineIconHeadingChip {\n  label: string;\n  icon: ReactNode;\n  /** Text right after the chip, such as a comma, kept on its line. */\n  after?: string;\n}\n\n/** The heading, in order: plain text between chips. */\nexport type InlineIconHeadingPart = string | InlineIconHeadingChip;\n\nconst ICON = \"w:calc(.62em) h:calc(.62em)\";\n\nconst PARTS: InlineIconHeadingPart[] = [\n  \"Everything you have\",\n  { label: \"written\", icon: <IconPencil className={ICON} />, after: \",\" },\n  { label: \"filmed\", icon: <IconVideo className={ICON} /> },\n  \"&\",\n  { label: \"recorded\", icon: <IconMicrophone className={ICON} />, after: \",\" },\n  \"kept in one folder.\",\n];\n\nexport interface InlineIconHeadingProps {\n  /**\n   * The heading, in order: plain text, and chips that pair a word with its\n   * icon.\n   */\n  parts?: InlineIconHeadingPart[];\n  /** Text size of the whole heading; the chips scale with it. */\n  size?: Size;\n  /**\n   * The corners of each chip & of the icon tile inside it, inherited from the\n   * nearest `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The icons pop in one after another as the heading first renders. Turn it\n   * off for a heading that is simply there, or when the user has asked for\n   * reduced motion. Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\nfunction Chip({\n  icon,\n  index,\n  shape,\n  animated,\n  after,\n  children,\n}: {\n  icon: ReactNode;\n  index: number;\n  shape: Shape;\n  animated: boolean;\n  after?: string;\n  children: ReactNode;\n}) {\n  // the comma after a chip stays on its line\n  return (\n    <span className=\"ws:nw\">\n      <span\n        // the word sets the chip's baseline, so it sits on the heading's line; the tile centers beside it\n        className={`d:if ai:b g:calc(.2em) py:calc(.08em) pl:calc(.1em) pr:calc(.3em) bg:raised bs-o:key bc:rim bw:1 c:label lh:1 ws:nw ${RADIUS.textChip[shape]}`}\n      >\n        <span\n          aria-hidden\n          className={`d:if as:c ai:c jc:c w:calc(1em) h:calc(1em) bg:check bc:edge bw:1 c:on-fill bs-o:key-fill ${RADIUS.textTile[shape]} ${\n            animated\n              ? `tp:ot tdu:500 ttf:out-back @st:s:30 @st:o:0 @st:ro:-20 @prm:tp:none ${DELAYS[index % DELAYS.length]}`\n              : \"\"\n          }`}\n        >\n          {icon}\n        </span>\n        {children}\n      </span>\n      {after}\n    </span>\n  );\n}\n\n/**\n * A centered heading whose key words each sit in a raised chip with the icon\n * that names them: a pen for written, a camera for filmed, a microphone for\n * recorded.\n */\nexport default function InlineIconHeading({\n  parts = PARTS,\n  size = \"md\",\n  shape: shapeProp,\n  animated: animatedProp,\n  className,\n}: InlineIconHeadingProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  let chips = 0;\n  return (\n    <h2\n      className={merge(\n        \"m:0 mx:auto max-w:md ta:c tw:b c:label fw:500 lh:3\",\n        SIZES[size],\n        className,\n      )}\n    >\n      {parts.map((part, index) => {\n        const space = index > 0 ? \" \" : \"\";\n        if (typeof part === \"string\") return `${space}${part}`;\n        const order = chips++;\n        return (\n          // biome-ignore lint/suspicious/noArrayIndexKey: position is the identity here\n          <Fragment key={index}>\n            {space}\n            <Chip\n              icon={part.icon}\n              index={order}\n              shape={shape}\n              animated={animated}\n              after={part.after}\n            >\n              {part.label}\n            </Chip>\n          </Fragment>\n        );\n      })}\n    </h2>\n  );\n}\n"
+		}
+	]
+}

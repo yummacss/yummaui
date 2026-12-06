@@ -1,25 +1,25 @@
 {
-	"name": "yummaui",
-	"version": "0.19.0",
-	"description": "Yumma UI for React.",
+	"name": "stylecentui",
+	"version": "1.0.0",
+	"description": "Stylecent UI for React.",
 	"keywords": [
 		"base-ui",
 		"cli",
 		"components",
-		"yumma-ui",
-		"yummacss"
+		"stylecent",
+		"stylecent-ui"
 	],
-	"homepage": "https://www.yummaui.com",
-	"bugs": "https://github.com/yummacss/yummaui/issues",
+	"homepage": "https://www.stylecentcss.com/ui",
+	"bugs": "https://github.com/stylecent/stylecentui/issues",
 	"license": "MIT",
 	"author": "Renildo Pereira",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/yummacss/yummaui.git",
+		"url": "git+https://github.com/stylecent/stylecentui.git",
 		"directory": "packages/cli"
 	},
 	"bin": {
-		"yummaui": "./dist/cli.mjs"
+		"stylecentui": "./dist/cli.mjs"
 	},
 	"files": [
 		"dist"

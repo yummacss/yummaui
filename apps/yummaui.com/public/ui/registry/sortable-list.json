@@ -1,0 +1,131 @@
+{
+	"id": "sortable-list",
+	"component": "sortable-list",
+	"variant": "base",
+	"kind": "component",
+	"summary": "Rows reordered by dragging, with a pointer, a finger or the keyboard: Space lifts a row, the arrows move it and Space drops it.",
+	"props": [
+		{
+			"name": "defaultItems",
+			"type": "none",
+			"typeName": "SortableListItem[]",
+			"description": "The rows, top to bottom."
+		},
+		{
+			"name": "items",
+			"type": "none",
+			"typeName": "SortableListItem[]",
+			"description": "Controlled order; pair it with `onItemsChange`."
+		},
+		{
+			"name": "onItemsChange",
+			"type": "none",
+			"typeName": "(items: SortableListItem[]) => void",
+			"description": "Called with the new order after a drop."
+		},
+		{
+			"name": "handle",
+			"type": "boolean",
+			"default": true,
+			"description": "Drag by the grip alone, which leaves the rest of the row free for buttons and links. `false` lets the whole row drag."
+		},
+		{
+			"name": "numbered",
+			"type": "boolean",
+			"default": false,
+			"description": "Numbers each row by its place."
+		},
+		{
+			"name": "ariaLabel",
+			"type": "string",
+			"description": "Names the list for screen readers."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the list and its rows, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "SortableList",
+			"className": "w:96 max-w:100%",
+			"props": {
+				"defaultItems": [
+					{
+						"id": "changelog",
+						"label": "Write the changelog",
+						"meta": "5 min"
+					},
+					{
+						"id": "version",
+						"label": "Bump the CLI version",
+						"meta": "1 min"
+					},
+					{
+						"id": "check",
+						"label": "Run the checks",
+						"meta": "2 min"
+					},
+					{
+						"id": "publish",
+						"label": "Publish the release",
+						"meta": "1 min"
+					},
+					{
+						"id": "post",
+						"label": "Post the release image",
+						"meta": "5 min"
+					}
+				],
+				"ariaLabel": "Release checklist",
+				"numbered": true
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@dnd-kit/dom",
+			"version": "0.5.3"
+		},
+		{
+			"name": "@dnd-kit/helpers",
+			"version": "0.5.3"
+		},
+		{
+			"name": "@dnd-kit/react",
+			"version": "0.5.3"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "sortable-list.tsx",
+			"target": "components/ui/sortable-list.tsx",
+			"content": "\"use client\";\n\nimport { move } from \"@dnd-kit/helpers\";\nimport { Feedback } from \"@dnd-kit/dom\";\nimport { DragDropProvider } from \"@dnd-kit/react\";\nimport { useSortable } from \"@dnd-kit/react/sortable\";\nimport { IconGripVertical } from \"@tabler/icons-react\";\nimport type { ReactNode } from \"react\";\nimport { useRef, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, type Shape, spring, useLift, useShape } from \"./style\";\n\n// the rest make room on the movement curve; the drop and each keyboard step spring into place\nconst ROOM = { duration: 250, easing: \"cubic-bezier(0.25, 1, 0.5, 1)\", idle: false };\n\n\nexport interface SortableListItem {\n  /** Stays with the item as it moves; unique within the list. */\n  id: string;\n  /** The item's text. */\n  label: string;\n  /** Quieter text at the row's end, such as a duration. */\n  meta?: string;\n  /** A glyph before the label. */\n  icon?: ReactNode;\n}\n\nexport interface SortableListProps {\n  /** The rows, top to bottom. */\n  defaultItems?: SortableListItem[];\n  /** Controlled order; pair it with `onItemsChange`. */\n  items?: SortableListItem[];\n  /** Called with the new order after a drop. */\n  onItemsChange?: (items: SortableListItem[]) => void;\n  /**\n   * Drag by the grip alone, which leaves the rest of the row free for buttons\n   * and links. `false` lets the whole row drag.\n   */\n  handle?: boolean;\n  /** Numbers each row by its place. */\n  numbered?: boolean;\n  /** Names the list for screen readers. */\n  ariaLabel?: string;\n  /**\n   * Corner radius of the list and its rows, inherited from the nearest\n   * `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\nfunction Row({\n  item,\n  index,\n  handle,\n  numbered,\n  shape,\n  outline,\n}: {\n  item: SortableListItem;\n  index: number;\n  handle: boolean;\n  numbered: boolean;\n  shape: Shape;\n  outline: string;\n}) {\n  const grip = useRef<HTMLButtonElement>(null);\n  const { ref, isDragging } = useSortable({\n    id: item.id,\n    index,\n    handle: handle ? grip : undefined,\n    transition: ROOM,\n  });\n\n  return (\n    <li\n      ref={ref}\n      // without a grip the whole row is what you drag, by pointer or by keyboard\n      tabIndex={handle ? undefined : 0}\n      aria-label={handle ? undefined : `Reorder ${item.label}`}\n      className={merge(\n        handle ? \"\" : outline,\n        \"p:r d:f ai:c g:2 h:11 pr:3 bw:1 bc:rim bg:raised bs-o:key c:label\",\n        RADIUS.inset[shape],\n        handle ? \"pl:1\" : \"pl:3 c:g ta:none\",\n        isDragging ? \"zi:10\" : \"\",\n      )}\n    >\n      {handle && (\n        <button\n          ref={grip}\n          type=\"button\"\n          aria-label={`Reorder ${item.label}`}\n          className={merge(\n            outline,\n            \"d:f ai:c jc:c w:7 h:8 bw:0 bg:transparent c:hint h:c:label ta:none c:g\",\n            RADIUS.item[shape],\n          )}\n        >\n          <IconGripVertical aria-hidden className=\"w:4 h:4\" />\n        </button>\n      )}\n      {numbered && (\n        <span className=\"w:4 c:hint fs:xs ff:m fvn:tn\">{index + 1}</span>\n      )}\n      {item.icon && <span className=\"d:f c:hint\">{item.icon}</span>}\n      <span className=\"f:1 min-w:0 o:h to:e ws:nw\">{item.label}</span>\n      {item.meta && <span className=\"c:hint fs:xs fvn:tn\">{item.meta}</span>}\n    </li>\n  );\n}\n\n/**\n * Rows reordered by dragging, with a pointer, a finger or the keyboard: Space\n * lifts a row, the arrows move it and Space drops it.\n */\nexport default function SortableList({\n  defaultItems = [],\n  items: controlled,\n  onItemsChange,\n  handle = true,\n  numbered = false,\n  ariaLabel,\n  shape: shapeProp,\n  className,\n  focus = true,\n}: SortableListProps) {\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const [own, setOwn] = useState(defaultItems);\n  const items = controlled ?? own;\n  const lift = useLift();\n\n  return (\n    <DragDropProvider\n      plugins={(defaults) => [...defaults, Feedback.configure({ dropAnimation: spring(420, 34), keyboardTransition: spring(520, 30) })]}\n      onDragStart={lift.onDragStart}\n      onDragMove={lift.onDragMove}\n      onDragEnd={(event) => {\n        lift.onDragEnd();\n        if (event.canceled) return;\n        const next = move(items, event);\n        setOwn(next);\n        onItemsChange?.(next);\n      }}\n    >\n      <ul\n        aria-label={ariaLabel}\n        className={merge(\n          \"d:f fd:c g:1 p:1 m:0 lst:none w:100% bw:1 bc:line bg:well bs-o:sunk\",\n          RADIUS.popup[shape],\n          className,\n        )}\n      >\n        {items.map((item, index) => (\n          <Row\n            key={item.id}\n            item={item}\n            index={index}\n            handle={handle}\n            numbered={numbered}\n            shape={shape}\n            outline={outline}\n          />\n        ))}\n      </ul>\n    </DragDropProvider>\n  );\n}\n"
+		}
+	]
+}

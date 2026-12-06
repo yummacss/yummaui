@@ -1,12 +1,8 @@
-export const DEFAULT_REGISTRY = "https://www.yummaui.com/ui/registry";
+export const DEFAULT_REGISTRY = "https://www.stylecentcss.com/ui/registry";
 
-// where the registry lived on yummacss.com; a config that stored it reads as the default
-const LEGACY_REGISTRY =
-	/^https:\/\/(www\.)?yummacss\.com\/ui\/(r|registry)\/?$/;
-
-/** The registry a config names, with an earlier default read as today's. */
+/** The registry a config names, or the default. */
 export function registryUrl(stored: string | undefined): string {
-	return !stored || LEGACY_REGISTRY.test(stored) ? DEFAULT_REGISTRY : stored;
+	return stored || DEFAULT_REGISTRY;
 }
 
 export interface RegistryDependency {

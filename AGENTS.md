@@ -7,12 +7,12 @@
 # Writing
 
 - **PR bodies**: one sentence saying what the PR does, then the checks line.
-  `This PR adds a new **[Knob](link)** Yumma UI component.` No blocks, no
+  `This PR adds a new **[Knob](link)** Stylecent UI component.` No blocks, no
   detail: the diff and the CHANGELOG carry it. No cause, no history, no
-  justification; the why goes in the notes, the private `yummacss/notes` repo.
+  justification; the why goes in the notes, the private `stylecent/notes` repo.
 - **Commit messages**: a subject and a couple of lines. No essays.
 - **CHANGELOG entries**: one line each, saying what was added, changed or
-  fixed, and opening with what shipped it, as Yumma CSS does: `**[cli]**` for
+  fixed, and opening with what shipped it, as Stylecent does: `**[cli]**` for
   what `init` and `add` do, `**[components]**` for the components and blocks.
   The site is not released, so it has no entries. Sections run Added,
   Changed, Removed, Fixed.
@@ -25,15 +25,15 @@
   session footer when it creates a PR. Re-save the body right after creating
   the PR; an edit does not add it back.
 - No em dashes.
-- Never name another framework to explain a Yumma decision.
+- Never name another framework to explain a Stylecent decision.
 
 # Copy
 
 - The prose rules live in `packages/cli/src/copywriting.test.ts` and run over the strings
-  `yummaui` prints. US spelling, no contractions, no em dashes, `cannot` as one
+  `stylecentui` prints. US spelling, no contractions, no em dashes, `cannot` as one
   word, one ellipsis character, never another framework's name, and focus draws an outline
   rather than a ring.
-- The site holds its own copy in `apps/yummaui.com/tests/copywriting.test.ts`,
+- The site holds its own copy in `apps/site/tests/copywriting.test.ts`,
   run over its pages. Each package owns its rules rather than importing them.
 
 # Focus
@@ -51,7 +51,7 @@
 
 # The site
 
-`apps/yummaui.com` is yummaui.com: guides under `/docs`, components under
+`apps/site` is stylecentcss.com/ui: guides under `/docs`, components under
 `/components`. Paths in this part are inside it.
 
 ## Writing for the site
@@ -61,7 +61,7 @@
   Vercel preview, taken from the Vercel bot's comment on the PR, plus
   `/components/<id>`. Never build it from the branch name: a long one is cut
   and hashed in the host. Once merged it is
-  `https://www.yummaui.com/components/<id>`. The same rule applies in chat.
+  `https://www.stylecentcss.com/ui/components/<id>`. The same rule applies in chat.
 - **Docs pages are short.** The description is the lead, so the body opens
   with a heading, a reference table or a hint, never a paragraph. A paragraph
   stays under 30 words. `&` joins words in a list, `and` joins clauses.
@@ -116,7 +116,7 @@ is written.
   `on-fill`, `label`, `hint`, `rim`, `shadow`, `line`, `check`, `on`, `knob`
   and `focus`, each a light and a Graphite pair in `src/utils/roles.mjs`. A
   component names roles only, so dark mode follows `color-scheme` with no
-  class of its own. Role values are `oklch()`, which needs Yumma CSS 4.9.
+  class of its own. Role values are `oklch()`, which needs Stylecent 4.9.
 - Surfaces and controls are `bg:raised bw:1 bc:rim`; fields are
   `bg:field bw:1 bc:rim`. Filled ones are `bg:fill bc:fill c:on-fill`, so the
   border disappears into any accent.
@@ -138,7 +138,7 @@ is written.
   to the row's end in menus. In running text, Kbd draws a
   key 2px deep at the bottom: `btw:1 blw:1 brw:1 bbw:2 bc:rim`.
   `tests/registry.test.ts` holds both.
-- Yumma sorts its rules by name, so `bw:` beats `bbw:` and `bc:` beats `bbc:`.
+- Stylecent sorts its rules by name, so `bw:` beats `bbw:` and `bc:` beats `bbc:`.
   A border that differs by side names every side.
 
 ## Prop order
@@ -194,7 +194,7 @@ is written.
   `f-1 min-h-0`, because a viewport on `h-100%` under a `max-height` parent
   grows to its content and never scrolls.
 - The scrollbar is 12px and square, sits above sticky headers (`zi:20`), and
-  fades with `hovering:` and `scrolling:`, two states in `yummacss.config.mjs`.
+  fades with `hovering:` and `scrolling:`, two states in `stylecent.config.mjs`.
 - Registry icons are Tabler, from `@tabler/icons-react`: filled for objects,
   outline for marks, arrows and operators. A component whose objects lack a
   filled half draws them all outline. `tests/icons.test.ts` holds it.
@@ -203,9 +203,9 @@ is written.
 
 ## Motion
 
-- The registry animates with Yumma classes and ships no CSS of its own.
+- The registry animates with Stylecent classes and ships no CSS of its own.
   `opening:` and `closing:` for what Base UI marks, `@st:` for an element
   that is inserted or re-keyed, `an:` for a loop, and `@prm:` to stop each.
-- Every state and keyframe a component uses is one the Yumma UI installation
+- Every state and keyframe a component uses is one the Stylecent UI installation
   page tells people to add. `tests/motion.test.ts` holds the page, the site
   config and the registry to the same names.

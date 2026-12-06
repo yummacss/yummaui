@@ -1,0 +1,139 @@
+{
+	"id": "empty-state",
+	"component": "empty-state",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A placeholder for an empty list, with an optional badge icon and up to two actions.",
+	"props": [
+		{
+			"name": "icon",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "The glyph in the badge. No badge renders without one.",
+			"example": {
+				"$icon": "IconFolder",
+				"size": "w:6 h:6 c:label"
+			}
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"example": "This folder is empty",
+			"description": "The heading."
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"example": "Drop files here, or start a new document. Everything you add syncs to your other devices.",
+			"description": "A line under the title."
+		},
+		{
+			"name": "primaryLabel",
+			"type": "string",
+			"example": "New document",
+			"description": "The filled button. Omit it for a state with nothing to do."
+		},
+		{
+			"name": "primaryIcon",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "A glyph before the primary label.",
+			"example": {
+				"$icon": "IconPlus",
+				"size": "w:4 h:4"
+			}
+		},
+		{
+			"name": "onPrimary",
+			"type": "none",
+			"typeName": "() => void",
+			"description": "Called when the primary button is pressed."
+		},
+		{
+			"name": "secondaryLabel",
+			"type": "string",
+			"example": "Upload",
+			"description": "The outlined button beside the primary one."
+		},
+		{
+			"name": "secondaryIcon",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "A glyph before the secondary action's label.",
+			"example": {
+				"$icon": "IconCloud",
+				"size": "w:4 h:4"
+			}
+		},
+		{
+			"name": "onSecondary",
+			"type": "none",
+			"typeName": "() => void",
+			"description": "Called when the secondary button is pressed."
+		},
+		{
+			"name": "iconVariant",
+			"type": "enum",
+			"values": ["accent", "neutral"],
+			"default": "accent",
+			"description": "`accent` for an invitation to act, `neutral` for a plain absence: nothing found, nothing to do."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the buttons, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "EmptyState",
+			"props": {
+				"icon": {
+					"$icon": "IconFolder",
+					"size": "w:6 h:6 c:label"
+				},
+				"title": "This folder is empty",
+				"description": "Drop files here, or start a new document. Everything you add syncs to your other devices.",
+				"primaryLabel": "New document",
+				"primaryIcon": {
+					"$icon": "IconPlus",
+					"size": "w:4 h:4"
+				},
+				"secondaryLabel": "Upload",
+				"secondaryIcon": {
+					"$icon": "IconCloud",
+					"size": "w:4 h:4"
+				}
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["button", "style"],
+	"files": [
+		{
+			"path": "empty-state.tsx",
+			"target": "components/ui/empty-state.tsx",
+			"content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport Button from \"./button\";\nimport { useShape, type Shape } from \"./style\";\n\ntype IconVariant = \"accent\" | \"neutral\";\nconst ICON_VARIANTS: Record<IconVariant, string> = {\n  accent: \"c:label\",\n  neutral: \"c:hint\",\n};\n\nexport interface EmptyStateProps {\n  /** The glyph in the badge. No badge renders without one. */\n  icon?: ReactNode;\n  /**\n   * `accent` for an invitation to act, `neutral` for a plain absence: nothing\n   * found, nothing to do.\n   */\n  iconVariant?: IconVariant;\n  /** The heading. */\n  title: string;\n  /** A line under the title. */\n  description?: string;\n  /** Corner radius of the buttons, inherited from the nearest `Provider`. */\n  shape?: Shape;\n  /** The filled button. Omit it for a state with nothing to do. */\n  primaryLabel?: string;\n  /** A glyph before the primary label. */\n  primaryIcon?: ReactNode;\n  /** Called when the primary button is pressed. */\n  onPrimary?: () => void;\n  /** The outlined button beside the primary one. */\n  secondaryLabel?: string;\n  /** A glyph before the secondary action's label. */\n  secondaryIcon?: ReactNode;\n  /** Called when the secondary button is pressed. */\n  onSecondary?: () => void;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n  /**\n   * The focus outline: `true` draws it, `false` removes it and the danger,\n   * error & success tints, and Yumma CSS utilities restyle it on every\n   * focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n}\n\n/**\n * A placeholder for an empty list, with an optional badge icon and up to two\n * actions.\n */\nexport default function EmptyStateBase({\n  icon,\n  iconVariant = \"accent\",\n  title,\n  description,\n  primaryLabel,\n  primaryIcon,\n  secondaryIcon,\n  onPrimary,\n  secondaryLabel,\n  onSecondary,\n  shape: shapeProp,\n  className,\n  focus = true,\n}: EmptyStateProps) {\n  const shape = useShape(shapeProp);\n  const hasActions = Boolean(primaryLabel || secondaryLabel);\n\n  const gap = icon || hasActions ? \"g:4\" : \"g:1\";\n\n  const rootClasses = merge(\"d:f fd:c ai:c jc:c p:8\", gap, className);\n\n  const badgeClasses = [\n    \"d:f ai:c jc:c\",\n    ICON_VARIANTS[iconVariant],\n  ]\n    .filter(Boolean)\n    .join(\" \");\n\n  return (\n    <div className={rootClasses}>\n      {icon && <div className={badgeClasses}>{icon}</div>}\n\n      <div className=\"d:f fd:c ai:c g:1 ta:c\">\n        <span className=\"c:label fs:md fw:500\">{title}</span>\n        {description && <span className=\"c:hint fs:sm\">{description}</span>}\n      </div>\n\n      {hasActions && (\n        <div className=\"d:f g:3\">\n          {secondaryLabel && (\n            <Button\n              variant=\"secondary\"\n              icon={secondaryIcon}\n              shape={shape}\n              focus={focus}\n              onClick={onSecondary}\n            >\n              {secondaryLabel}\n            </Button>\n          )}\n          {primaryLabel && (\n            <Button\n              icon={primaryIcon}\n              shape={shape}\n              focus={focus}\n              onClick={onPrimary}\n            >\n              {primaryLabel}\n            </Button>\n          )}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+		}
+	]
+}

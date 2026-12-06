@@ -1,0 +1,119 @@
+{
+	"id": "message",
+	"component": "message",
+	"variant": "base",
+	"kind": "component",
+	"summary": "One turn of a conversation: the person's in a raised bubble on the right, the assistant's as text on the left with Copy, Retry and a thumbs up.",
+	"props": [
+		{
+			"name": "from",
+			"type": "enum",
+			"values": ["user", "assistant"],
+			"default": "assistant",
+			"description": "Who wrote it: the person's turn sits on the right in a raised bubble, the assistant's on the left as plain text."
+		},
+		{
+			"name": "children",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "The message."
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"description": "A name over an assistant's message."
+		},
+		{
+			"name": "avatar",
+			"type": "none",
+			"typeName": "ReactNode",
+			"description": "A small mark beside the name, such as the model's."
+		},
+		{
+			"name": "copyText",
+			"type": "string",
+			"description": "The text Copy puts on the clipboard. Without it there is no Copy."
+		},
+		{
+			"name": "onRetry",
+			"type": "none",
+			"typeName": "() => void",
+			"description": "Adds Retry under an assistant's message."
+		},
+		{
+			"name": "onFeedback",
+			"type": "none",
+			"typeName": "(good: boolean) => void",
+			"description": "Adds a thumbs up under an assistant's message, called with its new state."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius of the bubble and the action buttons, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"tag": "div",
+			"className": "d:f fd:c g:5 w:160 max-w:100%",
+			"children": [
+				{
+					"component": "Message",
+					"props": {
+						"from": "user"
+					},
+					"children": [
+						{
+							"text": "Which folders take the most space?"
+						}
+					]
+				},
+				{
+					"component": "Message",
+					"props": {
+						"name": "Assistant",
+						"copyText": "Photos holds 41 GB, most of it in 2024/Summer. Videos comes next at 18 GB."
+					},
+					"children": [
+						{
+							"text": "Photos holds 41 GB, most of it in 2024/Summer. Videos comes next at 18 GB."
+						}
+					]
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["button", "style"],
+	"files": [
+		{
+			"path": "message.tsx",
+			"target": "components/ui/message.tsx",
+			"content": "\"use client\";\n\nimport { IconCheck, IconCopy, IconRefresh, IconThumbUp } from \"@tabler/icons-react\";\nimport type { ReactNode } from \"react\";\nimport { useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport Button from \"./button\";\nimport { RADIUS, type Shape, Swap, useShape } from \"./style\";\n\nexport interface MessageProps {\n  /**\n   * Who wrote it: the person's turn sits on the right in a raised bubble, the\n   * assistant's on the left as plain text.\n   */\n  from?: \"user\" | \"assistant\";\n  /** The message. */\n  children: ReactNode;\n  /** A name over an assistant's message. */\n  name?: string;\n  /** A small mark beside the name, such as the model's. */\n  avatar?: ReactNode;\n  /** The text Copy puts on the clipboard. Without it there is no Copy. */\n  copyText?: string;\n  /** Adds Retry under an assistant's message. */\n  onRetry?: () => void;\n  /**\n   * Adds a thumbs up under an assistant's message, called with its new state.\n   */\n  onFeedback?: (good: boolean) => void;\n  /**\n   * Corner radius of the bubble and the action buttons, inherited from the\n   * nearest `Provider`.\n   */\n  shape?: Shape;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * One turn of a conversation: the person's in a raised bubble on the right, the\n * assistant's as text on the left with Copy, Retry and a thumbs up.\n */\nexport default function Message({\n  from = \"assistant\",\n  children,\n  name,\n  avatar,\n  copyText,\n  onRetry,\n  onFeedback,\n  shape: shapeProp,\n  className,\n  focus = true,\n}: MessageProps) {\n  const shape = useShape(shapeProp);\n  const [copied, setCopied] = useState(false);\n  const [good, setGood] = useState(false);\n\n  if (from === \"user\") {\n    return (\n      <div className={merge(\"d:f jc:fe w:100%\", className)}>\n        <div className={merge(\"max-w:80% px:3 py:2 bw:1 bc:rim bg:raised bs-o:key c:label lh:4 ow:bw\", RADIUS.bubble[shape])}>\n          {children}\n        </div>\n      </div>\n    );\n  }\n\n  const actions = copyText !== undefined || onRetry || onFeedback;\n\n  return (\n    <div className={merge(\"d:f fd:c g:2 w:100% c:label\", className)}>\n      {(name || avatar) && (\n        <span className=\"d:f ai:c g:2 c:hint fs:xs\">\n          {avatar}\n          {name}\n        </span>\n      )}\n      <div className=\"lh:5 ow:bw\">{children}</div>\n      {actions && (\n        <div role=\"toolbar\" aria-label=\"Message actions\" className=\"d:f g:1\">\n          {copyText !== undefined && (\n            <Button\n              variant=\"ghost\"\n              size=\"sm\"\n              iconOnly\n              aria-label={copied ? \"Copied\" : \"Copy\"}\n              icon={<Swap swapped={copied} from={<IconCopy className=\"w:4 h:4\" />} to={<IconCheck className=\"w:4 h:4\" />} />}\n              onClick={() => {\n                void navigator.clipboard?.writeText(copyText).then(() => {\n                  setCopied(true);\n                  setTimeout(() => setCopied(false), 1500);\n                });\n              }}\n              shape={shape}\n              focus={focus}\n            />\n          )}\n          {onRetry && (\n            <Button variant=\"ghost\" size=\"sm\" iconOnly aria-label=\"Retry\" icon={<IconRefresh className=\"w:4 h:4\" />} onClick={onRetry} shape={shape} focus={focus} />\n          )}\n          {onFeedback && (\n            <Button\n              variant={good ? \"subtle\" : \"ghost\"}\n              size=\"sm\"\n              iconOnly\n              aria-label=\"Good answer\"\n              icon={<IconThumbUp className=\"w:4 h:4\" />}\n              onClick={() => {\n                setGood(!good);\n                onFeedback(!good);\n              }}\n              shape={shape}\n              focus={focus}\n            />\n          )}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+		}
+	]
+}

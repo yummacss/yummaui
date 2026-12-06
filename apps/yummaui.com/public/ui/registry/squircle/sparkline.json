@@ -1,0 +1,81 @@
+{
+	"id": "sparkline",
+	"component": "sparkline",
+	"variant": "base",
+	"kind": "component",
+	"summary": "A small trend line in the fill color, with no axes.",
+	"props": [
+		{
+			"name": "values",
+			"type": "none",
+			"typeName": "number[]",
+			"description": "The values, oldest first."
+		},
+		{
+			"name": "ariaLabel",
+			"type": "string",
+			"description": "What the line shows, for screen readers, such as \"Revenue, rising\"."
+		},
+		{
+			"name": "width",
+			"type": "number",
+			"description": "The drawing's width in pixels. Without it, the line fills its container."
+		},
+		{
+			"name": "height",
+			"type": "number",
+			"default": 32,
+			"description": "The drawing's height in pixels."
+		},
+		{
+			"name": "dot",
+			"type": "boolean",
+			"default": true,
+			"description": "A dot on the latest value."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		}
+	],
+	"scene": [
+		{
+			"tag": "div",
+			"className": "d:f ai:c g:3 fs:sm",
+			"children": [
+				{
+					"text": "api",
+					"className": "c:hint ff:m w:16"
+				},
+				{
+					"component": "Sparkline",
+					"props": {
+						"ariaLabel": "API response time, rising",
+						"values": [120, 118, 130, 125, 140, 138, 150, 142],
+						"width": 160
+					}
+				},
+				{
+					"text": "142 ms",
+					"className": "fvn:tn"
+				}
+			]
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": [],
+	"files": [
+		{
+			"path": "sparkline.tsx",
+			"target": "components/ui/sparkline.tsx",
+			"content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport { merge } from \"yummacss/merge\";\n\nexport interface SparklineProps {\n  /** The values, oldest first. */\n  values: number[];\n  /** What the line shows, for screen readers, such as \"Revenue, rising\". */\n  ariaLabel: string;\n  /**\n   * The drawing's width in pixels. Without it, the line fills its container.\n   */\n  width?: number;\n  /** The drawing's height in pixels. */\n  height?: number;\n  /** A dot on the latest value. */\n  dot?: boolean;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/** A small trend line in the fill color, with no axes. */\nexport default function Sparkline({\n  values,\n  ariaLabel,\n  width: fixed,\n  height = 32,\n  dot = true,\n  className,\n}: SparklineProps) {\n  const box = useRef<HTMLSpanElement>(null);\n  const [measured, setMeasured] = useState(0);\n\n  useEffect(() => {\n    const el = box.current;\n    if (fixed !== undefined || !el) return;\n    const observer = new ResizeObserver(([entry]) => setMeasured(entry.contentRect.width));\n    observer.observe(el);\n    return () => observer.disconnect();\n  }, [fixed]);\n\n  const width = fixed ?? measured;\n  const pad = dot ? 4 : 2;\n  const min = Math.min(...values);\n  const max = Math.max(...values);\n  const x = (index: number) =>\n    pad + (values.length > 1 ? (index * (width - pad * 2)) / (values.length - 1) : 0);\n  const y = (value: number) =>\n    height - pad - (max === min ? 0.5 : (value - min) / (max - min)) * (height - pad * 2);\n  const d = values.map((value, index) => `${index ? \"L\" : \"M\"}${x(index)},${y(value)}`).join(\"\");\n\n  return (\n    <span\n      ref={box}\n      role=\"img\"\n      aria-label={ariaLabel}\n      className={merge(\"d:b h:var(--spark-h) c:label\", fixed === undefined ? \"w:100%\" : \"w:var(--spark-w)\", className)}\n      style={{ \"--spark-h\": `${height}px`, \"--spark-w\": fixed === undefined ? undefined : `${fixed}px` } as CSSProperties}\n    >\n      {width > 0 && (\n        <svg aria-hidden width={width} height={height} className=\"d:b o:v c:fill\">\n          <path d={d} fill=\"none\" stroke=\"currentColor\" strokeWidth={2} strokeLinejoin=\"round\" strokeLinecap=\"round\" />\n          {dot && values.length > 0 && (\n            <circle cx={x(values.length - 1)} cy={y(values[values.length - 1])} r={3} fill=\"currentColor\" />\n          )}\n        </svg>\n      )}\n    </span>\n  );\n}\n"
+		}
+	]
+}

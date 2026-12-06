@@ -1,0 +1,121 @@
+{
+	"id": "copy-button",
+	"component": "copy-button",
+	"variant": "base",
+	"kind": "component",
+	"summary": "Puts text on the clipboard and says so in place: the icon turns to a check and the word rolls to \"Copied\".",
+	"props": [
+		{
+			"name": "value",
+			"type": "string",
+			"example": "~/Documents/Reading list.md",
+			"description": "The text a press puts on the clipboard."
+		},
+		{
+			"name": "copyLabel",
+			"type": "string",
+			"default": "Copy",
+			"description": "What the button says, and its name to screen readers when `iconOnly`."
+		},
+		{
+			"name": "copiedLabel",
+			"type": "string",
+			"default": "Copied",
+			"description": "What the button says once the text is on the clipboard."
+		},
+		{
+			"name": "failedLabel",
+			"type": "string",
+			"default": "Cannot copy",
+			"description": "What the button says when the browser will not copy."
+		},
+		{
+			"name": "iconOnly",
+			"type": "boolean",
+			"default": false,
+			"description": "Draws the icon alone, keeping `copyLabel` as the accessible name."
+		},
+		{
+			"name": "field",
+			"type": "boolean",
+			"default": false,
+			"description": "Shows `value` in a sunk field with the button at its end. When the browser will not copy, the text is selected, so the keyboard can."
+		},
+		{
+			"name": "onCopy",
+			"type": "none",
+			"typeName": "(value: string) => void",
+			"description": "Called with `value` once it is on the clipboard."
+		},
+		{
+			"name": "size",
+			"type": "enum",
+			"values": ["sm", "md", "lg"],
+			"default": "md",
+			"description": "Height, padding and text size."
+		},
+		{
+			"name": "shape",
+			"type": "enum",
+			"values": ["none", "rounded", "pill"],
+			"default": "rounded",
+			"description": "Corner radius, inherited from the nearest `Provider`."
+		},
+		{
+			"name": "disabled",
+			"type": "boolean",
+			"default": false,
+			"description": "Blocks copying and dims the button."
+		},
+		{
+			"name": "animated",
+			"type": "boolean",
+			"default": true,
+			"description": "The icon crossing over, the word rolling and a shake on a refusal. Reduced motion turns them off. Inherits the nearest `Provider`."
+		},
+		{
+			"name": "className",
+			"type": "string",
+			"description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+		},
+		{
+			"name": "focus",
+			"type": "boolean",
+			"typeName": "boolean | string",
+			"default": true,
+			"description": "The focus outline: `true` draws it, `false` removes it, and Yumma CSS utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+		}
+	],
+	"scene": [
+		{
+			"component": "CopyButton",
+			"props": {
+				"value": "~/Documents/Reading list.md",
+				"copyLabel": "Copy path"
+			}
+		}
+	],
+	"useClient": true,
+	"dependencies": [
+		{
+			"name": "@base-ui/react",
+			"version": "^1.9.0"
+		},
+		{
+			"name": "@tabler/icons-react",
+			"version": "^3.50.0"
+		},
+		{
+			"name": "yummacss",
+			"version": "^4.13.0"
+		}
+	],
+	"registryDeps": ["style"],
+	"files": [
+		{
+			"path": "copy-button.tsx",
+			"target": "components/ui/copy-button.tsx",
+			"content": "\"use client\";\n\nimport { Button } from \"@base-ui/react/button\";\nimport { IconCheck, IconCopy, IconX } from \"@tabler/icons-react\";\nimport { useEffect, useLayoutEffect, useRef, useState } from \"react\";\nimport { merge } from \"yummacss/merge\";\nimport { FOCUS, RADIUS, shake, type Shape, type Size, spring, useAnimated, useShape } from \"./style\";\n\ntype State = \"idle\" | \"copied\" | \"failed\";\n\nconst SIZES: Record<Size, string> = {\n  sm: \"h:8 px:3 fs:xs\",\n  md: \"h:9 px:4 fs:sm\",\n  lg: \"h:11 px:5 fs:md\",\n};\n\nconst ICON_ONLY: Record<Size, string> = {\n  sm: \"w:8 h:8\",\n  md: \"w:9 h:9\",\n  lg: \"w:11 h:11\",\n};\n\nconst COLOR: Record<State, string> = {\n  idle: \"c:label\",\n  copied: \"c:green-7\",\n  failed: \"c:red-7\",\n};\n\nconst ICON = \"w:4 h:4\";\n\n// the copy of last resort, for a page the clipboard API refuses\nfunction copyBySelection(text: string, doc: Document) {\n  const area = doc.createElement(\"textarea\");\n  area.value = text;\n  area.setAttribute(\"readonly\", \"\");\n  area.style.cssText = \"position:fixed;top:0;left:0;opacity:0;pointer-events:none\";\n  doc.body.append(area);\n  area.select();\n  let done = false;\n  try {\n    done = doc.execCommand(\"copy\");\n  } catch {\n    done = false;\n  }\n  area.remove();\n  return done;\n}\n\nexport interface CopyButtonProps {\n  /** The text a press puts on the clipboard. */\n  value: string;\n  /** What the button says, and its name to screen readers when `iconOnly`. */\n  copyLabel?: string;\n  /** What the button says once the text is on the clipboard. */\n  copiedLabel?: string;\n  /** What the button says when the browser will not copy. */\n  failedLabel?: string;\n  /** Draws the icon alone, keeping `copyLabel` as the accessible name. */\n  iconOnly?: boolean;\n  /**\n   * Shows `value` in a sunk field with the button at its end. When the browser\n   * will not copy, the text is selected, so the keyboard can.\n   */\n  field?: boolean;\n  /** Called with `value` once it is on the clipboard. */\n  onCopy?: (value: string) => void;\n  /** Height, padding and text size. */\n  size?: Size;\n  /** Corner radius, inherited from the nearest `Provider`. */\n  shape?: Shape;\n  /** Blocks copying and dims the button. */\n  disabled?: boolean;\n  /**\n   * The icon crossing over, the word rolling and a shake on a refusal. Reduced\n   * motion turns them off. Inherits the nearest `Provider`.\n   */\n  animated?: boolean;\n  /**\n   * The focus outline: `true` draws it, `false` removes it, and Yumma CSS\n   * utilities restyle it on every focusable part; removing it fails WCAG 2.4.7.\n   */\n  focus?: boolean | string;\n  /**\n   * Extra classes, folded in last by `merge`, so they replace the component's\n   * own class for the same utility.\n   */\n  className?: string;\n}\n\n/**\n * Puts text on the clipboard and says so in place: the icon turns to a check\n * and the word rolls to \"Copied\".\n */\nexport default function CopyButton({\n  value,\n  copyLabel = \"Copy\",\n  copiedLabel = \"Copied\",\n  failedLabel = \"Cannot copy\",\n  iconOnly = false,\n  field = false,\n  onCopy,\n  size = \"md\",\n  shape: shapeProp,\n  disabled = false,\n  animated: animatedProp,\n  focus = true,\n  className,\n}: CopyButtonProps) {\n  const animated = useAnimated(animatedProp);\n  const shape = useShape(shapeProp);\n  const outline = focus ? merge(FOCUS, focus === true ? \"\" : focus) : \"\";\n  const [state, setState] = useState<State>(\"idle\");\n  const button = useRef<HTMLButtonElement>(null);\n  const text = useRef<HTMLSpanElement>(null);\n  const words = useRef<HTMLSpanElement>(null);\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);\n  const last = useRef<State>(\"idle\");\n\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  // the word leaving rolls up and out as the next one rolls in from below\n  useLayoutEffect(() => {\n    const box = words.current;\n    const was = last.current;\n    last.current = state;\n    if (!box || was === state || !animated) return;\n    const view = box.ownerDocument.defaultView ?? window;\n    if (view.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    const timing = spring(420, 30);\n    box.querySelector(`[data-word=\"${was}\"]`)?.animate(\n      [{ transform: \"translateY(0)\", opacity: 1 }, { transform: \"translateY(-100%)\", opacity: 0 }],\n      { ...timing, duration: 200, easing: \"ease-in\" },\n    );\n    box.querySelector(`[data-word=\"${state}\"]`)?.animate(\n      [{ transform: \"translateY(100%)\", opacity: 0 }, { transform: \"translateY(0)\", opacity: 1 }],\n      timing,\n    );\n  }, [state, animated]);\n\n  const settle = (next: State) => {\n    setState(next);\n    clearTimeout(timer.current);\n    timer.current = setTimeout(() => setState(\"idle\"), 2000);\n  };\n\n  const copy = async () => {\n    const doc = button.current?.ownerDocument ?? document;\n    let done = false;\n    try {\n      await navigator.clipboard.writeText(value);\n      done = true;\n    } catch {\n      done = copyBySelection(value, doc);\n    }\n    if (done) {\n      settle(\"copied\");\n      onCopy?.(value);\n      return;\n    }\n    settle(\"failed\");\n    if (animated) shake(button.current);\n    // the text selected, so the keyboard's own copy still works\n    if (field && text.current) {\n      const range = doc.createRange();\n      range.selectNodeContents(text.current);\n      const selection = doc.getSelection();\n      selection?.removeAllRanges();\n      selection?.addRange(range);\n    }\n  };\n\n  const labels: Record<State, string> = { idle: copyLabel, copied: copiedLabel, failed: failedLabel };\n  const glyph = {\n    idle: <IconCopy className={ICON} />,\n    copied: <IconCheck className={ICON} />,\n    failed: <IconX className={ICON} />,\n  };\n  const piece = merge(\"d:f\", animated && \"tp:a tdu:200 ttf:out-quart @prm:tp:o\");\n\n  const control = (\n    <Button\n      ref={button}\n      onClick={copy}\n      disabled={disabled}\n      aria-label={iconOnly ? labels[state] : undefined}\n      className={merge(\n        outline,\n        \"p:r d:if fs:0 ai:c jc:c g:2 bw:1 bg:raised bs-o:key bc:rim fw:500 us:none\",\n        \"tdu:150 ttf:out-quart a:s:96 @prm:a:s:100\",\n        disabled ? \"o:60 c:na\" : \"c:p h:bg:well\",\n        COLOR[state],\n        iconOnly ? ICON_ONLY[size] : SIZES[size],\n        // in a field the key sits inside its 1px border and 4px padding, so its corner is the field's less 5px\n        field ? RADIUS.controlInset[shape] : RADIUS.control[shape],\n        !field && className,\n      )}\n    >\n      {/* three icons in one place, crossing over as the state turns */}\n      <span aria-hidden className=\"d:g pi:c\">\n        {(Object.keys(glyph) as State[]).map((key) => (\n          <span\n            key={key}\n            className={merge(piece, key === state ? \"o:100 s:100 fb:0\" : \"o:0 s:25 fb:4\")}\n            style={{ gridArea: \"1 / 1\" }}\n          >\n            {glyph[key]}\n          </span>\n        ))}\n      </span>\n      {!iconOnly && (\n        // every word in one cell, so the button keeps the width of the longest\n        <span ref={words} aria-hidden className=\"d:g o:h ws:nw\">\n          {(Object.keys(labels) as State[]).map((key) => (\n            <span key={key} data-word={key} className={key === state ? \"o:100\" : \"o:0\"} style={{ gridArea: \"1 / 1\" }}>\n              {labels[key]}\n            </span>\n          ))}\n        </span>\n      )}\n      {!iconOnly && <span className=\"p:a w:px h:px o:h ws:nw\">{copyLabel}</span>}\n    </Button>\n  );\n\n  const status = (\n    <span aria-live=\"polite\" className=\"p:a w:px h:px o:h\">\n      {state === \"copied\" ? copiedLabel : state === \"failed\" ? failedLabel : \"\"}\n    </span>\n  );\n\n  if (!field) {\n    return (\n      <>\n        {control}\n        {status}\n      </>\n    );\n  }\n\n  return (\n    <div\n      className={merge(\n        \"d:f ai:c g:2 min-w:0 py:1 pr:1 pl:3 bw:1 bc:rim bg:field bs-o:sunk\",\n        RADIUS.control[shape],\n        className,\n      )}\n    >\n      <span ref={text} className=\"f:1 min-w:0 ff:m fs:sm c:label ws:nw o:h to:e\">\n        {value}\n      </span>\n      {control}\n      {status}\n    </div>\n  );\n}\n"
+		}
+	]
+}

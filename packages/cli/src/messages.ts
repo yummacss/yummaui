@@ -1,11 +1,5 @@
-// every sentence yummaui prints, grouped by command; copywriting.test.ts checks them
-import {
-	CONFIG_FILE,
-	DOCS,
-	LEGACY_CONFIG_FILE,
-	MARKER,
-	UI_DOCS,
-} from "./project";
+// every sentence stylecentui prints, grouped by command; copywriting.test.ts checks them
+import { CONFIG_FILE, DOCS, MARKER, UI_DOCS } from "./project";
 import { c, plural } from "./ui";
 
 export const m = {
@@ -20,12 +14,12 @@ export const m = {
 			`  ${c.accent(name.padEnd(24))}${text}`;
 
 		return `
-${c.bold("yummaui")} ${c.dim(`v${version}`)}  Copies Yumma UI components into your project.
+${c.bold("stylecentui")} ${c.dim(`v${version}`)}  Copies Stylecent UI components into your project.
 
 ${c.bold("Usage")}  ${run} <command> [options]
 
 ${c.bold("Commands")}
-${row("init", `Write ${CONFIG_FILE} and set up Yumma CSS`)}
+${row("init", `Write ${CONFIG_FILE} and set up Stylecent`)}
 ${row("add [components]", "Copy components in, or pick from a list")}
 ${row("list", "Show every component")}
 ${row("prune", "Find components nothing uses")}
@@ -49,7 +43,6 @@ ${c.bold("Examples")}
 		missing: "No package.json found. Run this inside a project.",
 		noConfig: (run: string) =>
 			`No ${CONFIG_FILE} found. Run ${c.accent(`${run} init`)} first.`,
-		moved: `Moved ${LEGACY_CONFIG_FILE} to ${CONFIG_FILE}`,
 	},
 
 	registry: {
@@ -95,15 +88,15 @@ ${c.bold("Examples")}
 	},
 
 	setup: {
-		ask: "Yumma CSS is not set up here. Set it up now?",
+		ask: "Stylecent is not set up here. Set it up now?",
 		unstyled: () =>
-			`Yumma CSS is not set up here, so components render unstyled\n${c.accent(DOCS)}`,
+			`Stylecent is not set up here, so components render unstyled\n${c.accent(DOCS)}`,
 		declined: () => `Components render unstyled until it is\n${c.accent(DOCS)}`,
 		docs: () => c.accent(DOCS),
 		registered: (file: string, plugin: string) => `${file} registers ${plugin}`,
 		marked: (file: string) => `${file} starts with ${MARKER}`,
-		noVite: "Add yummacss() from @yummacss/vite to your Vite plugins",
-		noBuild: "Add @yummacss/vite or @yummacss/postcss to your build",
+		noVite: "Add stylecent() from @stylecent/vite to your Vite plugins",
+		noBuild: "Add @stylecent/vite or @stylecent/postcss to your build",
 		noStylesheet: `Add ${MARKER} to the stylesheet your app loads`,
 		failed: (file: string) =>
 			`Could not change ${file}. The docs have the line to add.`,
@@ -117,7 +110,7 @@ ${c.bold("Examples")}
 
 	list: {
 		next: (run: string) =>
-			`${c.accent(`${run} add <component>`)}  ${c.dim("yummaui.com")}`,
+			`${c.accent(`${run} add <component>`)}  ${c.dim("stylecentcss.com/ui")}`,
 	},
 
 	prune: {
