@@ -91,49 +91,49 @@
             "id": "opus",
             "name": "Claude Opus 5.5",
             "description": "Most capable, for hard work",
-            "logo": "/demo/logos/claude.svg",
+            "logo": "/ui/demo/logos/claude.svg",
             "provider": "Anthropic"
           },
           {
             "id": "sonnet",
             "name": "Claude Sonnet 5.5",
             "description": "Fast and capable",
-            "logo": "/demo/logos/claude.svg",
+            "logo": "/ui/demo/logos/claude.svg",
             "provider": "Anthropic"
           },
           {
             "id": "haiku",
             "name": "Claude Haiku 5.5",
             "description": "Quickest, for light tasks",
-            "logo": "/demo/logos/claude.svg",
+            "logo": "/ui/demo/logos/claude.svg",
             "provider": "Anthropic"
           },
           {
             "id": "gpt",
             "name": "GPT-5",
             "description": "General purpose",
-            "logo": "/demo/logos/openai.svg",
+            "logo": "/ui/demo/logos/openai.svg",
             "provider": "OpenAI"
           },
           {
             "id": "gemini",
             "name": "Gemini 2.5 Pro",
             "description": "Long documents",
-            "logo": "/demo/logos/gemini.svg",
+            "logo": "/ui/demo/logos/gemini.svg",
             "provider": "Google"
           },
           {
             "id": "deepseek",
             "name": "DeepSeek V3",
             "description": "Open weights",
-            "logo": "/demo/logos/deepseek.svg",
+            "logo": "/ui/demo/logos/deepseek.svg",
             "provider": "DeepSeek"
           },
           {
             "id": "mistral",
             "name": "Mistral Large",
             "description": "Open weights",
-            "logo": "/demo/logos/mistral.svg",
+            "logo": "/ui/demo/logos/mistral.svg",
             "provider": "Mistral"
           }
         ]

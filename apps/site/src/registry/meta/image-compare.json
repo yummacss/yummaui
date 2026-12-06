@@ -69,8 +69,8 @@
       "component": "ImageCompare",
       "className": "w:140 max-w:100%",
       "props": {
-        "before": "/demo/landscape-5-gray.svg",
-        "after": "/demo/landscape-5.svg",
+        "before": "/ui/demo/landscape-5-gray.svg",
+        "after": "/ui/demo/landscape-5.svg",
         "alt": "Hills at noon"
       }
     }

@@ -12,9 +12,6 @@ export default defineConfig({
 			accent: { light: "#24222a", dark: "#e6e5ea" },
 			// the primary key: charcoal, a light key in the dark like the components' own
 			brand: { light: "#24222a", dark: "#e6e5ea" },
-			// the logo's two squares
-			"mark-back": { light: "#c9c6d2", dark: "#4a4852" },
-			"mark-front": { light: "#24222a", dark: "#e6e5ea" },
 			border: { light: "oklch(0.905 0.006 286)", dark: "oklch(0.3 0.008 290)" },
 			code: { light: "#3a3a3f", dark: "#d0d0d5" },
 			ink: { light: "#14171f", dark: "#ffffff" },

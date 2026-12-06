@@ -9,10 +9,10 @@ const IMAGE = {
 
 /** The site's cover, in the reader's colour scheme. */
 export default function Cover() {
-	const dark = getImageProps({ ...IMAGE, src: "/og-dark.png" }).props.srcSet;
+	const dark = getImageProps({ ...IMAGE, src: "/ui/og-dark.png" }).props.srcSet;
 	const { props } = getImageProps({
 		...IMAGE,
-		src: "/og.png",
+		src: "/ui/og.png",
 		loading: "eager",
 		fetchPriority: "high",
 	});

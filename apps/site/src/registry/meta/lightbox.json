@@ -51,27 +51,27 @@
         "columns": 3,
         "images": [
           {
-            "src": "/demo/landscape-1.svg",
+            "src": "/ui/demo/landscape-1.svg",
             "alt": "Lisbon"
           },
           {
-            "src": "/demo/landscape-2.svg",
+            "src": "/ui/demo/landscape-2.svg",
             "alt": "Kyoto"
           },
           {
-            "src": "/demo/landscape-3.svg",
+            "src": "/ui/demo/landscape-3.svg",
             "alt": "Reykjavik"
           },
           {
-            "src": "/demo/landscape-4.svg",
+            "src": "/ui/demo/landscape-4.svg",
             "alt": "Marrakesh"
           },
           {
-            "src": "/demo/landscape-5.svg",
+            "src": "/ui/demo/landscape-5.svg",
             "alt": "Patagonia"
           },
           {
-            "src": "/demo/landscape-6.svg",
+            "src": "/ui/demo/landscape-6.svg",
             "alt": "Hokkaido"
           }
         ]

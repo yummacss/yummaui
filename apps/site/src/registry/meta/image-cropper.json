@@ -63,7 +63,7 @@
       "component": "ImageCropper",
       "className": "w:80 max-w:100%",
       "props": {
-        "src": "/demo/landscape-3.svg"
+        "src": "/ui/demo/landscape-3.svg"
       }
     }
   ]

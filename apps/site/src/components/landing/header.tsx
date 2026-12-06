@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { GitHub, Search } from "@/icons";
 import { loadSearchIndex } from "@/utils/search-data";
-import { StylecentUILogo } from "../icons/stylecent-logo";
 import { SearchDialog } from "../ui/search-dialog";
 import SiteThemeSwitcher from "../ui/site-theme";
 import { HotkeyLink } from "./keys";
@@ -29,10 +28,9 @@ export default function LandingHeader() {
 			<header className="d:f ai:c jc:sb h:16 px:4">
 				<Link
 					href="/"
-					aria-label="Stylecent UI"
-					className="d:b w:fc fv:oc:ink fv:ow:2"
+					className="d:b w:fc td:none fs:lg fw:600 c:ink fv:oc:ink fv:ow:2"
 				>
-					<StylecentUILogo className="d:b h:6 w:auto c:ink" />
+					stylecentui
 				</Link>
 
 				<div className="d:f ai:c g:2">
