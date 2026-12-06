@@ -1,0 +1,44 @@
+{
+  "summary": "Content that scrolls inside whatever holds it, with a thin scrollbar that shows while you hover or scroll.",
+  "props": [
+    {
+      "name": "children",
+      "type": "none",
+      "typeName": "ReactNode",
+      "description": "What scrolls."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": [
+        "none",
+        "rounded"
+      ],
+      "default": "rounded",
+      "description": "Corner radius on the focus outline. Inherits the nearest `Provider`; under `pill`, `rounded`."
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "default": true,
+      "description": "The scrollbar fading in while you hover or scroll. Turn it off for a scrollbar that is simply there, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes on the area, folded in last by `merge`, so they replace the component's own class for the same utility."
+    },
+    {
+      "name": "focus",
+      "type": "boolean",
+      "typeName": "boolean | string",
+      "default": true,
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Stylecent utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+    }
+  ],
+  "scene": [
+    {
+      "component": "ScrollAreaFiles"
+    }
+  ]
+}

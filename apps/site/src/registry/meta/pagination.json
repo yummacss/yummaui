@@ -1,0 +1,91 @@
+{
+  "summary": "Previous and Next keys around the page numbers, folding to \"Page 3 of 10\" on a phone.",
+  "props": [
+    {
+      "name": "total",
+      "type": "number",
+      "description": "How many pages there are."
+    },
+    {
+      "name": "page",
+      "type": "number",
+      "description": "The current page, counting from 1. Controlled; pair with `onPageChange`.",
+      "controlled": true,
+      "handler": "onPageChange"
+    },
+    {
+      "name": "defaultPage",
+      "type": "number",
+      "default": 1,
+      "description": "The page it starts on when uncontrolled."
+    },
+    {
+      "name": "onPageChange",
+      "type": "none",
+      "typeName": "(page: number) => void",
+      "description": "Called with the new page whenever it changes."
+    },
+    {
+      "name": "siblings",
+      "type": "number",
+      "default": 1,
+      "description": "Pages shown on each side of the current one before a gap."
+    },
+    {
+      "name": "previousLabel",
+      "type": "string",
+      "default": "Previous",
+      "description": "What the button before the pages says."
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "default": "Next",
+      "description": "What the button after the pages says."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "Pagination",
+      "description": "What the landmark is called for screen readers."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": [
+        "none",
+        "rounded",
+        "pill"
+      ],
+      "default": "rounded",
+      "description": "Corner radius of the buttons, inherited from the nearest `Provider`."
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "default": true,
+      "description": "Slides the current page's key to the next. Turn it off for one that jumps, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+    },
+    {
+      "name": "focus",
+      "type": "boolean",
+      "typeName": "boolean | string",
+      "default": true,
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Stylecent utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+    }
+  ],
+  "scene": [
+    {
+      "component": "Pagination",
+      "props": {
+        "total": 10,
+        "defaultPage": 3
+      }
+    }
+  ]
+}

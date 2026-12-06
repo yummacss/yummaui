@@ -1,23 +1,13 @@
-import {
-	existsSync,
-	readFileSync,
-	statSync,
-	unlinkSync,
-	writeFileSync,
-} from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { registryUrl } from "./registry";
 
-export const CONFIG_FILE = "yummaui.config.mjs";
-// the config before 1.0, moved to CONFIG_FILE on the next run
-export const LEGACY_CONFIG_FILE = "yummaui.json";
-export const CSS_CONFIG_FILE = "yummacss.config.mjs";
-// the name Yumma CSS read before 4.11, and still reads until 5.0
-export const LEGACY_CSS_CONFIG_FILE = "yumma.config.mjs";
-export const DOCS = "https://yummacss.com/docs/installation";
-export const UI_DOCS = "https://www.yummaui.com/docs/installation";
-export const MARKER = "@yummacss;";
+export const CONFIG_FILE = "stylecentui.config.mjs";
+export const CSS_CONFIG_FILE = "stylecent.config.mjs";
+export const DOCS = "https://stylecentcss.com/docs/installation";
+export const UI_DOCS = "https://www.stylecentcss.com/ui/docs/installation";
+export const MARKER = "@stylecent;";
 
 export interface Config {
 	componentsDir: string;
@@ -120,21 +110,6 @@ function normalize(parsed: Partial<Config>): Config {
 	};
 }
 
-/** Moves a `yummaui.json` to `yummaui.config.mjs`, and says whether it did. */
-export function moveLegacyConfig(root: string): boolean {
-	const legacy = join(root, LEGACY_CONFIG_FILE);
-	if (existsSync(configPath(root)) || !existsSync(legacy)) return false;
-	let parsed: Partial<Config>;
-	try {
-		parsed = JSON.parse(readFileSync(legacy, "utf8"));
-	} catch {
-		return false;
-	}
-	writeConfig(root, normalize(parsed));
-	unlinkSync(legacy);
-	return true;
-}
-
 export async function readConfig(root: string): Promise<Config | null> {
 	const path = configPath(root);
 	if (!existsSync(path)) return null;
@@ -186,36 +161,17 @@ export function runner(root: string | null = findProjectRoot()): string {
 	const pm = root ? detectPackageManager(root) : "npm";
 	switch (pm) {
 		case "pnpm":
-			return "pnpm dlx yummaui";
+			return "pnpm dlx stylecentui";
 		case "yarn":
-			return "yarn dlx yummaui";
+			return "yarn dlx stylecentui";
 		case "bun":
-			return "bunx yummaui";
+			return "bunx stylecentui";
 		default:
-			return "npx yummaui";
+			return "npx stylecentui";
 	}
 }
 
-/** The Yumma CSS config a project already has, under either name. */
+/** The Stylecent config a project already has. */
 export function existingCssConfig(root: string): string | null {
-	return (
-		[CSS_CONFIG_FILE, LEGACY_CSS_CONFIG_FILE].find((name) =>
-			existsSync(join(root, name)),
-		) ?? null
-	);
-}
-
-/** The name to write: the legacy one when an installed Yumma CSS predates 4.11. */
-export function newCssConfig(pkg: Record<string, unknown>): string {
-	const range = {
-		...(pkg.devDependencies as Record<string, string>),
-		...(pkg.dependencies as Record<string, string>),
-	}.yummacss;
-	const [major, minor] = (/(\d+)\.(\d+)/.exec(range ?? "") ?? [])
-		.slice(1)
-		.map(Number);
-	if (major === undefined || minor === undefined) return CSS_CONFIG_FILE;
-	return major < 4 || (major === 4 && minor < 11)
-		? LEGACY_CSS_CONFIG_FILE
-		: CSS_CONFIG_FILE;
+	return existsSync(join(root, CSS_CONFIG_FILE)) ? CSS_CONFIG_FILE : null;
 }

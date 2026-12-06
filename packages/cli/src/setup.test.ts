@@ -19,7 +19,7 @@ import {
 const dirs: string[] = [];
 
 function project(files: Record<string, string | object>): string {
-	const dir = mkdtempSync(join(tmpdir(), "yummaui-"));
+	const dir = mkdtempSync(join(tmpdir(), "stylecentui-"));
 	dirs.push(dir);
 	for (const [name, body] of Object.entries(files)) {
 		const path = join(dir, name);
@@ -58,28 +58,28 @@ describe("planSetup on Vite", () => {
 	it("installs both packages and registers the plugin", async () => {
 		const dir = vite();
 		const plan = await run(dir);
-		expect(plan.packages).toEqual(["yummacss", "@yummacss/vite"]);
+		expect(plan.packages).toEqual(["stylecent", "@stylecent/vite"]);
 		expect(plan.manual).toEqual([]);
 		const config = read(dir, "vite.config.ts");
-		expect(config).toContain(`import yummacss from "@yummacss/vite"`);
-		expect(config).toMatch(/plugins: \[react\(\), yummacss\(\)\]/);
+		expect(config).toContain(`import stylecent from "@stylecent/vite"`);
+		expect(config).toMatch(/plugins: \[react\(\), stylecent\(\)\]/);
 	});
 
 	it("writes the config and marks the stylesheet the entry imports", async () => {
 		const dir = vite();
 		await run(dir);
-		expect(read(dir, "yummacss.config.mjs")).toContain(
+		expect(read(dir, "stylecent.config.mjs")).toContain(
 			`source: ["./src/**/*.{js,jsx,ts,tsx,mdx}", "./components/**/*.{js,jsx,ts,tsx,mdx}"]`,
 		);
 		expect(read(dir, "src/index.css")).toBe(
-			"@yummacss;\n\nbody { margin: 0; }\n",
+			"@stylecent;\n\nbody { margin: 0; }\n",
 		);
 	});
 
 	it("has nothing left to do the second time", async () => {
 		const dir = vite();
 		await run(dir);
-		const deps = { yummacss: "4", "@yummacss/vite": "4", vite: "7" };
+		const deps = { stylecent: "4", "@stylecent/vite": "4", vite: "7" };
 		writeFileSync(
 			join(dir, "package.json"),
 			JSON.stringify({ devDependencies: deps }),
@@ -103,9 +103,9 @@ describe("planSetup on Next.js", () => {
 		});
 		await run(dir);
 		const config = read(dir, "postcss.config.mjs");
-		expect(config).toContain(`"@yummacss/postcss": {}`);
+		expect(config).toContain(`"@stylecent/postcss": {}`);
 		expect(config).toContain("autoprefixer");
-		expect(read(dir, "app/globals.css")).toBe("@yummacss;\n\n");
+		expect(read(dir, "app/globals.css")).toBe("@stylecent;\n\n");
 	});
 
 	it("writes a PostCSS config when there is none", async () => {
@@ -114,8 +114,8 @@ describe("planSetup on Next.js", () => {
 			"src/app/globals.css": "",
 		});
 		const plan = await run(dir);
-		expect(plan.packages).toContain("@yummacss/postcss");
-		expect(read(dir, "postcss.config.mjs")).toContain("@yummacss/postcss");
+		expect(plan.packages).toContain("@stylecent/postcss");
+		expect(read(dir, "postcss.config.mjs")).toContain("@stylecent/postcss");
 	});
 });
 
@@ -123,7 +123,7 @@ describe("planSetup without a known build", () => {
 	it("leaves the build to the reader and says so", () => {
 		const dir = project({ "package.json": {} });
 		const plan = planSetup(dir, "components/ui");
-		expect(plan.packages).toEqual(["yummacss"]);
+		expect(plan.packages).toEqual(["stylecent"]);
 		expect(plan.manual).toHaveLength(2);
 	});
 });
@@ -160,7 +160,7 @@ describe("theme", () => {
 		const dir = project({ "package.json": {}, "src/main.ts": "" });
 		for (const step of planSetup(dir, "components/ui", theme).steps)
 			await step.apply();
-		const config = read(dir, "yummacss.config.mjs");
+		const config = read(dir, "stylecent.config.mjs");
 		expect(config).toContain(`opening: "[data-starting-style]",`);
 		expect(config).toContain(`spin: "to { rotate: 360deg; }",`);
 		expect(config).toContain(`"out-quart": "cubic-bezier(0.25, 1, 0.5, 1)",`);
@@ -208,9 +208,9 @@ describe("theme in an existing config", () => {
 	};
 	const configured = (config: string) =>
 		project({
-			"package.json": { dependencies: { yummacss: "4" } },
+			"package.json": { dependencies: { stylecent: "4" } },
 			"src/main.ts": "",
-			"yummacss.config.mjs": config,
+			"stylecent.config.mjs": config,
 		});
 	const apply = async (dir: string) => {
 		const plan = planSetup(dir, "components/ui", theme);
@@ -220,10 +220,10 @@ describe("theme in an existing config", () => {
 
 	it("adds only what it lacks and keeps the project's own colors", async () => {
 		const dir = configured(
-			`import { defineConfig } from "yummacss";\n\nexport default defineConfig({\n  source: ["./src/**/*.tsx"],\n  theme: {\n    states: { opening: "[data-open]" },\n    colors: { surface: "#fafafa" },\n  },\n});\n`,
+			`import { defineConfig } from "stylecent";\n\nexport default defineConfig({\n  source: ["./src/**/*.tsx"],\n  theme: {\n    states: { opening: "[data-open]" },\n    colors: { surface: "#fafafa" },\n  },\n});\n`,
 		);
 		const plan = await apply(dir);
-		const config = read(dir, "yummacss.config.mjs");
+		const config = read(dir, "stylecent.config.mjs");
 		expect(config).toContain(`opening: "[data-open]"`);
 		expect(config).toContain(`surface: "#fafafa"`);
 		expect(config).toContain(`closing: "[data-ending-style]"`);
@@ -232,7 +232,7 @@ describe("theme in an existing config", () => {
 			/ink: \{\s*light: "#1e232a",\s*dark: "#ececee",?\s*\}/,
 		);
 		expect(plan.notes).toEqual([
-			"yummacss.config.mjs already defines surface, so components use your colors",
+			"stylecent.config.mjs already defines surface, so components use your colors",
 		]);
 		expect(planSetup(dir, "components/ui", theme).theme).toBeNull();
 	});
@@ -242,7 +242,7 @@ describe("theme in an existing config", () => {
 			`export default {\n  source: ["./src/**/*.tsx"],\n};\n`,
 		);
 		await apply(dir);
-		const config = read(dir, "yummacss.config.mjs");
+		const config = read(dir, "stylecent.config.mjs");
 		expect(config).toContain(`closing: "[data-ending-style]"`);
 		expect(config).toMatch(/surface: \{\s*light: "#ffffff"/);
 	});
@@ -252,7 +252,7 @@ describe("theme in an existing config", () => {
 			`const config = {\n  source: ["./src/**/*.tsx"],\n};\n\nexport default config;\n`,
 		);
 		await apply(dir);
-		expect(read(dir, "yummacss.config.mjs")).toContain(
+		expect(read(dir, "stylecent.config.mjs")).toContain(
 			`opening: "[data-starting-style]"`,
 		);
 	});
@@ -264,43 +264,8 @@ describe("theme in an existing config", () => {
 		expect(plan.theme?.fallback).toContain(
 			"opening, closing, spin, surface, ink",
 		);
-		expect(read(dir, "yummacss.config.mjs")).toBe(
+		expect(read(dir, "stylecent.config.mjs")).toBe(
 			`export default makeConfig();\n`,
 		);
-	});
-});
-
-describe("the legacy config name", () => {
-	const theme = {
-		states: { opening: "[data-starting-style]" },
-		keyframes: {},
-	};
-
-	it("edits a yumma.config.mjs under its own name", async () => {
-		const dir = project({
-			"package.json": { dependencies: { yummacss: "^4.10.0" } },
-			"src/main.ts": "",
-			"yumma.config.mjs": `export default {\n  source: ["./src/**/*.tsx"],\n};\n`,
-		});
-		const plan = planSetup(dir, "components/ui", theme);
-		await plan.theme?.apply();
-		expect(plan.steps.map((step) => step.file)).not.toContain(
-			"yummacss.config.mjs",
-		);
-		expect(read(dir, "yumma.config.mjs")).toContain(
-			`opening: "[data-starting-style]"`,
-		);
-	});
-
-	it("writes yumma.config.mjs for a Yumma CSS older than 4.11", () => {
-		const dir = project({
-			"package.json": { dependencies: { yummacss: "^4.10.0" } },
-			"src/main.ts": "",
-		});
-		const files = planSetup(dir, "components/ui", theme).steps.map(
-			(step) => step.file,
-		);
-		expect(files).toContain("yumma.config.mjs");
-		expect(files).not.toContain("yummacss.config.mjs");
 	});
 });

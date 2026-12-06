@@ -15,7 +15,7 @@ import type { RegistryIndex } from "./registry";
 const dirs: string[] = [];
 
 function project(files: Record<string, string>): string {
-	const dir = mkdtempSync(join(tmpdir(), "yummaui-prune-"));
+	const dir = mkdtempSync(join(tmpdir(), "stylecentui-prune-"));
 	dirs.push(dir);
 	for (const [name, body] of Object.entries(files)) {
 		const path = join(dir, name);

@@ -1,52 +1,50 @@
-[![Yumma UI](https://www.yummaui.com/og.png)](https://www.yummaui.com)
+[![Stylecent UI](https://www.stylecentcss.com/ui/og.png)](https://www.stylecentcss.com/ui)
 
-# Yumma UI
+# Stylecent UI
 
-Add [Yumma UI](https://www.yummaui.com) components to your project, from the terminal.
+Add [Stylecent UI](https://www.stylecentcss.com/ui) components to your project, from the terminal.
 
 ## Usage
 
 There is nothing to install.
 
 ```bash
-pnpm dlx yummaui init
+pnpm dlx stylecentui init
 ```
 
 ```bash
-pnpm dlx yummaui add [components]
+pnpm dlx stylecentui add [components]
 ```
 
 ## Commands
 
 ### `init`
 
-Detects your framework, package manager and import alias, then writes a `yummaui.config.mjs`:
+Detects your framework, package manager and import alias, then writes a `stylecentui.config.mjs`:
 
 ```js
 export default {
 	componentsDir: "components/ui",
 	alias: "@/components/ui",
-	registry: "https://www.yummaui.com/ui/registry",
+	registry: "https://www.stylecentcss.com/ui/registry",
 };
 ```
 
 Pass `--force` to replace an existing config, and `-y` to take the defaults.
-A `yummaui.json` from an earlier version moves to `yummaui.config.mjs` on the
-next run.
 
-If Yumma CSS is not set up yet, `init` and `add` offer to do it: install
-`yummacss` and `@yummacss/vite` or `@yummacss/postcss`, register the plugin,
-write `yummacss.config.mjs`, and add `@yummacss;` to your stylesheet. Each change
+If Stylecent is not set up yet, `init` and `add` offer to do it: install
+`stylecent` and `@stylecent/vite` or `@stylecent/postcss`, register the plugin,
+write `stylecent.config.mjs`, and add `@stylecent;` to your stylesheet. Each change
 is printed as it happens.
 
 ### `add [components]`
 
 ```bash
-pnpm dlx yummaui add button
-pnpm dlx yummaui add dialog tooltip
-pnpm dlx yummaui add --all
-pnpm dlx yummaui add
-pnpm dlx yummaui add button --shape pill
+pnpm dlx stylecentui add button
+pnpm dlx stylecentui add dialog tooltip
+pnpm dlx stylecentui add --all
+pnpm dlx stylecentui add
+pnpm dlx stylecentui add button --shape pill
 ```
 
 | Option           |                                    |
@@ -58,14 +56,14 @@ pnpm dlx yummaui add button --shape pill
 
 With no names, `add` opens a list to search and pick from.
 
-A `shape` set in `yummaui.config.mjs` applies to every `add`; the flag wins over it.
+A `shape` set in `stylecentui.config.mjs` applies to every `add`; the flag wins over it.
 A component without the shape takes the nearest it has: under `pill`, a
 textarea is rounded.
 
 ### `list`
 
 ```bash
-pnpm dlx yummaui list
+pnpm dlx stylecentui list
 ```
 
 ### `prune`
@@ -74,8 +72,8 @@ Finds component files nothing in your project reaches, and only ever considers
 files `add` wrote: your own components in the same folder are left alone.
 
 ```bash
-pnpm dlx yummaui prune           # list them
-pnpm dlx yummaui prune --write   # delete them, after confirming
+pnpm dlx stylecentui prune           # list them
+pnpm dlx stylecentui prune --write   # delete them, after confirming
 ```
 
 | Option      |                                 |
@@ -89,12 +87,12 @@ outside `componentsDir` instead.
 
 ## Registry
 
-The CLI reads a static JSON registry published by yummaui.com:
+The CLI reads a static JSON registry published by stylecentcss.com/ui:
 
 ```
-https://www.yummaui.com/ui/registry/index.json      every component
-https://www.yummaui.com/ui/registry/<id>.json       one component's source and dependencies
-https://www.yummaui.com/ui/registry/<shape>/<id>.json   the same, rewritten for a shape
+https://www.stylecentcss.com/ui/registry/index.json      every component
+https://www.stylecentcss.com/ui/registry/<id>.json       one component's source and dependencies
+https://www.stylecentcss.com/ui/registry/<shape>/<id>.json   the same, rewritten for a shape
 ```
 
 ## License

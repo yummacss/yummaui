@@ -1,0 +1,137 @@
+{
+  "summary": "A bar of links whose items open panels of links, the panel resizing and sliding as you move between them.",
+  "props": [
+    {
+      "name": "items",
+      "type": "none",
+      "typeName": "NavigationItem[]",
+      "example": [
+        {
+          "label": "Files",
+          "links": [
+            {
+              "title": "Recent",
+              "href": "/files/recent",
+              "description": "What you opened this week.",
+              "icon": {
+                "$icon": "IconClock",
+                "size": "w:5 h:5 c:label"
+              }
+            },
+            {
+              "title": "Starred",
+              "href": "/files/starred",
+              "description": "The files you keep coming back to.",
+              "icon": {
+                "$icon": "IconStar",
+                "size": "w:5 h:5 c:label"
+              }
+            },
+            {
+              "title": "Trash",
+              "href": "/files/trash",
+              "description": "Deleted files, kept for 30 days.",
+              "icon": {
+                "$icon": "IconTrash",
+                "size": "w:5 h:5 c:label"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Library",
+          "columns": 2,
+          "links": [
+            {
+              "title": "Photos",
+              "href": "/library/photos",
+              "description": "Scans & pictures, by date.",
+              "icon": {
+                "$icon": "IconPhoto",
+                "size": "w:5 h:5 c:label"
+              }
+            },
+            {
+              "title": "Videos",
+              "href": "/library/videos",
+              "description": "Clips, with the longest first.",
+              "icon": {
+                "$icon": "IconVideo",
+                "size": "w:5 h:5 c:label"
+              }
+            },
+            {
+              "title": "Documents",
+              "href": "/library/documents",
+              "description": "Notes, sheets & PDFs.",
+              "icon": {
+                "$icon": "IconFile",
+                "size": "w:5 h:5 c:label"
+              }
+            },
+            {
+              "title": "Archives",
+              "href": "/library/archives",
+              "description": "Zips you have not opened.",
+              "icon": {
+                "$icon": "IconArchive",
+                "size": "w:5 h:5 c:label"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Settings",
+          "href": "/settings"
+        }
+      ],
+      "description": "The bar, left to right. Each item's `label`, plus `links` for a panel (with `columns`) or `href` for a plain link."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Main",
+      "description": "The navigation's accessible name."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": [
+        "none",
+        "rounded",
+        "pill"
+      ],
+      "default": "rounded",
+      "description": "Corner radius on the bar, its items, the panel and its icon tiles, inherited from the nearest `Provider`."
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "default": true,
+      "description": "The panel's scale-in, its resize between items and the slide between panels. Turn it off for an instant menu, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+    },
+    {
+      "name": "focus",
+      "type": "boolean",
+      "typeName": "boolean | string",
+      "default": true,
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Stylecent utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+    },
+    {
+      "name": "container",
+      "type": "none",
+      "typeName": "HTMLElement | null",
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
+    }
+  ],
+  "scene": [
+    {
+      "component": "NavigationMenuLibrary"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "summary": "A toolbar with roving focus, built from an item list: buttons, icon toggles, separators, an input and links.",
+  "props": [
+    {
+      "name": "items",
+      "type": "none",
+      "typeName": "ToolbarItem[]",
+      "example": [
+        {
+          "type": "toggles",
+          "multiple": true,
+          "defaultValue": [
+            "bold"
+          ],
+          "options": [
+            {
+              "value": "bold",
+              "label": "Bold",
+              "icon": {
+                "$icon": "IconBold",
+                "size": "w:4 h:4"
+              }
+            },
+            {
+              "value": "italic",
+              "label": "Italic",
+              "icon": {
+                "$icon": "IconItalic",
+                "size": "w:4 h:4"
+              }
+            },
+            {
+              "value": "underline",
+              "label": "Underline",
+              "icon": {
+                "$icon": "IconUnderline",
+                "size": "w:4 h:4"
+              }
+            }
+          ]
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "toggles",
+          "defaultValue": [
+            "bullets"
+          ],
+          "options": [
+            {
+              "value": "bullets",
+              "label": "Bulleted list",
+              "icon": {
+                "$icon": "IconList",
+                "size": "w:4 h:4"
+              }
+            },
+            {
+              "value": "numbers",
+              "label": "Numbered list",
+              "icon": {
+                "$icon": "IconListNumbers",
+                "size": "w:4 h:4"
+              }
+            }
+          ]
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "toggles",
+          "options": [
+            {
+              "value": "link",
+              "label": "Link",
+              "icon": {
+                "$icon": "IconLink",
+                "size": "w:4 h:4"
+              }
+            }
+          ]
+        }
+      ],
+      "description": "A discriminated union. `{ label }` is a button (plus optional `icon`, `iconOnly`, `disabled`, `onClick`). `{ type: \"separator\" }` divides. `{ type: \"toggles\", options }` is an icon toggle group. `{ type: \"input\", label }` and `{ type: \"link\", label, href }` are the remaining kinds."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": [
+        "none",
+        "rounded",
+        "pill"
+      ],
+      "default": "rounded",
+      "description": "Corner radius on the bar and every control inside it. The bar takes one step more than its controls. Inherits the nearest `Provider`."
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "default": true,
+      "description": "The press-scale on buttons and toggles. Turn it off for static controls, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+    },
+    {
+      "name": "focus",
+      "type": "boolean",
+      "typeName": "boolean | string",
+      "default": true,
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Stylecent utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+    }
+  ],
+  "scene": [
+    {
+      "component": "Toolbar",
+      "props": {
+        "items": [
+          {
+            "type": "toggles",
+            "multiple": true,
+            "defaultValue": [
+              "bold"
+            ],
+            "options": [
+              {
+                "value": "bold",
+                "label": "Bold",
+                "icon": {
+                  "$icon": "IconBold",
+                  "size": "w:4 h:4"
+                }
+              },
+              {
+                "value": "italic",
+                "label": "Italic",
+                "icon": {
+                  "$icon": "IconItalic",
+                  "size": "w:4 h:4"
+                }
+              },
+              {
+                "value": "underline",
+                "label": "Underline",
+                "icon": {
+                  "$icon": "IconUnderline",
+                  "size": "w:4 h:4"
+                }
+              }
+            ]
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "type": "toggles",
+            "defaultValue": [
+              "bullets"
+            ],
+            "options": [
+              {
+                "value": "bullets",
+                "label": "Bulleted list",
+                "icon": {
+                  "$icon": "IconList",
+                  "size": "w:4 h:4"
+                }
+              },
+              {
+                "value": "numbers",
+                "label": "Numbered list",
+                "icon": {
+                  "$icon": "IconListNumbers",
+                  "size": "w:4 h:4"
+                }
+              }
+            ]
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "type": "toggles",
+            "options": [
+              {
+                "value": "link",
+                "label": "Link",
+                "icon": {
+                  "$icon": "IconLink",
+                  "size": "w:4 h:4"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

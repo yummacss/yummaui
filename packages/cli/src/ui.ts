@@ -2,13 +2,7 @@ import { styleText } from "node:util";
 import * as p from "@clack/prompts";
 import { version } from "../package.json";
 import { m } from "./messages";
-import {
-	type Config,
-	findProjectRoot,
-	moveLegacyConfig,
-	readConfig,
-	runner,
-} from "./project";
+import { type Config, findProjectRoot, readConfig, runner } from "./project";
 import { fetchIndex, type RegistryIndex } from "./registry";
 
 type Format = Parameters<typeof styleText>[0];
@@ -44,7 +38,7 @@ export const c = {
 };
 
 // the prompt library names its colours; repaint them in the docs palette.
-// The same file lives in yummacss's packages/cli; keep the two alike.
+// The same file lives in stylecent's packages/cli; keep the two alike.
 const REPAINT: Record<string, string> = {
 	"31": DANGER,
 	"32": SUCCESS,
@@ -96,7 +90,9 @@ export const tag = tagged;
 
 // commands without a spinner call gap() after it, since a spinner draws its own
 export function intro(): void {
-	p.intro(`${depth ? c.badge(" yummaui ") : "yummaui"} ${c.dim(version)}`);
+	p.intro(
+		`${depth ? c.badge(" stylecentui ") : "stylecentui"} ${c.dim(version)}`,
+	);
 }
 
 export function gap(): void {
@@ -120,9 +116,8 @@ export function cancelled(): number {
 	return 1;
 }
 
-/** The project's config, moving a `yummaui.json` first. */
+/** The project's config. */
 export async function loadConfig(root: string): Promise<Config | null> {
-	if (moveLegacyConfig(root)) say.done("config", m.project.moved);
 	return readConfig(root);
 }
 

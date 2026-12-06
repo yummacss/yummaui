@@ -1,8 +1,8 @@
 # Design
 
-The rules every Yumma UI component follows. Each rule says what to write and
+The rules every Stylecent UI component follows. Each rule says what to write and
 what not to; a rule a script can check has a test in
-`apps/yummaui.com/tests/design.test.ts`, and a component that breaks one today
+`apps/site/tests/design.test.ts`, and a component that breaks one today
 is listed under it until it is fixed.
 
 The shared values live in `src/registry/ui/style.tsx`. A rule here names the

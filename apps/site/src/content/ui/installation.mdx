@@ -1,0 +1,140 @@
+---
+title: Installation
+description: Set up Stylecent UI in a Vite or Next.js project.
+---
+
+<Cover />
+
+## What is Stylecent UI?
+
+Accessible React components built on [Base UI](https://base-ui.com/) & styled with Stylecent. You copy each one into your project & own every class.
+
+## Getting started
+
+Components are copied in, not installed, and `init` sets up Stylecent in a Vite or Next.js project.
+
+<Stepper>
+  <Step title="Create project">
+    Start a React project with Vite, or with Next.js.
+
+    <CodeGroup>
+
+    ```bash title="Vite"
+    pnpm create vite my-app --template react-ts
+    ```
+
+    ```bash title="Next.js"
+    pnpm create next-app@latest my-app
+    ```
+
+    </CodeGroup>
+
+  </Step>
+
+  <Step title="Run init">
+    `init` detects your project, asks where components live, then installs & configures Stylecent for you.
+
+    ```bash
+    pnpm dlx stylecentui init
+    ```
+
+  </Step>
+
+  <Step title="Add components">
+    Name a component, or run `add` on its own to search the list. Anything a component needs from npm, such as `@base-ui/react`, is installed with it.
+
+    ```bash
+    pnpm dlx stylecentui add button
+    ```
+
+    Each component lands as a single file you own.
+
+  </Step>
+</Stepper>
+
+## Default configuration
+
+`stylecent.config.mjs` holds the states, curves & keyframes the components animate with, and the colors they paint with, light & dark.
+
+<Note>
+	A project that already has a `stylecent.config.mjs` keeps it. `init` & `add`
+	add what it lacks and leave what it defines, its own colors included.
+</Note>
+
+```js title="stylecent.config.mjs"
+import { defineConfig } from "stylecent";
+
+export default defineConfig({
+	source: ["./src/**/*.{js,jsx,ts,tsx,mdx}"],
+	theme: {
+		states: {
+			closing: "[data-ending-style]",
+			"from-left": "[data-activation-direction=left]",
+			"from-right": "[data-activation-direction=right]",
+			hovering: "[data-hovering]",
+			indented: "[data-active]",
+			nested: "[data-nested-drawer-open]",
+			opening: "[data-starting-style]",
+			resizing: "[data-separator=active]",
+			scrolling: "[data-scrolling]",
+			swiping: "[data-swiping]",
+		},
+		easings: {
+			"in-out-cubic": "cubic-bezier(0.65, 0, 0.35, 1)",
+			"out-back": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+			"out-quart": "cubic-bezier(0.25, 1, 0.5, 1)",
+		},
+		boxShadow: {
+			key: "inset 0 1px 0 light-dark(oklch(1 0 0), oklch(1 0 0 / .11)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .1), oklch(0 0 0 / .45)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .08), oklch(0 0 0 / .4))",
+			"key-fill":
+				"inset 0 1px 0 light-dark(oklch(1 0 0 / .14), oklch(1 0 0 / .7)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .25), oklch(0 0 0 / 0)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .2), oklch(0 0 0 / .35))",
+			sunk: "inset 0 1px 2px light-dark(oklch(0 0 0 / .05), oklch(0 0 0 / .45))",
+			pop: "0 12px 28px -12px light-dark(oklch(0 0 0 / .16), oklch(0 0 0 / .7)), 0 2px 6px -2px light-dark(oklch(0 0 0 / .05), oklch(0 0 0 / .3))",
+		},
+		keyframes: {
+			leave: "from { opacity: 1; scale: 1; }",
+			marquee: "to { translate: calc(var(--marquee-shift) * -1) 0; }",
+			blink: "0%, 45% { opacity: 1; } 55%, 100% { opacity: 0; }",
+			reveal: "from { opacity: 0; filter: blur(4px); }",
+			shimmer: "from { mask-position: 100% 0; } to { mask-position: 0 0; }",
+			pulse: "0%, 100% { opacity: .5; } 50% { opacity: 1; }",
+			slide: "from { translate: -100% 0; } to { translate: 100% 0; }",
+			spin: "to { rotate: 360deg; }",
+		},
+		colors: {
+			raised: { light: "oklch(1 0 none)", dark: "oklch(0.245 0.008 290)" },
+			well: { light: "oklch(0.965 0.003 286)", dark: "oklch(0.165 0.006 290)" },
+			field: { light: "oklch(1 0 none)", dark: "oklch(0.215 0.007 290)" },
+			fill: { light: "oklch(0.27 0.009 286)", dark: "oklch(0.93 0.005 286)" },
+			"on-fill": {
+				light: "oklch(0.97 0.004 286)",
+				dark: "oklch(0.225 0.008 286)",
+			},
+			edge: { light: "oklch(0.18 0.008 286)", dark: "oklch(0.1 0.004 290)" },
+			label: {
+				light: "oklch(0.225 0.008 286)",
+				dark: "oklch(0.955 0.004 286)",
+			},
+			hint: { light: "oklch(0.56 0.01 286)", dark: "oklch(0.69 0.01 286)" },
+			rim: { light: "oklch(0.905 0.006 286)", dark: "oklch(0.12 0.005 290)" },
+			shadow: {
+				light: "oklch(0.708 0.008 286)",
+				dark: "oklch(0.145 0.006 290)",
+			},
+			chip: { light: "oklch(0.958 0.003 286)", dark: "oklch(0.3 0.008 290)" },
+			line: { light: "oklch(0.925 0.005 286)", dark: "oklch(0.3 0.008 290)" },
+			check: { light: "oklch(0.27 0.009 286)", dark: "oklch(0.93 0.005 286)" },
+			on: { light: "oklch(0.27 0.009 286)", dark: "oklch(0.93 0.005 286)" },
+			knob: { light: "oklch(1 0 none)", dark: "oklch(0.36 0.008 290)" },
+			focus: {
+				light: "oklch(0.708 0.008 286)",
+				dark: "oklch(0.556 0.008 286)",
+			},
+		},
+	},
+});
+```
+
+## Icons
+
+Icons come from [Tabler Icons](https://tabler.io/icons), [MIT](https://github.com/tabler/tabler-icons/blob/main/LICENSE).

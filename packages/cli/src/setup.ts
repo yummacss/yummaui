@@ -10,8 +10,8 @@ import {
 import { installPackages } from "./install";
 import { m } from "./messages";
 import {
+	CSS_CONFIG_FILE,
 	existingCssConfig,
-	newCssConfig,
 	detectFramework,
 	detectPackageManager,
 	MARKER,
@@ -129,7 +129,7 @@ export function configSource(globs: string[], theme?: RegistryTheme): string {
 	const body = theme
 		? KINDS.map((kind) => block(kind, theme[kind] ?? {})).join("")
 		: "";
-	return `import { defineConfig } from "yummacss";
+	return `import { defineConfig } from "stylecent";
 
 export default defineConfig({
   source: [${globs.map((glob) => `"${glob}"`).join(", ")}],
@@ -179,7 +179,7 @@ function editExport(
 function addPostcssPlugin(mod: ProxifiedModule): void {
 	editExport(mod, (options) => {
 		options.plugins ??= {};
-		options.plugins["@yummacss/postcss"] = {};
+		options.plugins["@stylecent/postcss"] = {};
 	});
 }
 
@@ -214,7 +214,7 @@ export function planSetup(
 		...Object.keys((pkg.devDependencies as object) ?? {}),
 	]);
 	const bundler = bundlerFor(detectFramework(root));
-	const plugin = bundler && `@yummacss/${bundler}`;
+	const plugin = bundler && `@stylecent/${bundler}`;
 
 	const plan: Plan = {
 		packages: [],
@@ -223,7 +223,7 @@ export function planSetup(
 		notes: [],
 		theme: null,
 	};
-	if (!deps.has("yummacss")) plan.packages.push("yummacss");
+	if (!deps.has("stylecent")) plan.packages.push("stylecent");
 	if (plugin && !deps.has(plugin)) plan.packages.push(plugin);
 
 	if (bundler === "postcss") {
@@ -239,12 +239,12 @@ export function planSetup(
 				apply: async () => {
 					writeFileSync(
 						join(root, "postcss.config.mjs"),
-						`export default {\n  plugins: {\n    "@yummacss/postcss": {},\n  },\n};\n`,
+						`export default {\n  plugins: {\n    "@stylecent/postcss": {},\n  },\n};\n`,
 					);
 					return "postcss.config.mjs";
 				},
 			});
-		} else if (!has(root, file, "@yummacss/postcss")) {
+		} else if (!has(root, file, "@stylecent/postcss")) {
 			plan.steps.push({
 				stage: "edit",
 				file,
@@ -252,7 +252,7 @@ export function planSetup(
 					const mod = await loadFile(join(root, file));
 					addPostcssPlugin(mod);
 					save(mod, join(root, file));
-					return m.setup.registered(file, "@yummacss/postcss");
+					return m.setup.registered(file, "@stylecent/postcss");
 				},
 			});
 		}
@@ -263,18 +263,18 @@ export function planSetup(
 		);
 		if (!file) {
 			plan.manual.push(m.setup.noVite);
-		} else if (!has(root, file, "@yummacss/vite")) {
+		} else if (!has(root, file, "@stylecent/vite")) {
 			plan.steps.push({
 				stage: "edit",
 				file,
 				apply: async () => {
 					const mod = await loadFile(join(root, file));
 					addVitePlugin(mod, {
-						from: "@yummacss/vite",
-						constructor: "yummacss",
+						from: "@stylecent/vite",
+						constructor: "stylecent",
 					});
 					save(mod, join(root, file));
-					return m.setup.registered(file, "yummacss()");
+					return m.setup.registered(file, "stylecent()");
 				},
 			});
 		}
@@ -305,7 +305,7 @@ export function planSetup(
 			};
 		}
 	} else {
-		const file = newCssConfig(pkg);
+		const file = CSS_CONFIG_FILE;
 		plan.steps.push({
 			stage: "write",
 			file,
@@ -322,7 +322,7 @@ export function planSetup(
 	const css = bundler && stylesheet(root, bundler);
 	if (!css) {
 		plan.manual.push(m.setup.noStylesheet);
-	} else if (!has(root, css, "@yummacss")) {
+	} else if (!has(root, css, "@stylecent")) {
 		plan.steps.push({
 			stage: "edit",
 			file: css,
@@ -337,7 +337,7 @@ export function planSetup(
 	return plan;
 }
 
-// offers to finish setting up Yumma CSS; false only when a step failed
+// offers to finish setting up Stylecent; false only when a step failed
 export async function setUpStyling(
 	root: string,
 	componentsDir: string,

@@ -1,0 +1,89 @@
+---
+title: Configuration
+description: Every stylecentui command, flag & config field.
+---
+
+## Setting up a project
+
+Detects your framework, package manager & import alias before asking where components live.
+
+```bash
+pnpm dlx stylecentui init
+```
+
+| Option      |                                              |
+| ----------- | -------------------------------------------- |
+| `--force`   | Replace an existing `stylecentui.config.mjs` |
+| `-y, --yes` | Skip prompts & take the defaults             |
+
+## Adding components
+
+Copies one or more components in. With no names, it opens a list to search & pick from.
+
+```bash
+pnpm dlx stylecentui add button
+pnpm dlx stylecentui add dialog tooltip
+pnpm dlx stylecentui add
+pnpm dlx stylecentui add --all
+pnpm dlx stylecentui add button --shape pill
+```
+
+| Option           |                                  |
+| ---------------- | -------------------------------- |
+| `-a, --all`      | Add every component              |
+| `--shape <name>` | `none`, `rounded` or `pill`      |
+| `--overwrite`    | Replace files that already exist |
+| `-y, --yes`      | Skip prompts & take the defaults |
+
+It asks before installing what a component needs from npm, and offers the same Stylecent setup as `init` when it is missing.
+
+## Listing components
+
+Prints every component.
+
+```bash
+pnpm dlx stylecentui list
+```
+
+## Removing unused components
+
+Finds component files nothing in your project reaches.
+
+```bash
+pnpm dlx stylecentui prune
+pnpm dlx stylecentui prune --write
+```
+
+| Option      |                                 |
+| ----------- | ------------------------------- |
+| `--write`   | Delete, instead of only listing |
+| `-y, --yes` | Skip the confirmation           |
+
+## Configuration file
+
+```js title="stylecentui.config.mjs"
+export default {
+	componentsDir: "src/components/ui",
+	alias: "@/components/ui",
+	registry: "https://www.stylecentcss.com/ui/registry",
+};
+```
+
+| Field           | Meaning                                                                 |
+| --------------- | ----------------------------------------------------------------------- |
+| `componentsDir` | Where components are written, relative to the project root              |
+| `alias`         | The import prefix for that directory, or `null` to use relative imports |
+| `registry`      | Where components are fetched from                                       |
+| `shape`         | The shape `add` uses when `--shape` is not given                        |
+
+## Registry
+
+The registry is static JSON published by this site.
+
+```
+https://www.stylecentcss.com/ui/registry/index.json          every component, and the theme they animate with
+https://www.stylecentcss.com/ui/registry/<id>.json           one component's source and dependencies
+https://www.stylecentcss.com/ui/registry/<shape>/<id>.json   the same, rewritten for a shape
+```
+
+Point `registry` at your own copy to serve components from somewhere else.

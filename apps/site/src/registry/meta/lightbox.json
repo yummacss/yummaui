@@ -1,0 +1,81 @@
+{
+  "summary": "Thumbnails that open a full-screen viewer: swipe or the arrow keys move between pictures, and a double click, a pinch or the wheel zooms.",
+  "props": [
+    {
+      "name": "images",
+      "type": "none",
+      "typeName": "LightboxImage[]",
+      "description": "The pictures, as a grid of thumbnails that each open the viewer."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "default": 4,
+      "description": "Thumbnails per row."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": [
+        "none",
+        "rounded",
+        "pill"
+      ],
+      "default": "rounded",
+      "description": "Corner radius of the thumbnails and the picture, inherited from the nearest `Provider`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+    },
+    {
+      "name": "focus",
+      "type": "boolean",
+      "typeName": "boolean | string",
+      "default": true,
+      "description": "The focus outline: `true` draws it, `false` removes it, and Stylecent utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+    },
+    {
+      "name": "container",
+      "type": "none",
+      "typeName": "HTMLElement | null",
+      "description": "Where the viewer is rendered: `document.body` unless you pass an element, such as one inside a frame."
+    }
+  ],
+  "scene": [
+    {
+      "component": "Lightbox",
+      "className": "w:140 max-w:100%",
+      "props": {
+        "columns": 3,
+        "images": [
+          {
+            "src": "/ui/demo/landscape-1.svg",
+            "alt": "Lisbon"
+          },
+          {
+            "src": "/ui/demo/landscape-2.svg",
+            "alt": "Kyoto"
+          },
+          {
+            "src": "/ui/demo/landscape-3.svg",
+            "alt": "Reykjavik"
+          },
+          {
+            "src": "/ui/demo/landscape-4.svg",
+            "alt": "Marrakesh"
+          },
+          {
+            "src": "/ui/demo/landscape-5.svg",
+            "alt": "Patagonia"
+          },
+          {
+            "src": "/ui/demo/landscape-6.svg",
+            "alt": "Hokkaido"
+          }
+        ]
+      }
+    }
+  ]
+}

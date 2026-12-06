@@ -1,0 +1,164 @@
+{
+  "summary": "A hover-triggered card, in three shapes.",
+  "props": [
+    {
+      "name": "children",
+      "type": "none",
+      "typeName": "ReactNode",
+      "description": "The card's contents."
+    },
+    {
+      "name": "arrow",
+      "type": "boolean",
+      "default": true,
+      "description": "A pointer notched into the card's edge, aimed back at the trigger. It re-aims itself when the card flips to fit."
+    },
+    {
+      "name": "trigger",
+      "type": "none",
+      "typeName": "ReactNode",
+      "example": "Dut",
+      "description": "The inline content that opens the card on hover or focus."
+    },
+    {
+      "name": "render",
+      "type": "none",
+      "typeName": "ReactElement",
+      "description": "Your own element as the trigger, such as a link, an avatar or a picture, in place of the default one. It takes the trigger's behavior and none of its look; the focus outline and `className` merge onto its classes. An element that cannot take focus, like an `<img>`, needs `tabIndex={0}`."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": false,
+      "description": "Starting state when you are not controlling it. Pair `open` with `onOpenChange` instead if you are."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled state.",
+      "controlled": true,
+      "handler": "onOpenChange"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "none",
+      "typeName": "(open: boolean) => void",
+      "description": "Called with the new state; required when controlled."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": [
+        "none",
+        "rounded",
+        "pill"
+      ],
+      "default": "rounded",
+      "description": "Corner radius on the card, inherited from the nearest `Provider`."
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "default": true,
+      "description": "The card's fade in/out. Turn it off for an instant appearance, or when the user has asked for reduced motion. Inherits the nearest `Provider`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra classes, folded in last by `merge`, so they replace the component's own class for the same utility."
+    },
+    {
+      "name": "focus",
+      "type": "boolean",
+      "typeName": "boolean | string",
+      "default": true,
+      "description": "The focus outline: `true` draws it, `false` removes it and the danger, error & success tints, and Stylecent utilities restyle it on every focusable part; removing it fails WCAG 2.4.7."
+    },
+    {
+      "name": "container",
+      "type": "none",
+      "typeName": "HTMLElement | null",
+      "description": "Where the popup is rendered: `document.body` unless you pass an element, such as one inside a frame or with its own stacking context."
+    }
+  ],
+  "scene": [
+    {
+      "tag": "p",
+      "className": "m:0 c:label fs:sm",
+      "children": [
+        {
+          "text": "Shared by "
+        },
+        {
+          "component": "PreviewCard",
+          "props": {
+            "trigger": "Dut"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "className": "d:f ai:c g:3",
+              "children": [
+                {
+                  "component": "Avatar",
+                  "props": {
+                    "name": "Dut",
+                    "fallback": "D"
+                  }
+                },
+                {
+                  "tag": "div",
+                  "className": "d:g",
+                  "children": [
+                    {
+                      "text": "Dut",
+                      "className": "c:label fw:500"
+                    },
+                    {
+                      "text": "dut@stylecentcss.com",
+                      "className": "c:hint fs:sm"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Notes on the Analytical Engine, mostly in Markdown.",
+              "className": "m:0 c:hint fs:sm"
+            },
+            {
+              "tag": "div",
+              "className": "d:f g:4 c:hint fs:sm",
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "text": "214",
+                      "className": "c:label fw:500"
+                    },
+                    {
+                      "text": " files"
+                    }
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "text": "6",
+                      "className": "c:label fw:500"
+                    },
+                    {
+                      "text": " folders"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
